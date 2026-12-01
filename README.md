@@ -236,6 +236,8 @@ Replacing `semantic-release` without putting Node in the release pipeline? Same 
 
 Replacing `conventional-changelog` and commitizen (changelog plugins and commit prompts) without Node plugins for the release tooling? The same zipapp and `release.sh` write CHANGELOG.md, an optional version bump, and a tag offline: [conventional-changelog / commitizen alternative](https://loki-inu.github.io/relnote/conventional-changelog-alternative.html).
 
+Replacing [Commitizen](https://commitizen-tools.github.io/commitizen/) (commitizen-tools/commitizen: `cz commit`, `cz bump`, `cz changelog`, `cz check`, config in `.cz.toml` or `[tool.commitizen]` in `pyproject.toml`) when the commits are already conventional? [commitizen alternative](https://loki-inu.github.io/relnote/commitizen-alternative.html) writes the Release body offline and prepends one CHANGELOG.md section. `relnote --next-version` prints the next tag. `examples/release.sh --bump-file pyproject.toml` bumps the first version line, commits, and tags. It does not prompt, lint commit messages, read `version_files`, or compute pre-releases.
+
 Replacing [git-cliff](https://git-cliff.org/) (Rust binary, `cliff.toml`, Tera templates that rebuild CHANGELOG.md from history) with an offline Release body, one Keep a Changelog section, and bump/tag via `release.sh`? [git-cliff alternative](https://loki-inu.github.io/relnote/git-cliff-alternative.html).
 
 Replacing [Changesets](https://github.com/changesets/changesets) in a monorepo (`.changeset/*.md` files, Version Packages PR, Node) with per-package notes, `package.json` bump, CHANGELOG.md, and `api@1.4.0` tags straight from scoped conventional commits? [Changesets alternative](https://loki-inu.github.io/relnote/changesets-alternative.html).

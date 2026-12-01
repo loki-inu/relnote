@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>commitizen alternative: release notes without cz bump — relnote</title>
+  <meta name="description" content="Replace commitizen-tools/commitizen (cz commit, cz bump, cz changelog, cz check; config in .cz.toml or [tool.commitizen] in pyproject.toml) with offline relnote when commits are already conventional. The Release body, --next-version, and one CHANGELOG.md section. No prompt, no message lint, no version_files, no pre-release bump.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/commitizen-alternative.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="commitizen alternative: release notes without cz bump — relnote">
+  <meta property="og:description" content="Replace commitizen-tools/commitizen (cz commit, cz bump, cz changelog, cz check; config in .cz.toml or [tool.commitizen] in pyproject.toml) with offline relnote when commits are already conventional. The Release body, --next-version, and one CHANGELOG.md section. No prompt, no message lint, no version_files, no pre-release bump.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/commitizen-alternative.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="commitizen alternative: release notes without cz bump — relnote">
+  <meta name="twitter:description" content="Replace commitizen-tools/commitizen (cz commit, cz bump, cz changelog, cz check; config in .cz.toml or [tool.commitizen] in pyproject.toml) with offline relnote when commits are already conventional. The Release body, --next-version, and one CHANGELOG.md section. No prompt, no message lint, no version_files, no pre-release bump.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://loki-inu.github.io/relnote/commitizen-alternative.html#webpage",
+      "url": "https://loki-inu.github.io/relnote/commitizen-alternative.html",
+      "name": "commitizen alternative: release notes without cz bump — relnote",
+      "description": "Replace commitizen-tools/commitizen (cz commit, cz bump, cz changelog, cz check; config in .cz.toml or [tool.commitizen] in pyproject.toml) with offline relnote when commits are already conventional. The Release body, --next-version, and one CHANGELOG.md section. No prompt, no message lint, no version_files, no pre-release bump.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "relnote",
+        "url": "https://loki-inu.github.io/relnote/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "relnote",
+        "softwareVersion": "0.3.8",
+        "url": "https://github.com/loki-inu/relnote"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "relnote docs",
+          "item": "https://loki-inu.github.io/relnote/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "commitizen alternative",
+          "item": "https://loki-inu.github.io/relnote/commitizen-alternative.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Replace cz bump and cz changelog with offline relnote",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Install the zipapp",
+          "text": "curl the relnote zipapp from the v0.3.8 GitHub Release. No pipx install commitizen, and relnote does not read .cz.toml or [tool.commitizen]."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Write the Release body, the next tag, and one changelog section",
+          "text": "python3 -m relnote --next-version prints the next tag and does not create it. python3 -m relnote --output notes.md --quiet writes the Release body. python3 -m relnote --changelog CHANGELOG.md --changelog-title vX.Y.Z prepends one Markdown section and does not commit. Older sections stay."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Bump a version file, commit, and tag with release.sh",
+          "text": "examples/release.sh --bump-file pyproject.toml sets the first version line, prepends CHANGELOG.md, commits chore(release), and creates an annotated tag. It does not read version_files, does not prompt, and does not push. Publish with the GitHub Action workflows."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should I keep commitizen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep commitizen when you want the interactive cz commit prompt, cz check to lint commit messages, version_files with patterns or globs, pre-releases (alpha, beta, or rc), or customizable rules and changelog templates. relnote does not prompt, does not lint messages, does not read version_files, and does not compute a pre-release bump."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does relnote run cz commit or cz check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. relnote reads commit subjects that are already conventional. It does not ask for a type, scope, or subject, and it does not validate a message or a revision range. Keep cz commit and cz check if you still want those."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does relnote read .cz.toml or pyproject.toml?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Commitizen searches .cz.toml, then cz.toml, .cz.json, cz.json, .cz.yaml, cz.yaml, and then pyproject.toml under [tool.commitizen]. The first valid file wins. relnote has no config file and does not read any of those. --changelog-title names the section you pass. --next-version prints the next tag from the commits. examples/release.sh --bump-file sets the first version line in a file you name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from the conventional-changelog page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The conventional-changelog page is the Node stack: conventional-changelog presets and cz-cli prompts. Those CLIs do not bump or tag. This page is commitizen-tools/commitizen, the Python cz command, which does cz bump and cz changelog. relnote still does not prompt or lint."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I pin versions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pin the curl URL and the loki-inu/relnote action to the same tag (this page uses v0.3.8). The commitizen facts here are from the official Commitizen documentation (introduction, bump, changelog, check, and configuration file). The current package on PyPI is commitizen 4.20.1, which requires Python 3.10 or newer and older than 4."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="compare.html">Compare</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="conventional-changelog-alternative.html">conventional-changelog alternative</a> · <a href="python-package.html">Python package</a> · <a href="github-action.html">GitHub Action</a> · <a href="single-file.html">Single-file zipapp</a></p>
+    <h1>A commitizen alternative for release notes without cz bump</h1>
+    <p class="tag"><a href="https://github.com/commitizen-tools/commitizen">Commitizen</a> (PyPI package <a href="https://pypi.org/project/commitizen/"><code>commitizen</code></a> 4.20.1, <a href="https://commitizen-tools.github.io/commitizen/">docs</a>) is the Python <code>cz</code> command from commitizen-tools. The introduction describes an interactive commit prompt, a version bump, a Keep a Changelog file, and commit-message checks. Config lives in <code>.cz.toml</code> or in <code>pyproject.toml</code> under <code>[tool.commitizen]</code>. If the commits are already conventional and you want a Release body, the next tag, and one new <code>CHANGELOG.md</code> section, relnote reads the local git log and does not run <code>cz</code>. It does not replace the prompt, the linter, <code>version_files</code>, pre-releases, or custom rules. Those stay with commitizen, and the <a href="#when-to-keep-commitizen">section below</a> says when to keep the whole tool.</p>
+    <p>This page is not the Node tooling. <code>commitizen/cz-cli</code> and the <code>conventional-changelog</code> presets are the <a href="conventional-changelog-alternative.html">conventional-changelog alternative</a>. Those CLIs prompt and write a changelog. They do not bump or tag. <code>cz bump</code> and <code>cz changelog</code> on this page are the Python project.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">GitHub</a>
+      · <a href="https://commitizen-tools.github.io/commitizen/">Commitizen docs</a>
+      · <a href="https://github.com/loki-inu/relnote/blob/v0.3.8/examples/release.sh">examples/release.sh (v0.3.8)</a>
+      · <a href="changelog.html">CHANGELOG.md guide</a>
+      · <a href="next-version.html">Next version</a>
+      · <a href="python-package.html">Python package guide</a>
+      · <a href="github-action.html">GitHub Action guide</a>
+      · <a href="single-file.html">Zipapp install</a>
+    </div>
+
+    <h2>commitizen, or this?</h2>
+    <p>Facts in this table are from the Commitizen introduction, the bump command, the changelog command, the check command, and the configuration file page. The introduction's requirements are Python 3.10+ and Git 1.8.5.2+. PyPI <code>commitizen</code> 4.20.1 requires Python 3.10 or newer and older than 4. The recommended install lines there are <code>pipx install commitizen</code> and <code>uv tool install commitizen</code>. The same page also lists <code>brew install commitizen</code>, <code>pip install -U commitizen</code>, conda, Poetry, and PDM.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>commitizen-tools/commitizen</th><th>relnote</th></tr></thead>
+        <tbody>
+          <tr><td>Commit message</td><td><code>cz commit</code> (alias <code>cz c</code>) is an interactive prompt. <code>cz commit -- --signoff</code> passes <code>--signoff</code> through to git. <code>cz init</code> creates the config</td><td>No prompt and no commit of your change. A subject such as <code>feat: add --json output (#12)</code> is already the note. <code>examples/release.sh</code> commits only <code>chore(release): vX.Y.Z</code></td></tr>
+          <tr><td>Lint</td><td><code>cz check</code> validates one message (<code>--message</code>, stdin, or <code>--commit-msg-file</code>) or a range (<code>--rev-range</code>, or <code>--use-default-range</code>). The introduction documents pre-commit hooks <code>commitizen</code> (commit-msg) and <code>commitizen-branch</code> (pre-push)</td><td>No message check and no <code>--check</code> flag. An empty commit range exits 1. The step still succeeds in the GitHub Action unless <code>fail-on-empty</code> is set. The <a href="pre-commit.html">pre-commit guide</a> previews notes</td></tr>
+          <tr><td>What it writes</td><td><code>cz changelog</code> (alias <code>cz ch</code>) writes a Markdown changelog. The documented skeleton is <code># &lt;version&gt; (&lt;date&gt;)</code>, then <code>## &lt;change_type&gt;</code>, then a bullet. Without <code>--incremental</code> the command generates the full changelog from tags. <code>--incremental</code> builds from the latest version already in the file so a hand edit is not rewritten. <code>cz bump</code> updates the changelog only with <code>--changelog</code> or <code>update_changelog_on_bump</code></td><td>A GitHub Release body on stdout, or <code>--output</code>. <code>--changelog CHANGELOG.md</code> inserts one <code>## [TITLE] - DATE</code> section before the first <code>## </code> heading and does not commit. Older text stays. A second run with the same title is refused. There is no full rebuild and no template</td></tr>
+          <tr><td>Where the text comes from</td><td>Commits that match the active rules, grouped by the change type the rule parsed. The changelog page says the message is the field the regex must parse. The date on a version block is the date of the tag</td><td>Commit subjects since the previous tag. <code>feat</code> → Features, <code>fix</code> → Fixes, <code>type!</code> or a <code>BREAKING CHANGE:</code> footer → Breaking, anything else → Other. A <code>docs:</code>, <code>refactor:</code>, or <code>perf:</code> commit is Other. Merge commits are omitted unless you pass <code>--include-merges</code></td></tr>
+          <tr><td>Next version</td><td>The bump page's table: <code>BREAKING CHANGE</code> or a bang such as <code>feat!</code> → MAJOR, <code>feat</code> → MINOR, <code>fix</code>, <code>perf</code>, and <code>refactor</code> → PATCH. The writing-commits page says types such as <code>build</code>, <code>chore</code>, and <code>docs</code> typically do not bump the version unless they include a <code>BREAKING CHANGE</code>. <code>cz bump --get-next</code> prints the next version and raises <code>NoneIncrementExit</code> (exit code 21) when nothing in the range is eligible. <code>--major-version-zero</code> keeps a breaking change on 0.x from moving the major; the configuration example leaves <code>major_version_zero</code> false</td><td><code>relnote --next-version</code> prints the next tag and does not create it: breaking → major, <code>feat</code> → minor, anything else → patch, including <code>docs</code> and <code>chore</code>. While the major is 0, a breaking change bumps the minor, with no flag. No previous tag → <code>v0.1.0</code>. An empty range exits 1. There is no <code>NoneIncrement</code> exit for a docs-only range</td></tr>
+          <tr><td>Version files</td><td><code>version_files</code> lists files or globs, optionally <code>file:pattern</code>. The bump configuration page says the config file's own version is updated on bump whether or not that file is in the list. <code>--check-consistency</code> checks the listed files against the configured version. <code>--version-files-only</code> bumps those files and skips the commit and the tag</td><td>The CLI does not edit a version file. <code>examples/release.sh --bump-file FILE</code> (repeatable) sets the first <code>"version"</code> or <code>version =</code> line in that file. No globs, no per-file pattern, and a second version line in the same file is left as it is. A missing version line fails the script</td></tr>
+          <tr><td>Tag and commit</td><td><code>cz bump</code> creates a commit and a tag. The bump page says tags are lightweight unless you pass <code>--annotated-tag</code> or set <code>annotated_tag</code>. The default <code>tag_format</code> is <code>$version</code> (a <code>v</code> prefix is a format you set, such as <code>v$version</code>). <code>--gpg-sign</code> signs the tag. Nothing in the bump page pushes</td><td><code>--next-version</code> only prints. <code>release.sh</code> commits <code>chore(release): vX.Y.Z</code> and creates an annotated tag. It does not sign the tag and it does not push. The tag keeps the <code>v</code> from the previous tag (or adds one)</td></tr>
+          <tr><td>Pre-releases</td><td><code>cz bump --prerelease</code> takes <code>alpha</code>, <code>beta</code>, or <code>rc</code>. The default <code>version_scheme</code> is <code>pep440</code> (<code>1.0.0a0</code>). <code>semver</code> uses <code>1.0.0-a0</code>. <code>--increment-mode</code> is <code>linear</code> by default, or <code>exact</code>. The changelog flag <code>--merge-prerelease</code> folds pre-release commits into the next stable entry</td><td>No pre-release bump. <code>--next-version</code> drops a <code>-rc</code> or <code>+build</code> suffix on the previous tag and prints the next stable tag. <code>release.sh --release-as v1.4.0-rc.1</code> uses the tag you typed. It does not increment an alpha, beta, or rc counter</td></tr>
+          <tr><td>Rules and templates</td><td>The default name is <code>cz_conventional_commits</code>. The customization page uses <code>name = "cz_customize"</code> (or <code>-n cz_customize</code>) with <code>bump_pattern</code> and <code>bump_map</code>, and plugins installed with pip. <code>cz changelog --template</code> and <code>cz bump --template</code> take a Jinja template. That page warns that <code>cz_customize</code> may be removed or renamed</td><td>Fixed headings: Features, Fixes, Breaking, Other. No rule file, no plugin, no Jinja template</td></tr>
+          <tr><td>Config</td><td>Search order: <code>.cz.toml</code>, <code>cz.toml</code>, <code>.cz.json</code>, <code>cz.json</code>, <code>.cz.yaml</code>, <code>cz.yaml</code>, then <code>pyproject.toml</code> under <code>[tool.commitizen]</code>. The first valid file wins. <code>cz --config PATH</code> loads that file only</td><td>None. relnote does not read <code>.cz.toml</code> or <code>[tool.commitizen]</code></td></tr>
+          <tr><td>GitHub Release</td><td>The bump page's <code>--changelog-to-stdout</code> sends the new changelog block to stdout so you can create a Release from it (<code>cz bump --changelog --changelog-to-stdout &gt; body.md</code>). The command does not create the Release</td><td>The CLI does not create the Release. Stdout is the Release body. The <a href="github-action.html">Action guide</a> publishes it with <code>gh</code> or <code>softprops/action-gh-release</code></td></tr>
+          <tr><td>Runtime</td><td>A Python package with dependencies (the introduction recommends pipx or uv so the install stays isolated). Python 3.10+ and Git 1.8.5.2+</td><td>Python 3.11+ and git on <code>PATH</code>. No third-party packages. The notes come from local git</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="when-to-keep-commitizen">When to keep commitizen</h2>
+    <p>Keep commitizen when you want the interactive <code>cz commit</code> prompt, when <code>cz check</code> (or the commitizen pre-commit hook) should reject a message that breaks the rules, when <code>version_files</code> should update several files by glob or by a <code>file:pattern</code> substring, when you cut <code>alpha</code>, <code>beta</code>, or <code>rc</code> versions, or when the bump and changelog rules are customized (<code>cz_customize</code>, a pip plugin, or a Jinja template). relnote does none of those.</p>
+    <p>You can keep <code>cz commit</code> and <code>cz check</code> and still use relnote for the notes. The prompt and the linter produce the conventional subjects. relnote reads those subjects. It does not need <code>.cz.toml</code> to do that, and it will not update the <code>version</code> key commitizen stores in that file unless you pass the file to <code>--bump-file</code>, which changes only the first version line.</p>
+    <p>relnote fits when the subjects are already conventional, including a squash-merged title such as <code>feat: … (#12)</code>, and you want the Release body plus one changelog section without a config file. A docs-only or chore-only range is a patch tag here, and the lines show up under Other. Commitizen's bump table does not list those types, and <code>--get-next</code> exits 21 when nothing is eligible. The CI form is one step, <code>loki-inu/relnote@v0.3.8</code> after <code>actions/checkout</code> with <code>fetch-depth: 0</code>, or <code>python3 -m relnote --output notes.md --quiet</code> wherever Python 3.11+ and git are already installed.</p>
+
+    <h2>Install</h2>
+    <p>What you are leaving, from the introduction and the command pages:</p>
+    <pre><code>pipx install commitizen
+cz commit
+cz bump
+cz changelog
+cz check --rev-range main..HEAD</code></pre>
+    <p>Python 3.11+ and git on <code>PATH</code>. The download is the v0.3.8 zipapp from the GitHub Release, the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI. <code>pip install git+https://github.com/loki-inu/relnote.git</code> is the other install on the <a href="offline-github-release-notes.html">offline release notes</a> page. relnote does not read <code>.cz.toml</code> or <code>[tool.commitizen]</code>.</p>
+    <pre><code>mkdir -p ~/.local/bin
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+chmod +x ~/.local/bin/relnote</code></pre>
+
+    <h2>Release body, next version, CHANGELOG section</h2>
+    <p>Three separate invocations, the same flags as the <a href="offline-github-release-notes.html">offline guide</a>, the <a href="next-version.html">next version guide</a>, and the <a href="changelog.html">CHANGELOG.md guide</a>. Nothing is pushed, and no commitizen config is read. <code>--since REF</code> starts somewhere other than the latest tag. This is the stand-in for <code>cz bump --get-next</code>, for the Release body, and for <code>cz changelog</code> when you only want the new section.</p>
+    <pre><code>python3 -m relnote --next-version
+python3 -m relnote --output notes.md --quiet
+python3 -m relnote --changelog CHANGELOG.md --changelog-title v1.4.0 --quiet</code></pre>
+    <p><code>--next-version</code> prints one line, such as <code>v1.4.0</code>. It does not write <code>version_files</code> and it does not tag. <code>--output notes.md --quiet</code> writes the Release body and prints nothing. <code>--changelog</code> prepends one Markdown section. With <code>--changelog-title v1.4.0</code> on an untagged <code>HEAD</code>, that section's compare link ends at <code>v1.4.0</code> (v0.3.6+). Without <code>--changelog-title</code>, an untagged <code>HEAD</code> is titled <code>Unreleased</code>. The command does not commit the file. The section date is <code>--date YYYY-MM-DD</code> (default: today, UTC), not the date of an existing tag.</p>
+
+    <h2>What those commands write</h2>
+    <p>Start: the last tag is <code>v1.3.2</code>, then <code>feat: add --json output (#12)</code> and <code>fix: handle empty config (#13)</code>. <code>--next-version</code> prints <code>v1.4.0</code> (a <code>feat</code> is a minor bump, which matches commitizen's MINOR row for <code>feat</code>). <code>notes.md</code> is the Release body. Because <code>HEAD</code> is not tagged yet, the range ends at <code>HEAD</code>:</p>
+    <pre><code>## What's changed
+
+### Features
+
+- add --json output (#12) (`4a5b395`) — Ada Lovelace
+
+### Fixes
+
+- handle empty config (#13) (`7e08d2c`) — Ada Lovelace
+
+---
+
+Range: `v1.3.2` → `HEAD`.
+
+**Full changelog:** https://github.com/you/project/compare/v1.3.2...HEAD</code></pre>
+    <p><code>CHANGELOG.md</code> gains this section above the previous entries. <code>(#12)</code> becomes a pull request link when <code>origin</code> is a github.com remote (v0.3.5+). The heading is <code>## [v1.4.0] - DATE</code>, not commitizen's <code># &lt;version&gt; (&lt;date&gt;)</code> block, and older sections are not regenerated:</p>
+    <pre><code>## [v1.4.0] - 2026-11-20
+
+### Features
+
+- add --json output ([#12](https://github.com/you/project/pull/12)) (`4a5b395`) — Ada Lovelace
+
+### Fixes
+
+- handle empty config ([#13](https://github.com/you/project/pull/13)) (`7e08d2c`) — Ada Lovelace
+
+**Full changelog:** https://github.com/you/project/compare/v1.3.2...v1.4.0</code></pre>
+    <p>Both blocks come from running those three commands against a scratch repository in relnote's test suite (<code>tests/test_commitizen_docs.py</code>). Your hashes and the date differ. A squash-merged pull request whose title is already <code>feat: … (#12)</code> is one commit, so it shows up as one line. Details: <a href="squash-merge.html">squash-merged PR titles</a>.</p>
+
+    <h2>cz bump, including the version file</h2>
+    <p><code>cz bump</code> picks the version, updates <code>version_files</code> and the version in the commitizen config, and by default creates a commit and a tag. The changelog is included when <code>update_changelog_on_bump</code> is set or you pass <code>--changelog</code>. <code>examples/release.sh</code> is the local stand-in for that release step: next tag from <code>relnote --next-version</code>, one changelog section, an optional version-file edit, a <code>chore(release)</code> commit, and an annotated tag. <code>--dry-run</code> prints the plan and writes nothing. Nothing in the script is pushed. It does not read <code>version_files</code>.</p>
+    <pre><code>curl -fsSL -o release.sh https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+chmod +x release.sh
+./release.sh --dry-run --bump-file pyproject.toml
+./release.sh --bump-file pyproject.toml</code></pre>
+    <p>That URL is <a href="https://github.com/loki-inu/relnote/blob/v0.3.8/examples/release.sh"><code>examples/release.sh</code> on the v0.3.8 tag</a>. The v0.3.8 release assets are <code>relnote</code>, <code>relnote.pyz</code>, and <code>SHA256SUMS</code>, so the script is not a release asset. It calls <code>relnote</code> on <code>PATH</code>. Pass <code>--bump-file</code> again for another file, such as <code>src/__version__.py</code>, when that file's first version line is the one you want changed. A pattern such as <code>packages/*/pyproject.toml:version</code> has no equivalent. Guide for a Python package that also publishes: <a href="python-package.html">Python package releases</a>.</p>
+
+    <h2>Draft a Release when the tag is pushed</h2>
+    <p>This is the tag-push workflow from the <a href="github-action.html">GitHub Action guide</a> and from <a href="https://github.com/loki-inu/relnote/blob/v0.3.8/examples/draft-release.yml"><code>examples/draft-release.yml</code></a>. Copy it to <code>.github/workflows/draft-release.yml</code>. Push a tag such as <code>v1.4.0</code> and a draft Release appears with the notes since the previous tag. You review it and press Publish. There is no <code>cz bump</code> step. The Release body is the relnote stdout, not <code>cz bump --changelog-to-stdout</code>.</p>
+    <pre><code>name: Draft release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: relnote
+        uses: loki-inu/relnote@v0.3.8
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          name: ${{ github.ref_name }}
+          body: ${{ steps.relnote.outputs.notes }}</code></pre>
+    <p><code>fetch-depth: 0</code> is required so the checkout has tags. <code>contents: write</code> is for the release step. The relnote step only reads the checkout. On a tag push, <code>HEAD</code> is the new tag, so the range and the compare link end at that tag (v0.3.4+), not at <code>HEAD</code>.</p>
+    <p>No third-party release action? The guide's GitHub CLI step passes the notes through the environment, not inline in the script (commit subjects contain backticks):</p>
+    <pre><code>      - run: gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ steps.relnote.outputs.notes }}</code></pre>
+
+    <h2>Or create the Release from a button</h2>
+    <p>This is the <code>workflow_dispatch</code> job from the same guide. <code>next-version</code> is the tag. <code>has-changes</code> is <code>false</code> when there is nothing new, and the step still succeeds, so the <code>gh</code> step is gated on it. <code>gh release create</code> makes the tag at <code>--target</code>.</p>
+    <pre><code>name: Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: relnote
+        uses: loki-inu/relnote@v0.3.8
+      - if: steps.relnote.outputs.has-changes == 'true'
+        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.relnote.outputs.next-version }}
+          NOTES: ${{ steps.relnote.outputs.notes }}
+      - if: steps.relnote.outputs.has-changes != 'true'
+        run: echo "Nothing to release since the last tag."</code></pre>
+    <p>Set <code>fail-on-empty: true</code> if an empty range should fail the step. An unknown <code>since</code> ref still fails. Inputs and outputs: the <a href="github-action.html">Action guide</a>.</p>
+
+    <h2>Map the commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>commitizen</th><th>relnote</th></tr></thead>
+        <tbody>
+          <tr><td><code>pipx install commitizen</code> (or uv, brew, or pip)</td><td>The v0.3.8 zipapp above, or <code>python3 -m relnote</code> from a checkout</td></tr>
+          <tr><td><code>cz commit</code> / <code>cz c</code></td><td>No equivalent. Write the conventional subject yourself, or keep <code>cz commit</code> for the prompt</td></tr>
+          <tr><td><code>cz check --rev-range main..HEAD</code></td><td>No equivalent. relnote does not lint commit messages</td></tr>
+          <tr><td><code>cz bump</code></td><td><code>relnote --next-version</code> prints the tag. <code>examples/release.sh --bump-file pyproject.toml</code> applies it: first version line, <code>CHANGELOG.md</code>, <code>chore(release)</code> commit, annotated tag. It does not read <code>version_files</code></td></tr>
+          <tr><td><code>cz bump --get-next</code></td><td><code>python3 -m relnote --next-version</code>. The increment rules differ for <code>docs</code>, <code>chore</code>, and other types that are not <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>refactor</code>, or breaking. See the table above</td></tr>
+          <tr><td><code>cz bump --changelog</code> or <code>update_changelog_on_bump</code></td><td><code>release.sh</code> always prepends the changelog section. On its own: <code>python3 -m relnote --changelog CHANGELOG.md --changelog-title v1.4.0</code></td></tr>
+          <tr><td><code>cz changelog</code> / <code>cz ch</code></td><td><code>python3 -m relnote --changelog CHANGELOG.md</code>. One new section. Older sections stay. The file is not rebuilt from every tag</td></tr>
+          <tr><td><code>cz changelog --incremental</code></td><td>No separate flag. <code>--changelog</code> is already a prepend. A duplicate title is refused instead of rewritten</td></tr>
+          <tr><td><code>cz changelog --file-name CHANGES.md</code></td><td><code>--changelog CHANGES.md</code>. Markdown section only. relnote does not take a Jinja <code>--template</code></td></tr>
+          <tr><td><code>cz bump --changelog --changelog-to-stdout &gt; body.md</code></td><td><code>python3 -m relnote --output notes.md --quiet</code> writes the Release body. Publish with the workflows above. Neither command creates the GitHub Release by itself</td></tr>
+          <tr><td><code>cz bump --prerelease beta</code></td><td>Not supported. <code>release.sh --release-as v1.4.0-rc.1</code> uses that exact tag and does not compute the next pre-release</td></tr>
+          <tr><td><code>version_files</code> and <code>--version-files-only</code></td><td><code>--bump-file FILE</code>, first version line only, and only when you run <code>release.sh</code> without <code>--dry-run</code>. The relnote CLI itself does not edit the file</td></tr>
+          <tr><td><code>--annotated-tag</code> (default is a lightweight tag)</td><td><code>release.sh</code> always creates an annotated tag. There is no lightweight-tag switch</td></tr>
+          <tr><td><code>--tag-format '$version'</code> (the documented default)</td><td><code>--tag-prefix PREFIX</code> limits which tags count. The printed tag keeps a leading <code>v</code> from the previous tag. Guide: <a href="monorepo.html">monorepo</a></td></tr>
+          <tr><td><code>.cz.toml</code> or <code>[tool.commitizen]</code> in <code>pyproject.toml</code></td><td>No config file. relnote does not read either one. <code>--path DIR</code> limits commits to a directory</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>FAQ</h2>
+    <h3>When should I keep commitizen?</h3>
+    <p>Keep commitizen when you want the interactive <code>cz commit</code> prompt, <code>cz check</code> to lint commit messages, <code>version_files</code> with patterns or globs, pre-releases (<code>alpha</code>, <code>beta</code>, or <code>rc</code>), or customizable rules and changelog templates. relnote does not prompt, does not lint messages, does not read <code>version_files</code>, and does not compute a pre-release bump.</p>
+    <h3>Does relnote run cz commit or cz check?</h3>
+    <p>No. relnote reads commit subjects that are already conventional. It does not ask for a type, scope, or subject, and it does not validate a message or a revision range. Keep <code>cz commit</code> and <code>cz check</code> if you still want those.</p>
+    <h3>Does relnote read .cz.toml or pyproject.toml?</h3>
+    <p>No. Commitizen searches <code>.cz.toml</code>, then <code>cz.toml</code>, <code>.cz.json</code>, <code>cz.json</code>, <code>.cz.yaml</code>, <code>cz.yaml</code>, and then <code>pyproject.toml</code> under <code>[tool.commitizen]</code>. The first valid file wins. relnote has no config file and does not read any of those. <code>--changelog-title</code> names the section you pass. <code>--next-version</code> prints the next tag from the commits. <code>examples/release.sh --bump-file</code> sets the first version line in a file you name.</p>
+    <h3>How is this different from the conventional-changelog page?</h3>
+    <p>The <a href="conventional-changelog-alternative.html">conventional-changelog page</a> is the Node stack: <code>conventional-changelog</code> presets and <code>cz-cli</code> prompts. Those CLIs do not bump or tag. This page is commitizen-tools/commitizen, the Python <code>cz</code> command, which does <code>cz bump</code> and <code>cz changelog</code>. relnote still does not prompt or lint.</p>
+    <h3>Should I pin versions?</h3>
+    <p>Yes. Pin the curl URL and the <code>loki-inu/relnote</code> action to the same tag (this page uses <code>v0.3.8</code>). The commitizen facts here are from the official Commitizen documentation (introduction, bump, changelog, check, and configuration file). The current package on PyPI is commitizen 4.20.1, which requires Python 3.10 or newer and older than 4. Floating <code>latest</code> on the relnote zipapp can change behaviour under you.</p>
+
+    <footer>
+      <p>relnote is MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+  </main>
+</body>
+</html>
