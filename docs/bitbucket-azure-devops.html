@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote</title>
+  <meta name="description" content="Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/bitbucket-azure-devops.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote">
+  <meta property="og:description" content="Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/bitbucket-azure-devops.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote">
+  <meta name="twitter:description" content="Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://loki-inu.github.io/relnote/bitbucket-azure-devops.html#webpage",
+        "url": "https://loki-inu.github.io/relnote/bitbucket-azure-devops.html",
+        "name": "Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote",
+        "description": "Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.",
+        "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/" },
+          { "@type": "ListItem", "position": 2, "name": "Bitbucket Pipelines and Azure DevOps Pipelines", "item": "https://loki-inu.github.io/relnote/bitbucket-azure-devops.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Write conventional-commit release notes on a tag push with relnote",
+        "step": [
+          { "@type": "HowToStep", "name": "Run on the tag", "text": "In Bitbucket, a pipelines.tags entry such as v* runs when that tag is pushed. In Azure DevOps, trigger.tags.include lists the tags, and branches.exclude * keeps branch pushes out because branch and tag filters are OR. Set pr: none so pull requests do not start the pipeline." },
+          { "@type": "HowToStep", "name": "Fetch history and tags", "text": "Bitbucket's default clone depth is 50. Set clone.depth to full. Azure Pipelines checkout defaults to a shallow fetch, and new pipelines do not sync tags. Set fetchDepth to 0 and fetchTags to true." },
+          { "@type": "HowToStep", "name": "Install the pinned zipapp", "text": "curl the v0.3.8 relnote asset and SHA256SUMS, check the sum with sha256sum -c, and chmod +x. The file needs Python 3.11+ and git." },
+          { "@type": "HowToStep", "name": "Write RELEASE_NOTES.md", "text": "Run ./relnote --until TAG --output RELEASE_NOTES.md --quiet. TAG is BITBUCKET_TAG or BUILD_SOURCEBRANCHNAME. Because that ref is the tag being released, the notes start at the previous tag." },
+          { "@type": "HowToStep", "name": "Publish the file", "text": "Keep RELEASE_NOTES.md as a Bitbucket step artifact or an Azure Pipeline artifact. Optionally POST it to the Bitbucket Downloads API, or pass the path to the GitHubRelease task with releaseNotesSource filePath and addChangeLog false." }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="ci.html">CI</a> · <a href="single-file.html">Single-file install</a> · <a href="github-action.html">GitHub Action</a> · <a href="gitea-forgejo.html">Gitea and Forgejo</a> · <a href="changelog.html">CHANGELOG.md</a></p>
+    <h1>Release notes in Bitbucket Pipelines and Azure DevOps Pipelines</h1>
+    <p class="tag">On a tag push, download the relnote v0.3.8 zipapp, write <code>RELEASE_NOTES.md</code> for that tag, and keep the file as a pipeline artifact. relnote reads the local clone. It does not call Bitbucket or Azure DevOps.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote">relnote v0.3.8</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS">SHA256SUMS</a>
+      · <a href="single-file.html">Single-file install</a>
+      · <a href="https://github.com/loki-inu/relnote">Source (MIT)</a>
+    </div>
+
+    <h2>The tag range</h2>
+    <p><code>--until</code> is the tag that started the pipeline (<code>BITBUCKET_TAG</code>, or <code>BUILD_SOURCEBRANCHNAME</code> in Azure DevOps). When that ref is itself a tag, relnote starts at the tag before it, so the file is this release. <code>--output RELEASE_NOTES.md --quiet</code> writes the file and does not print it. <code>--quiet</code> without <code>--output</code> or <code>--changelog</code> exits 2.</p>
+    <p>A clone that stops before the previous tag makes the range wrong. Bitbucket's default depth is the last 50 commits. Azure Pipelines' checkout is shallow unless <code>fetchDepth</code> is <code>0</code>, and pipelines created after September 2022 do not sync tags unless <code>fetchTags</code> is true. The examples below turn those defaults off.</p>
+    <p>If the range has no commits, relnote exits 1 and prints <code>relnote: no commits in range SINCE..UNTIL</code>. The step fails. A <strong>Full changelog</strong> compare link is added only when <code>origin</code> is a <code>github.com</code> remote. A Bitbucket or Azure Repos <code>origin</code> keeps the range line.</p>
+
+    <h2>Bitbucket Pipelines</h2>
+    <p>Save this as <code>bitbucket-pipelines.yml</code>. <a href="https://support.atlassian.com/bitbucket-cloud/docs/pipeline-start-conditions/">Tag pipelines</a> match the glob against the tag, including annotated tags. The default pipeline does not run on a tag push. <code>clone.depth: full</code> is a <a href="https://support.atlassian.com/bitbucket-cloud/docs/git-clone-behavior/">clone option</a> on the step (the default is 50). <code>BITBUCKET_TAG</code> is set only for a tag pipeline.</p>
+    <p><code>image: python:3.12</code> is the Debian image. It has Python 3.12, git, and curl. The <code>-slim</code> and <code>-alpine</code> tags do not include git. The same four download lines are the <a href="single-file.html">pinned install</a>: the v0.3.8 zipapp, <code>SHA256SUMS</code>, and <code>sha256sum -c</code>.</p>
+    <pre><code>pipelines:
+  tags:
+    'v*':
+      - step:
+          name: Release notes
+          image: python:3.12
+          clone:
+            depth: full
+          script:
+            - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+            - curl -fsSL -o SHA256SUMS https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS
+            - grep ' relnote$' SHA256SUMS | sha256sum -c -
+            - chmod +x relnote
+            - ./relnote --version
+            - ./relnote --until "$BITBUCKET_TAG" --output RELEASE_NOTES.md --quiet
+          artifacts:
+            - RELEASE_NOTES.md</code></pre>
+    <p><code>artifacts</code> paths are relative to <code>BITBUCKET_CLONE_DIR</code>. Later steps receive the file, and the pipeline result page can download it. That is the publish step. No token.</p>
+
+    <h3>Downloads API</h3>
+    <p>To keep the file on the repository Downloads page, <a href="https://developer.atlassian.com/cloud/bitbucket/rest/api-group-downloads/">POST <code>/2.0/repositories/{workspace}/{repo_slug}/downloads</code></a>. The body is <code>multipart/form-data</code> with one or more fields named <code>files</code>. The same filename replaces the existing download. The response is <code>201</code> when the upload succeeds. An API token needs the scope <code>write:repository:bitbucket</code>. An OAuth or Connect app needs <code>repository:write</code>. Pipelines does not inject that token. Add it as a secured repository variable (Repository settings, Pipelines, Repository variables). The example below calls it <code>DOWNLOADS_TOKEN</code>. <code>BITBUCKET_WORKSPACE</code> and <code>BITBUCKET_REPO_SLUG</code> are built in.</p>
+    <pre><code>      - step:
+          name: Upload RELEASE_NOTES.md
+          image: python:3.12
+          script:
+            - |
+              set -eu
+              cp RELEASE_NOTES.md "RELEASE_NOTES-${BITBUCKET_TAG}.md"
+              curl -fsS -X POST \
+                -H "Authorization: Bearer ${DOWNLOADS_TOKEN}" \
+                -F "files=@RELEASE_NOTES-${BITBUCKET_TAG}.md" \
+                "https://api.bitbucket.org/2.0/repositories/${BITBUCKET_WORKSPACE}/${BITBUCKET_REPO_SLUG}/downloads"</code></pre>
+    <p>Put that step after the notes step, under the same <code>'v*'</code> list. The notes artifact is downloaded at the start of the step. The copy gives each tag its own filename, so a later tag does not replace an earlier file.</p>
+
+    <h2>Azure DevOps Pipelines</h2>
+    <p>Save this as <code>azure-pipelines.yml</code>. <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git?view=azure-devops#ci-triggers">CI triggers</a> for Azure Repos Git, and the same block for a GitHub repository, treat branch filters and tag filters as OR. Excluding every branch leaves the tag filter. Tags do not start a pipeline unless <code>tags</code> is set. <code>pr: none</code> turns off the separate pull request trigger. <code>'*'</code> is quoted because a bare <code>*</code> is not a plain string in this YAML.</p>
+    <p><code>Build.SourceBranch</code> for a tag is <code>refs/tags/v1.3.0</code>. <code>Build.SourceBranchName</code> is the last segment, <code>v1.3.0</code>, exposed to the script as <code>BUILD_SOURCEBRANCHNAME</code>. The job condition uses the same ref prefix as the <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/github-release-v1?view=azure-pipelines">GitHubRelease task</a> examples.</p>
+    <pre><code>trigger:
+  branches:
+    exclude:
+      - '*'
+  tags:
+    include:
+      - v*
+
+pr: none
+
+jobs:
+- job: release_notes
+  condition: startsWith(variables['Build.SourceBranch'], 'refs/tags/v')
+  pool:
+    vmImage: ubuntu-latest
+  steps:
+    - checkout: self
+      fetchDepth: 0
+      fetchTags: true
+    - task: UsePythonVersion@0
+      displayName: Python 3.12
+      inputs:
+        versionSpec: '3.12'
+    - script: |
+        set -eu
+        base=https://github.com/loki-inu/relnote/releases/download/v0.3.8
+        curl -fsSL -o relnote "$base/relnote"
+        curl -fsSL -o SHA256SUMS "$base/SHA256SUMS"
+        grep ' relnote$' SHA256SUMS | sha256sum -c -
+        chmod +x relnote
+        ./relnote --version
+        ./relnote --until "$BUILD_SOURCEBRANCHNAME" --output RELEASE_NOTES.md --quiet
+      displayName: Write RELEASE_NOTES.md
+    - publish: $(System.DefaultWorkingDirectory)/RELEASE_NOTES.md
+      artifact: RELEASE_NOTES</code></pre>
+    <p><code>fetchDepth: 0</code> fetches all history and overrides the pipeline setting for shallow fetch. <code>fetchTags: true</code> syncs tags and overrides the Sync tags setting. <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/use-python-version-v0?view=azure-pipelines"><code>UsePythonVersion@0</code></a> puts Python 3.12 on <code>PATH</code>, which the zipapp shebang (<code>#!/usr/bin/env python3</code>) needs. Quote <code>3.12</code>. An unquoted <code>3.10</code> is parsed as the number <code>3.1</code>. <code>ubuntu-latest</code> has git, curl, and <code>sha256sum</code>. The <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/artifacts/pipeline-artifacts?view=azure-devops"><code>publish</code> keyword</a> is the Publish Pipeline Artifact task. <code>targetPath</code> may be a file. The run's artifact is named <code>RELEASE_NOTES</code>.</p>
+
+    <h3>GitHubRelease task</h3>
+    <p>When this pipeline should also open a GitHub Release, add the task after the script. It needs a GitHub service connection (OAuth or a personal access token) named in <code>gitHubConnection</code>. <code>repositoryName</code> defaults to <code>$(Build.Repository.Name)</code>, which is <code>owner/name</code> when the pipeline repository is that GitHub repo. <code>tagSource: gitTag</code> uses the tag on the commit. <code>releaseNotesSource: filePath</code> and <code>releaseNotesFilePath</code> take <code>RELEASE_NOTES.md</code>. <code>addChangeLog</code> defaults to <code>true</code> and would append another list of commits, so set it to <code>false</code>. <code>isDraft</code> defaults to <code>false</code> (published). <code>assets</code> defaults to everything in <code>$(Build.ArtifactStagingDirectory)</code>. Point it at the notes file so that default is not what gets uploaded.</p>
+    <pre><code>    - task: GitHubRelease@1
+      displayName: Draft the GitHub Release
+      inputs:
+        gitHubConnection: github-connection
+        repositoryName: $(Build.Repository.Name)
+        action: create
+        target: $(Build.SourceVersion)
+        tagSource: gitTag
+        title: $(Build.SourceBranchName)
+        releaseNotesSource: filePath
+        releaseNotesFilePath: $(System.DefaultWorkingDirectory)/RELEASE_NOTES.md
+        assets: $(System.DefaultWorkingDirectory)/RELEASE_NOTES.md
+        isDraft: true
+        addChangeLog: false</code></pre>
+    <p><code>github-connection</code> is the name you gave the service connection, not a variable Azure DevOps fills in. <code>target</code> defaults to <code>$(Build.SourceVersion)</code>, the commit being built. Without a GitHub connection, stop at the <code>publish</code> step. The artifact is the notes.</p>
+
+    <h2>Flags in these jobs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Flag</th><th>In the examples</th></tr></thead>
+        <tbody>
+          <tr><td><code>--until TAG</code></td><td>End of the range. A tag here starts the notes at the previous tag.</td></tr>
+          <tr><td><code>--output RELEASE_NOTES.md --quiet</code></td><td>Write the file. Exit 1 if the parent directory is missing.</td></tr>
+          <tr><td><code>--version</code></td><td>Print <code>relnote 0.3.8</code> before the notes, so the log shows the pin.</td></tr>
+          <tr><td><code>--since REF</code></td><td>Not set above. Use it when the start tag should not be "the tag before <code>--until</code>".</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One package in a monorepo: add <code>--path</code> and <code>--tag-prefix</code>. See <a href="monorepo.html">monorepo release notes</a>. Other CI systems: <a href="ci.html">GitLab CI, Jenkins, or any CI</a>.</p>
+
+    <footer>
+      <p><a href="./">relnote docs</a> · <a href="ci.html">GitLab CI, Jenkins or any CI</a> · <a href="single-file.html">Single-file install</a> · <a href="github-action.html">GitHub Action</a> · <a href="https://github.com/loki-inu/relnote">Source (MIT)</a></p>
+    </footer>
+  </main>
+</body>
+</html>
