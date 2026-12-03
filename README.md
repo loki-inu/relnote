@@ -222,7 +222,7 @@ If `--until` (default `HEAD`) is itself tagged, the default range starts at the 
 
 ### CHANGELOG.md
 
-`--changelog` writes the same grouped notes into a Keep a Changelog style file. The new section goes above the newest `## ` entry; your header and older entries stay byte-for-byte the same. Running it twice for the same title is refused, so a re-run in CI cannot duplicate a release. From v0.3.5, when `origin` is a `github.com` remote, the squash-merge reference `(#41)` in each changelog bullet becomes a link to that pull request (GitHub autolinks `#41` in a Release body but not in a Markdown file); stdout keeps the short form.
+`--changelog` writes the same grouped notes into a file shaped like [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): a `## [title] - YYYY-MM-DD` section. The headings are Breaking, Features, Fixes, and Other, not Added, Changed, Deprecated, Removed, Fixed, and Security. There is no flag to rename them. Guide: [Keep a Changelog](https://loki-inu.github.io/relnote/keep-a-changelog.html). The new section goes above the newest `## ` entry; your header and older entries stay byte-for-byte the same. Running it twice for the same title is refused, so a re-run in CI cannot duplicate a release. From v0.3.5, when `origin` is a `github.com` remote, the squash-merge reference `(#41)` in each changelog bullet becomes a link to that pull request (GitHub autolinks `#41` in a Release body but not in a Markdown file); stdout keeps the short form.
 
 Squash-merging PRs with Conventional Commits titles? Each PR is already one commit like `feat(api): add paging (#41)`, so relnote gives grouped notes with no labels or API: [Release notes from squash-merged PR titles](https://loki-inu.github.io/relnote/squash-merge.html).
 

@@ -139,7 +139,7 @@
 </head>
 <body>
   <main>
-    <p class="tag"><a href="./">relnote docs</a> · <a href="single-file.html">Single-file</a> · <a href="compare.html">Compare</a> · <a href="offline-github-release-notes.html">Offline notes</a> · <a href="gh-extension.html">gh relnote</a> · <a href="next-version.html">Next version</a> · <a href="pre-commit.html">pre-commit / git hooks</a></p>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="single-file.html">Single-file</a> · <a href="compare.html">Compare</a> · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a> · <a href="offline-github-release-notes.html">Offline notes</a> · <a href="gh-extension.html">gh relnote</a> · <a href="next-version.html">Next version</a> · <a href="pre-commit.html">pre-commit / git hooks</a></p>
     <h1>Generate CHANGELOG.md from conventional commits, without a config file</h1>
     <p class="tag">relnote reads your git history from the latest tag to <code>HEAD</code>, groups <code>feat</code>, <code>fix</code>, and breaking changes, and prepends one release section to <code>CHANGELOG.md</code>. Your header and older entries are left exactly as they were.</p>
     <div class="links">
@@ -185,6 +185,7 @@ All notable changes to this project are documented in this file.
 ## [v1.2.0] - 2026-09-01
 …</code></pre>
     <p>Illustrative output from a made-up history. A missing file is created with the <code># Changelog</code> header. The new section goes above the first <code>## </code> heading, after any preamble. The compare link appears when <code>origin</code> is a <code>github.com</code> remote. From v0.3.5 the same remote turns a squash-merge reference like <code>(#41)</code> into <code>([#41](https://github.com/you/project/pull/41))</code>, because GitHub does not autolink <code>#41</code> inside a Markdown file. See <a href="squash-merge.html">release notes from squash-merged PR titles</a>.</p>
+    <p>Those headings are relnote’s, not the <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a> set (Added, Changed, Deprecated, Removed, Fixed, Security). There is no flag to rename them. What matches the convention, and what to edit by hand, is on <a href="keep-a-changelog.html">Keep a Changelog</a>.</p>
 
     <h2>Safe to re-run</h2>
     <ul>
