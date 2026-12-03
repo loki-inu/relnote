@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Keep a Changelog 1.1.0 for CHANGELOG.md — relnote</title>
+  <meta name="description" content="relnote prepends a CHANGELOG.md section in the Keep a Changelog shape (## [version] - YYYY-MM-DD, newest first). Headings are Breaking, Features, Fixes, and Other. keepachangelog.com 1.1.0 uses Added, Changed, Deprecated, Removed, Fixed, and Security. No flag renames them; edit the file. Unreleased is a title, not a section that moves forward on release.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/keep-a-changelog.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Keep a Changelog 1.1.0 for CHANGELOG.md — relnote">
+  <meta property="og:description" content="relnote prepends a CHANGELOG.md section in the Keep a Changelog shape (## [version] - YYYY-MM-DD, newest first). Headings are Breaking, Features, Fixes, and Other. keepachangelog.com 1.1.0 uses Added, Changed, Deprecated, Removed, Fixed, and Security. No flag renames them; edit the file. Unreleased is a title, not a section that moves forward on release.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/keep-a-changelog.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Keep a Changelog 1.1.0 for CHANGELOG.md — relnote">
+  <meta name="twitter:description" content="relnote prepends a CHANGELOG.md section in the Keep a Changelog shape (## [version] - YYYY-MM-DD, newest first). Headings are Breaking, Features, Fixes, and Other. keepachangelog.com 1.1.0 uses Added, Changed, Deprecated, Removed, Fixed, and Security. No flag renames them; edit the file. Unreleased is a title, not a section that moves forward on release.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://loki-inu.github.io/relnote/keep-a-changelog.html#webpage",
+        "url": "https://loki-inu.github.io/relnote/keep-a-changelog.html",
+        "name": "Keep a Changelog 1.1.0 for CHANGELOG.md — relnote",
+        "description": "relnote prepends a CHANGELOG.md section in the Keep a Changelog shape (## [version] - YYYY-MM-DD, newest first). Headings are Breaking, Features, Fixes, and Other. keepachangelog.com 1.1.0 uses Added, Changed, Deprecated, Removed, Fixed, and Security. No flag renames them; edit the file. Unreleased is a title, not a section that moves forward on release.",
+        "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/" },
+          { "@type": "ListItem", "position": 2, "name": "Keep a Changelog 1.1.0", "item": "https://loki-inu.github.io/relnote/keep-a-changelog.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Prepend a Keep a Changelog section with relnote and edit the headings",
+        "step": [
+          { "@type": "HowToStep", "name": "Install relnote", "text": "Download the v0.3.8 zipapp, or run python3 -m relnote from a checkout. Python 3.11+ and git on PATH. No config file." },
+          { "@type": "HowToStep", "name": "Prepend the section", "text": "Run python3 -m relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --date 2026-12-03 --quiet. The new ## [v1.3.0] - 2026-12-03 section is inserted before the first ## heading. Headings inside it are Breaking, Features, Fixes, and Other." },
+          { "@type": "HowToStep", "name": "Rename headings by hand", "text": "There is no flag to rename headings. Change ### Features to ### Added and ### Fixes to ### Fixed if you want keepachangelog.com 1.1.0 names. Add Changed, Deprecated, Removed, and Security yourself. The next run prepends a new section and leaves this edit in place." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does relnote write Added, Changed, Deprecated, Removed, Fixed, and Security?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The headings are Breaking, Features, Fixes, and Other. feat goes under Features, fix under Fixes, and a type! subject or a BREAKING CHANGE footer under Breaking. docs, style, refactor, perf, test, build, ci, chore, revert, and any other subject go under Other. Nothing selects Changed, Deprecated, Removed, or Security. No flag renames a heading. Edit the file after the run." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Unreleased work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "If you omit --changelog-title and HEAD is not tagged, the heading is ## [Unreleased] - YYYY-MM-DD. The date is always written. relnote does not rename that heading to a version, and it does not add bullets to an Unreleased section that is already in the file. That run exits 1 with changelog already has a section for Unreleased. At release, edit the heading, or pass --changelog-title for a new section." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a later run rewrite older sections or my edits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The new section is inserted before the first ## heading. The preamble and older sections stay. A second run with the same title exits 1 and leaves the file unchanged, so a renamed heading or a deleted bullet stays until you change that text yourself." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the compare link go?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Inside the section, as a Full changelog line, and only when origin is a github.com remote. relnote does not write reference-style links at the bottom of the file. On an untagged HEAD, a version-shaped --changelog-title becomes the right-hand side of that URL, so --changelog-title v1.3.0 compares to v1.3.0 and --changelog-title 1.3.0 compares to 1.3.0." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="compare.html">Compare</a> · <a href="next-version.html">Next version</a> · <a href="github-action.html">GitHub Action</a> · <a href="single-file.html">Single-file</a></p>
+    <h1>Keep a Changelog 1.1.0, and what relnote writes</h1>
+    <p class="tag"><a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a> is a convention for <code>CHANGELOG.md</code>: newest version first, a <code>YYYY-MM-DD</code> date, and six headings (Added, Changed, Deprecated, Removed, Fixed, Security). relnote can prepend one section from conventional commits. The heading shape matches. The six names do not. Flag-by-flag behavior of <code>--changelog</code> is on the <a href="changelog.html">CHANGELOG.md guide</a>. This page is the format comparison.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">relnote on GitHub</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8 release</a>
+      · <a href="https://keepachangelog.com/en/1.1.0/">keepachangelog.com/en/1.1.0</a>
+      · <a href="changelog.html">CHANGELOG.md guide</a>
+      · <a href="next-version.html">Next version</a>
+    </div>
+
+    <h2>What 1.1.0 specifies</h2>
+    <p>The <a href="https://keepachangelog.com/en/1.1.0/">1.1.0 page</a> asks for a file named <code>CHANGELOG.md</code>, versions in reverse chronological order, an ISO date on each release, and grouped changes. The sample header is:</p>
+    <pre><code># Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).</code></pre>
+    <p>The sample release heading is <code>## [1.1.0] - 2019-02-15</code>, with no <code>v</code> inside the brackets. An <code>## [Unreleased]</code> section sits at the top with no date, and you rename it when you cut the release. Compare links are reference definitions at the bottom of the file (<code>[1.1.0]: https://github.com/owner/repo/compare/v1.0.0...v1.1.0</code>). A yanked release is <code>## [0.0.5] - 2014-12-13 [YANKED]</code>. The same page says a commit log is a poor changelog, because a changelog entry should be the notable difference, written for a reader.</p>
+
+    <h2>What relnote writes</h2>
+    <p>There is no config file and no flag that selects a template. These are the headings the code emits, in this order, and only when that group has commits:</p>
+    <ul>
+      <li><strong>Breaking</strong> — a <code>type!</code> subject (<code>feat!:</code>, <code>fix!:</code>, and the other types below), or a <code>BREAKING CHANGE:</code> / <code>BREAKING-CHANGE:</code> footer. The footer text is a nested bullet.</li>
+      <li><strong>Features</strong> — <code>feat</code> and <code>feat(scope)</code>. A scope is rendered as <code>**scope:**</code>.</li>
+      <li><strong>Fixes</strong> — <code>fix</code> and <code>fix(scope)</code>.</li>
+      <li><strong>Other</strong> — <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>, and any subject that is not one of those types. A recognized type is bolded (<code>**docs:**</code>). Types are matched without regard to case.</li>
+    </ul>
+    <p><code>chore(release): v1.3.0</code> is left out unless you pass <code>--include-release-commits</code>. Merge commits are left out unless you pass <code>--include-merges</code>. A subject that looks like a token or a key is left out. There is no flag to drop <code>docs</code> or <code>chore</code> as a group, and no flag to hide the short hash or the author name.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Keep a Changelog 1.1.0</th><th>relnote</th></tr></thead>
+        <tbody>
+          <tr><td>New file</td><td><code># Changelog</code>, then “will be documented”, then the keepachangelog and Semantic Versioning lines</td><td><code># Changelog</code>, then “All notable changes to this project are documented in this file.” The two extra lines are not added</td></tr>
+          <tr><td>Existing file</td><td>You maintain the preamble</td><td>Text before the first <code>## </code> heading is kept. A preamble you already wrote stays</td></tr>
+          <tr><td>Release heading</td><td><code>## [1.1.0] - 2019-02-15</code></td><td><code>## [TITLE] - YYYY-MM-DD</code>. <code>TITLE</code> is <code>--changelog-title</code>. <code>1.1.0</code> and <code>v1.1.0</code> are both accepted</td></tr>
+          <tr><td>Unreleased</td><td><code>## [Unreleased]</code>, no date, renamed on release</td><td><code>## [Unreleased] - YYYY-MM-DD</code> when the title is omitted and <code>HEAD</code> is not a tag. The date is always written. The heading is not renamed later</td></tr>
+          <tr><td>Added</td><td>New features</td><td><code>### Features</code> from <code>feat</code>. Rename the heading yourself</td></tr>
+          <tr><td>Changed</td><td>Changes to existing behavior</td><td>No heading. <code>refactor</code> and <code>perf</code> land in Other</td></tr>
+          <tr><td>Deprecated</td><td>Soon to be removed</td><td>No heading and no commit type. Add the lines yourself</td></tr>
+          <tr><td>Removed</td><td>Now removed</td><td>No heading. A removal written as <code>feat!:</code> or a <code>BREAKING CHANGE:</code> footer is Breaking</td></tr>
+          <tr><td>Fixed</td><td>Bug fixes</td><td><code>### Fixes</code> from <code>fix</code>. Rename the heading yourself</td></tr>
+          <tr><td>Security</td><td>Vulnerabilities</td><td>No heading. A <code>fix:</code> subject stays under Fixes. Move the line yourself</td></tr>
+          <tr><td>Breaking</td><td>Not a heading. The site still says to list breaking changes</td><td><code>### Breaking</code>, plus a nested <code>BREAKING CHANGE:</code> bullet when the footer has text</td></tr>
+          <tr><td>Empty groups</td><td>Left out</td><td>Left out</td></tr>
+          <tr><td>Compare link</td><td>A reference definition at the bottom of the file</td><td><code>**Full changelog:**</code> inside the section, only when <code>origin</code> is a github.com remote. Reference definitions are not written or updated</td></tr>
+          <tr><td>Yanked</td><td><code>[YANKED]</code> on the heading</td><td>Not written. Add it yourself. The title is still that section, so a later run with the same title is refused</td></tr>
+          <tr><td>Older releases</td><td>You may edit them</td><td>Not rewritten. A duplicate title exits 1 and the file is unchanged</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>Newest tag <code>v1.2.0</code>, then these commits, oldest first. <code>origin</code> is <code>https://github.com/you/project.git</code>.</p>
+    <pre><code>feat(cli): add export command (#12)
+fix: handle empty config
+docs: document the export command
+chore: tidy the makefile
+feat!: remove the v1 endpoint
+BREAKING CHANGE: clients must call /v2.</code></pre>
+    <pre><code>python3 -m relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --date 2026-12-03 --quiet</code></pre>
+    <p>The file this command created:</p>
+    <pre><code># Changelog
+
+All notable changes to this project are documented in this file.
+
+## [v1.3.0] - 2026-12-03
+
+### Breaking
+
+- remove the v1 endpoint (`f647053`) — Ada Lovelace
+  - BREAKING CHANGE: clients must call /v2.
+
+### Features
+
+- **cli:** add export command ([#12](https://github.com/you/project/pull/12)) (`80cdb87`) — Ada Lovelace
+
+### Fixes
+
+- handle empty config (`743f165`) — Ada Lovelace
+
+### Other
+
+- **chore:** tidy the makefile (`58720c7`) — Ada Lovelace
+- **docs:** document the export command (`d8e1d3e`) — Ada Lovelace
+
+**Full changelog:** https://github.com/you/project/compare/v1.2.0...v1.3.0
+</code></pre>
+    <p>That block is the file written by the command above in a scratch repository (<code>tests/test_keep_a_changelog_docs.py</code>). Short hashes follow the commits. The date is <code>--date</code>. Categories are newest commit first, and the order of categories is Breaking, Features, Fixes, Other. <code>(#12)</code> is a pull request link only in this file, and only because <code>origin</code> is github.com (v0.3.5). The Release body on stdout, if you drop <code>--quiet</code>, keeps <code>(#12)</code> as text. With no github.com <code>origin</code>, the bullet keeps <code>(#12)</code> and the <code>**Full changelog:**</code> line is absent. <code>--format plain</code> changes stdout only. The file is still these markdown headings.</p>
+    <p>A second run with <code>--changelog-title v1.3.0</code> exits 1 and prints <code>changelog already has a section for v1.3.0</code>. The file is left as it was.</p>
+
+    <h2>Edit the section by hand</h2>
+    <p>This is the same section after a hand edit. relnote did not write these headings, and there is no flag that will. <code>### Features</code> became <code>### Added</code>, <code>### Fixes</code> became <code>### Fixed</code>, the breaking bullet moved under <code>### Removed</code>, and the chore bullet moved under <code>### Changed</code>. The docs bullet was deleted. Hashes and the author name were deleted. Deprecated and Security are absent because none of the commits were either.</p>
+    <pre><code>## [1.3.0] - 2026-12-03
+
+### Added
+
+- **cli:** add export command ([#12](https://github.com/you/project/pull/12))
+
+### Changed
+
+- tidy the makefile
+
+### Removed
+
+- remove the v1 endpoint
+  - BREAKING CHANGE: clients must call /v2.
+
+### Fixed
+
+- handle empty config</code></pre>
+    <p>Do that edit before you commit <code>CHANGELOG.md</code>. The next release is prepended above this section, so the renamed headings stay. If you want the 1.1.0 bracket form, pass <code>--changelog-title 1.3.0</code> instead of editing the <code>v</code> off afterwards:</p>
+    <pre><code>python3 -m relnote --changelog CHANGELOG.md --changelog-title 1.3.0 --date 2026-12-03 --quiet</code></pre>
+    <p>On an untagged <code>HEAD</code> the compare line then ends at the title you passed. For this history that is <code>https://github.com/you/project/compare/v1.2.0...1.3.0</code>. A tag named <code>v1.3.0</code> will not match that URL. Pass <code>--changelog-title v1.3.0</code> when the tag has the <code>v</code>.</p>
+
+    <h2>Unreleased</h2>
+    <p>Omit <code>--changelog-title</code> while <code>HEAD</code> is not tagged:</p>
+    <pre><code>python3 -m relnote --changelog CHANGELOG.md --date 2026-12-03 --quiet</code></pre>
+    <p>The heading is <code>## [Unreleased] - 2026-12-03</code>. Keep a Changelog’s sample has no date on Unreleased. Delete <code> - 2026-12-03</code> yourself if you want that. There is no flag to omit the date. The default when <code>--date</code> is omitted is today in UTC.</p>
+    <p>relnote does not move an Unreleased section forward. A file that already contains <code>## [Unreleased]</code> (with or without a date) makes this command exit 1: <code>changelog already has a section for Unreleased</code>. Bullets are not added to the existing section. At release time, change <code>## [Unreleased] - 2026-12-03</code> to <code>## [v1.3.0] - 2026-12-03</code> in the editor, tag, and let the next run start a new Unreleased section from commits after that tag. Or skip Unreleased and pass <code>--changelog-title</code> only when you cut the release, which is the flow on the <a href="changelog.html">CHANGELOG.md guide</a>.</p>
+
+    <h2>A file you already keep</h2>
+    <p>If <code>CHANGELOG.md</code> already has the 1.1.0 preamble and older <code>## [1.2.0]</code> sections, the new section is inserted after that preamble and before the first <code>## </code> heading. Older sections stay byte for byte, including reference definitions at the bottom. relnote does not retarget an <code>[Unreleased]:</code> link and does not add <code>[v1.3.0]:</code>. Add those lines yourself if you use them.</p>
+    <p>To mark a release yanked, edit the heading to <code>## [0.0.5] - 2014-12-13 [YANKED]</code>. relnote still treats that as the section for <code>0.0.5</code>, so another run with <code>--changelog-title 0.0.5</code> is refused.</p>
+    <p><code>--next-version</code> prints the next tag (breaking bumps major, <code>feat</code> bumps minor, anything else bumps patch; while the major is 0, a breaking change bumps minor). It does not write the Semantic Versioning sentence into the file. See <a href="next-version.html">next version</a>.</p>
+
+    <h2>Install and run</h2>
+    <p>Python 3.11+ and git on <code>PATH</code>. The v0.3.8 zipapp is the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI.</p>
+    <pre><code>mkdir -p ~/.local/bin
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+chmod +x ~/.local/bin/relnote</code></pre>
+    <p>In GitHub Actions the inputs are <code>changelog</code> and <code>changelog-title</code>. There is no date input, so the section date is today UTC. The action edits the file in the runner only. Committing it, and any heading rename, is a later step. Full workflow: <a href="changelog.html">CHANGELOG.md from conventional commits</a> and the <a href="github-action.html">GitHub Action guide</a>.</p>
+    <pre><code>- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: loki-inu/relnote@v0.3.8
+  with:
+    changelog: CHANGELOG.md
+    changelog-title: v1.3.0</code></pre>
+
+    <h2>FAQ</h2>
+    <h3>Does relnote write Added, Changed, Deprecated, Removed, Fixed, and Security?</h3>
+    <p>No. The headings are Breaking, Features, Fixes, and Other. <code>feat</code> goes under Features, <code>fix</code> under Fixes, and a <code>type!</code> subject or a <code>BREAKING CHANGE:</code> footer under Breaking. <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>, and any other subject go under Other. Nothing selects Changed, Deprecated, Removed, or Security. No flag renames a heading. Edit the file after the run.</p>
+    <h3>How does Unreleased work?</h3>
+    <p>If you omit <code>--changelog-title</code> and <code>HEAD</code> is not tagged, the heading is <code>## [Unreleased] - YYYY-MM-DD</code>. The date is always written. relnote does not rename that heading to a version, and it does not add bullets to an Unreleased section that is already in the file. That run exits 1 with <code>changelog already has a section for Unreleased</code>. At release, edit the heading, or pass <code>--changelog-title</code> for a new section.</p>
+    <h3>Will a later run rewrite older sections or my edits?</h3>
+    <p>No. The new section is inserted before the first <code>## </code> heading. The preamble and older sections stay. A second run with the same title exits 1 and leaves the file unchanged, so a renamed heading or a deleted bullet stays until you change that text yourself.</p>
+    <h3>Where does the compare link go?</h3>
+    <p>Inside the section, as a <code>**Full changelog:**</code> line, and only when <code>origin</code> is a github.com remote. relnote does not write reference-style links at the bottom of the file. On an untagged <code>HEAD</code>, a version-shaped <code>--changelog-title</code> becomes the right-hand side of that URL, so <code>--changelog-title v1.3.0</code> compares to <code>v1.3.0</code> and <code>--changelog-title 1.3.0</code> compares to <code>1.3.0</code>.</p>
+
+    <footer>MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/issues">Issues</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+</body>
+</html>

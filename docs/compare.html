@@ -358,6 +358,7 @@ relnote --help</code></pre>
     <ul>
       <li>It does not create the Release or the tag, or open a PR. <code>--next-version</code> only prints a suggestion.</li>
       <li>It does not regenerate or reformat older <code>CHANGELOG.md</code> entries. <code>--changelog</code> only prepends the new release (<a href="changelog.html">details</a>).</li>
+      <li>It does not emit the Keep a Changelog 1.1.0 headings Added, Changed, Deprecated, Removed, Fixed, and Security. Sections are Breaking, Features, Fixes, and Other (<a href="keep-a-changelog.html">Keep a Changelog</a>).</li>
       <li>It does not replace git-cliff if you need Tera templates or a fully regenerated <code>CHANGELOG.md</code>.</li>
       <li>It does not replace <code>gh --generate-notes</code> if you want PR-linked official notes.</li>
       <li>It does not replace swapnanil/relnotes if you want a config file.</li>
