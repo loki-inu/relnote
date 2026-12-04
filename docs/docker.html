@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Run relnote in Docker / containers — relnote</title>
+  <meta name="description" content="Run relnote v0.3.8 from the official python:3.12-slim image: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally. Container jobs for GitLab CI, Bitbucket, and Azure DevOps link to the existing CI pages.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/docker.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Run relnote in Docker / containers — relnote">
+  <meta property="og:description" content="Run relnote v0.3.8 from the official python:3.12-slim image: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally. Container jobs for GitLab CI, Bitbucket, and Azure DevOps link to the existing CI pages.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/docker.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Run relnote in Docker / containers — relnote">
+  <meta name="twitter:description" content="Run relnote v0.3.8 from the official python:3.12-slim image: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally. Container jobs for GitLab CI, Bitbucket, and Azure DevOps link to the existing CI pages.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://loki-inu.github.io/relnote/docker.html#webpage",
+        "url": "https://loki-inu.github.io/relnote/docker.html",
+        "name": "Run relnote in Docker / containers — relnote",
+        "description": "Run relnote v0.3.8 from the official python:3.12-slim image: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally. Container jobs for GitLab CI, Bitbucket, and Azure DevOps link to the existing CI pages.",
+        "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/" },
+          { "@type": "ListItem", "position": 2, "name": "Docker and containers", "item": "https://loki-inu.github.io/relnote/docker.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Run relnote in a container against a mounted git checkout",
+        "step": [
+          { "@type": "HowToStep", "name": "Install git in python:3.12-slim", "text": "docker run --rm -v \"$PWD\":/repo -w /repo python:3.12-slim, then apt-get install git ca-certificates curl. The slim image has Python 3.12 and does not include git or curl. python:3.12 includes both." },
+          { "@type": "HowToStep", "name": "Mark the mount as a safe directory", "text": "git config --global --add safe.directory /repo. The official image runs as root, and a mounted checkout is owned by the host user, so git refuses it. relnote then exits 1 with: relnote: not a git repository (or any parent)." },
+          { "@type": "HowToStep", "name": "Download the zipapp", "text": "curl the v0.3.8 relnote asset and SHA256SUMS, check grep ' relnote$' SHA256SUMS | sha256sum -c -, and install it on PATH. relnote --version prints relnote 0.3.8." },
+          { "@type": "HowToStep", "name": "Fetch full history when the clone is shallow", "text": "If git rev-parse --is-shallow-repository is true, git fetch --unshallow, then git fetch --tags --force. Otherwise the previous tag is missing, the range line starts at (start), and --next-version prints v0.1.0." },
+          { "@type": "HowToStep", "name": "Write the notes", "text": "relnote --no-bots --output notes.md --quiet writes notes.md in the mounted directory. There is no published relnote image; the optional Dockerfile is built locally." }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="ci.html">CI</a> · <a href="single-file.html">Single-file install</a> · <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a> · <a href="github-action.html">GitHub Action</a></p>
+    <h1>Run relnote in Docker / containers</h1>
+    <p class="tag">relnote is a single Python zipapp. It needs Python 3.11+ and git on <code>PATH</code>, and it reads the local checkout. There is no published image. Run an official <code>python</code> image, install git where the tag does not have it, and mount the repository.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote">relnote v0.3.8</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS">SHA256SUMS</a>
+      · <a href="single-file.html">Single-file install</a>
+      · <a href="ci.html">GitLab CI, Jenkins, or any CI</a>
+    </div>
+
+    <h2>One-off docker run</h2>
+    <p><code>python:3.12-slim</code> is the official Debian image. It has Python 3.12, <code>sha256sum</code>, and <code>bash</code>. It does not have <code>git</code> or <code>curl</code>. It runs as root. <code>python:3.12</code> (not <code>-slim</code>) already has Python, git, and curl, and it has no <code>ENTRYPOINT</code>. The <a href="ci.html">CI page</a> uses that tag. The <code>-alpine</code> tags omit git as well; that page says so.</p>
+    <p>Mount the checkout at <code>/repo</code> and set the workdir there. <code>--repo</code> defaults to <code>.</code>. The script installs git, trusts that path, checks the v0.3.8 zipapp, and writes <code>notes.md</code> in the mount. <code>sha256sum -c</code> prints <code>relnote: OK</code> (the filename, then the check). <code>relnote --version</code> prints <code>relnote 0.3.8</code>.</p>
+    <pre><code>docker run --rm -v "$PWD":/repo -w /repo python:3.12-slim bash -eu -c '
+apt-get update
+apt-get install -y --no-install-recommends git ca-certificates curl
+git config --global --add safe.directory /repo
+base=https://github.com/loki-inu/relnote/releases/download/v0.3.8
+curl -fsSL -o /tmp/relnote "$base/relnote"
+curl -fsSL -o /tmp/SHA256SUMS "$base/SHA256SUMS"
+grep " relnote$" /tmp/SHA256SUMS | (cd /tmp &amp;&amp; sha256sum -c -)
+install -m 755 /tmp/relnote /usr/local/bin/relnote
+relnote --version
+relnote --no-bots --output notes.md --quiet
+'</code></pre>
+    <p><code>bash -eu</code> stops the container if a command exits non-zero, including relnote. <code>--output notes.md --quiet</code> writes the file and does not print the notes. <code>--quiet</code> without <code>--output</code> or <code>--changelog</code> exits 2. Because the container is root, <code>notes.md</code> is owned by root on the host. The image below can be run as your uid so the file stays yours.</p>
+    <p>relnote does not call GitHub. A <strong>Full changelog</strong> compare link is added only when <code>origin</code> is a <code>github.com</code> remote, the same as on the host. No token is read.</p>
+
+    <h2>safe.directory</h2>
+    <p>Git refuses a repository owned by someone else. The official <code>python</code> image runs as root. <code>docker run -v</code> keeps the host uid on the mount, so the first git command fails:</p>
+    <pre><code>fatal: detected dubious ownership in repository at '/repo'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /repo</code></pre>
+    <p>relnote runs <code>git rev-parse --show-toplevel</code> and, when that fails, exits 1 with <code>relnote: not a git repository (or any parent)</code>. It does not print git's line. The config has to be in place before relnote starts, for the same user that runs it. <code>--global</code> writes <code>/root/.gitconfig</code> when that user is root. <code>safe.directory</code> is read from global or system config, not from the repository, and <code>git config --local</code> cannot run until git accepts the directory. The path is the one in the error. For this mount it is <code>/repo</code>.</p>
+    <p>Git also accepts <code>*</code>, which trusts every directory: <code>git config --global --add safe.directory '*'</code>. The examples name one path.</p>
+
+    <h2>Full history</h2>
+    <p>relnote finds the previous tag with <code>git describe --tags --abbrev=0</code>. If <code>HEAD</code> is tagged, the range starts at the tag before it. A shallow clone usually does not contain that tag. <code>git clone --depth 1</code> has the tip commit and, by default, a tag that points at that commit. The footer is then <code>Range: (start) →</code> that tag. A clone with no tags (<code>--no-tags</code>, or a CI fetch that does not sync tags) prints <code>Range: (start) → HEAD</code>. In both cases <code>--next-version</code> prints <code>v0.1.0</code>, and the bullets are only the commits the clone has.</p>
+    <p>Set <code>safe.directory</code> first. <code>git rev-parse</code> is a git command, so it hits the same ownership check. Then, if the checkout is shallow:</p>
+    <pre><code>if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi
+git fetch --tags --force</code></pre>
+    <p>Those two lines need a remote the container can reach. After them, relnote starts at the previous tag. The same requirement has a different name in each CI system. The linked page has the full job:</p>
+    <ul>
+      <li><strong>GitHub Actions:</strong> <code>fetch-depth: 0</code> on <code>actions/checkout</code>. <a href="github-action.html">GitHub Action guide</a>.</li>
+      <li><strong>GitLab CI:</strong> <code>GIT_DEPTH: 0</code>. <a href="ci.html">CI page</a>.</li>
+      <li><strong>Bitbucket Pipelines:</strong> <code>clone.depth: full</code> (the default depth is 50). <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a>.</li>
+      <li><strong>Azure DevOps:</strong> <code>fetchDepth: 0</code> and <code>fetchTags: true</code> on <code>checkout</code>. Same page.</li>
+    </ul>
+
+    <h2>Optional Dockerfile</h2>
+    <p>Build this yourself. The tag <code>relnote-local</code> exists only on the machine that built it. It is not on a registry. <code>ENTRYPOINT</code> is <code>relnote</code>, so extra arguments are relnote flags. Azure container jobs should not use this image: <a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/process/container-phases?view=azure-devops">Azure's container jobs</a> say a container with an <code>ENTRYPOINT</code> might not work. Use <code>python:3.12</code> there. That image's entrypoint is empty.</p>
+    <pre><code>FROM python:3.12-slim
+
+RUN apt-get update \
+    &amp;&amp; apt-get install -y --no-install-recommends git ca-certificates curl \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL -o /tmp/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote \
+    &amp;&amp; curl -fsSL -o /tmp/SHA256SUMS https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS \
+    &amp;&amp; grep ' relnote$' /tmp/SHA256SUMS | (cd /tmp &amp;&amp; sha256sum -c -) \
+    &amp;&amp; install -m 755 /tmp/relnote /usr/local/bin/relnote \
+    &amp;&amp; rm /tmp/relnote /tmp/SHA256SUMS \
+    &amp;&amp; git config --global --add safe.directory /repo
+
+WORKDIR /repo
+ENTRYPOINT ["relnote"]</code></pre>
+    <pre><code>docker build -t relnote-local .
+docker run --rm -v "$PWD":/repo relnote-local --version
+docker run --rm -v "$PWD":/repo relnote-local --no-bots --output notes.md --quiet</code></pre>
+    <p>The <code>safe.directory</code> line is in the image's <code>/root/.gitconfig</code>, so it applies when the container runs as root. To write <code>notes.md</code> as the host user, pass that uid. The checkout is then owned by the user running git, and the root config is not what makes it succeed:</p>
+    <pre><code>docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo relnote-local --no-bots --output notes.md --quiet</code></pre>
+
+    <h2>Container jobs in CI</h2>
+    <p>The notes file is still local git history. Publishing it is the job on the CI page you already use. These snippets only change the image and the ownership line.</p>
+
+    <h3>GitLab CI</h3>
+    <p>The notes job on the <a href="ci.html">CI page</a> is <code>image: python:3.12</code> with <code>GIT_DEPTH: 0</code>. That image has git and curl, and the release job that publishes <code>notes.md</code> is unchanged. <code>python:3.12-slim</code> needs git installed first. Add <code>safe.directory</code> for <code>$CI_PROJECT_DIR</code> when git reports dubious ownership (the image user is not the owner of the clone). On a Docker executor, <code>python:3.12</code> and the helper both run as root, so that line is idle there.</p>
+    <pre><code>release_notes:
+  image: python:3.12-slim
+  variables:
+    GIT_DEPTH: 0
+  before_script:
+    - apt-get update &amp;&amp; apt-get install -y --no-install-recommends git ca-certificates curl
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+  script:
+    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+    - curl -fsSL -o SHA256SUMS https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS
+    - grep ' relnote$' SHA256SUMS | sha256sum -c -
+    - chmod +x relnote
+    - ./relnote --version
+    - ./relnote --no-bots --output notes.md --quiet</code></pre>
+
+    <h3>Bitbucket Pipelines</h3>
+    <p>A Pipelines step is already a container. The <a href="bitbucket-azure-devops.html">Bitbucket page</a> uses <code>image: python:3.12</code> and <code>clone.depth: full</code>. The clone and <code>./relnote</code> run in that image, so the step does not add <code>safe.directory</code>. Do not switch that step to <code>python:3.12-slim</code>: the slim tag has no git.</p>
+
+    <h3>Azure DevOps container job</h3>
+    <p>Put <code>container: python:3.12</code> on the job. Steps then run in that image. The agent workspace is mounted in, and the image runs as root, so git hits the same ownership check as <code>docker run -v</code>. <code>$(Build.SourcesDirectory)</code> is the checkout path. <code>fetchDepth</code> and <code>fetchTags</code> are the checkout inputs from the <a href="bitbucket-azure-devops.html">Azure page</a>. The <code>publish</code> step and the <code>GitHubRelease@1</code> task on that page are unchanged. Do not point <code>container:</code> at the Dockerfile above: that image sets <code>ENTRYPOINT</code>.</p>
+    <pre><code>- job: release_notes
+  container: python:3.12
+  pool:
+    vmImage: ubuntu-latest
+  steps:
+    - checkout: self
+      fetchDepth: 0
+      fetchTags: true
+    - script: |
+        set -eu
+        git config --global --add safe.directory "$(Build.SourcesDirectory)"
+        base=https://github.com/loki-inu/relnote/releases/download/v0.3.8
+        curl -fsSL -o relnote "$base/relnote"
+        curl -fsSL -o SHA256SUMS "$base/SHA256SUMS"
+        grep ' relnote$' SHA256SUMS | sha256sum -c -
+        chmod +x relnote
+        ./relnote --version
+        ./relnote --until "$BUILD_SOURCEBRANCHNAME" --output RELEASE_NOTES.md --quiet
+      displayName: Write RELEASE_NOTES.md</code></pre>
+
+    <footer>
+      <p><a href="./">relnote docs</a> · <a href="ci.html">GitLab CI, Jenkins or any CI</a> · <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a> · <a href="single-file.html">Single-file install</a> · <a href="https://github.com/loki-inu/relnote">Source (MIT)</a></p>
+    </footer>
+  </main>
+</body>
+</html>
