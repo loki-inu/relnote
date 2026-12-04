@@ -140,7 +140,7 @@
 </head>
 <body>
   <main>
-    <p class="tag"><a href="./">relnote docs</a> · <a href="single-file.html">Single-file install</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="next-version.html">Next version</a> · <a href="compare.html">Compare</a> · <a href="gh-extension.html">gh relnote</a> · <a href="pre-commit.html">pre-commit / git hooks</a> · <a href="gitea-forgejo.html">Gitea and Forgejo</a> · <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a></p>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="single-file.html">Single-file install</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="next-version.html">Next version</a> · <a href="compare.html">Compare</a> · <a href="gh-extension.html">gh relnote</a> · <a href="pre-commit.html">pre-commit / git hooks</a> · <a href="gitea-forgejo.html">Gitea and Forgejo</a> · <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a> · <a href="docker.html">Docker</a></p>
     <h1>Release notes in GitLab CI, Jenkins or any CI</h1>
     <p class="tag">relnote ships as one file: a Python zipapp attached to every GitHub Release. Download it in a job, run it, and hand the notes to whatever creates your release. No pip, no clone, no Node. It needs Python 3.11+ and git, which most CI images already have.</p>
     <div class="links">
@@ -183,7 +183,7 @@ chmod +x relnote</code></pre>
 git fetch --tags --force</code></pre>
 
     <h2>GitLab CI: release on tag push</h2>
-    <p>Two jobs. The first runs in any image with Python 3.11+ and git (<code>python:3.12</code> has both; the <code>-slim</code> and <code>-alpine</code> variants do not include git) and writes <code>notes.md</code> as an artifact. The second runs in GitLab's CLI image and uses the <a href="https://docs.gitlab.com/ci/yaml/#release"><code>release</code> keyword</a>, whose <code>description</code> may be a path to a file relative to <code>$CI_PROJECT_DIR</code>.</p>
+    <p>Two jobs. The first runs in any image with Python 3.11+ and git (<code>python:3.12</code> has both; the <code>-slim</code> and <code>-alpine</code> variants do not include git) and writes <code>notes.md</code> as an artifact. The second runs in GitLab's CLI image and uses the <a href="https://docs.gitlab.com/ci/yaml/#release"><code>release</code> keyword</a>, whose <code>description</code> may be a path to a file relative to <code>$CI_PROJECT_DIR</code>. Running <code>python:3.12-slim</code> yourself with <code>docker run -v</code>, including the git <code>safe.directory</code> ownership check and a local Dockerfile, is on the <a href="docker.html">Docker page</a>.</p>
     <pre><code>stages: [notes, release]
 
 release_notes:
@@ -325,7 +325,7 @@ chmod +x relnote
     <p>Everything relnote reads is local git history. No token, no network call, no config file.</p>
 
     <footer>
-      <p><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md from conventional commits</a> · <a href="next-version.html">Next version and monorepos</a> · <a href="compare.html">Compare</a> · <a href="https://github.com/loki-inu/relnote">Source (MIT)</a></p>
+      <p><a href="./">relnote docs</a> · <a href="docker.html">Docker</a> · <a href="changelog.html">CHANGELOG.md from conventional commits</a> · <a href="next-version.html">Next version and monorepos</a> · <a href="compare.html">Compare</a> · <a href="https://github.com/loki-inu/relnote">Source (MIT)</a></p>
     </footer>
   </main>
 </body>

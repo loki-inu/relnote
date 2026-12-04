@@ -243,6 +243,7 @@
       · <a href="monorepo.html">Monorepo release notes (per-package tags)</a>
       · <a href="github-action.html">GitHub Action guide</a>
       · <a href="ci.html">GitLab CI, Jenkins or any CI</a>
+      · <a href="docker.html">Run relnote in Docker</a>
       · <a href="bitbucket-azure-devops.html">Bitbucket Pipelines and Azure DevOps Pipelines</a>
       · <a href="gitea-forgejo.html">Gitea and Forgejo release notes (Codeberg, releases API, tea)</a>
       · <a href="pre-commit.html">pre-commit and git hooks</a>
@@ -269,7 +270,7 @@
     <pre><code>curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/latest/download/relnote
 chmod +x ~/.local/bin/relnote
 relnote --help</code></pre>
-    <p>Python 3.11+, git on PATH, no third-party packages. That one file is a Python zipapp attached to each <a href="https://github.com/loki-inu/relnote/releases/latest">release</a> (with <code>SHA256SUMS</code> and a <code>relnote.pyz</code> for Windows); it is also the way to run relnote in <a href="ci.html">GitLab CI, Jenkins, or any other CI</a>. Or <code>pip install git+https://github.com/loki-inu/relnote.git</code>, or run from a checkout: <code>python3 -m relnote</code>.</p>
+    <p>Python 3.11+, git on PATH, no third-party packages. That one file is a Python zipapp attached to each <a href="https://github.com/loki-inu/relnote/releases/latest">release</a> (with <code>SHA256SUMS</code> and a <code>relnote.pyz</code> for Windows); it is also the way to run relnote in <a href="ci.html">GitLab CI, Jenkins, or any other CI</a> and in <a href="docker.html">Docker</a>. Or <code>pip install git+https://github.com/loki-inu/relnote.git</code>, or run from a checkout: <code>python3 -m relnote</code>.</p>
     <p>Homebrew (macOS or Linux): <code>brew install loki-inu/tap/relnote</code>. The formula lives in <a href="https://github.com/loki-inu/homebrew-tap">loki-inu/homebrew-tap</a>.</p>
     <p>conda-forge (any OS, brings its own Python and git): <code>pixi global install relnote</code> or <code>conda install -c conda-forge relnote</code>. Package: <a href="https://anaconda.org/conda-forge/relnote">anaconda.org/conda-forge/relnote</a>.</p>
     <p>Using the GitHub CLI? <code>gh extension install loki-inu/gh-relnote</code>, then <code>gh relnote create v1.3.0 --draft</code>. See <a href="gh-extension.html">gh relnote</a>.</p>

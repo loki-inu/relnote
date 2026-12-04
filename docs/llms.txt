@@ -20,6 +20,20 @@ relnote has no --check flag and no --dry-run flag. A hook runs the CLI, and the 
 
 Download the single file in the job and run it; the clone must have full history and tags (GitLab: GIT_DEPTH: 0). GitLab example: a tag-pipeline job in python:3.12 writes notes.md as an artifact, and a job in registry.gitlab.com/gitlab-org/cli:latest publishes it with the release keyword (description: notes.md) or glab release create TAG --notes-file notes.md. A manual or scheduled job can use --next-version to pick the tag. Guide: https://loki-inu.github.io/relnote/ci.html
 
+## Docker and other containers
+
+There is no published relnote image. python:3.12 (official) has Python 3.12, git, and curl, and no ENTRYPOINT. python:3.12-slim has Python 3.12 and does not have git or curl; apt-get install git ca-certificates curl. The image runs as root. Mount the checkout at /repo and set -w /repo (--repo defaults to .).
+
+One-off: docker run --rm -v "$PWD":/repo -w /repo python:3.12-slim bash -eu -c with git config --global --add safe.directory /repo, then the v0.3.8 zipapp and SHA256SUMS (grep ' relnote$' SHA256SUMS | sha256sum -c - prints "relnote: OK"), install -m 755 to /usr/local/bin/relnote, relnote --version (prints relnote 0.3.8), relnote --no-bots --output notes.md --quiet. --output writes notes.md in the mount, owned by root. --quiet without --output or --changelog exits 2.
+
+safe.directory: git refuses a checkout owned by another uid ("fatal: detected dubious ownership in repository at '/repo'") and prints the git config --global command. relnote's git rev-parse --show-toplevel failure is reported as "relnote: not a git repository (or any parent)" and exit 1; git's line is not forwarded. The setting is global or system config, not --local, and it must exist before relnote starts, for the same user. git config --global --add safe.directory '*' trusts every directory.
+
+Full history: git describe --tags --abbrev=0 finds the previous tag. A depth-1 clone that has the tip tag and not the previous tag prints Range: (start) → that tag. A clone with no tags prints Range: (start) → HEAD. --next-version prints v0.1.0 in both cases. After safe.directory: if git rev-parse --is-shallow-repository is true, git fetch --unshallow; then git fetch --tags --force. CI names for the same requirement: GitHub Actions fetch-depth: 0, GitLab GIT_DEPTH: 0, Bitbucket clone.depth: full, Azure DevOps fetchDepth: 0 and fetchTags: true.
+
+Optional Dockerfile FROM python:3.12-slim installs git, checks the v0.3.8 zipapp, sets safe.directory /repo, WORKDIR /repo, ENTRYPOINT ["relnote"]. docker build -t relnote-local . then docker run --rm -v "$PWD":/repo relnote-local --version. That tag is local. Azure's container jobs say a container with an ENTRYPOINT might not work; use python:3.12. docker run --user "$(id -u):$(id -g)" writes notes.md as the host user.
+
+GitLab slim job: image python:3.12-slim, GIT_DEPTH: 0, before_script apt-get install git ca-certificates curl and git config --global --add safe.directory "$CI_PROJECT_DIR", then the same zipapp and ./relnote --no-bots --output notes.md --quiet. The python:3.12 job on the CI page already has git. Bitbucket's image: python:3.12 step is already the container (clone.depth: full); do not use -slim. Azure: container: python:3.12, checkout fetchDepth 0 and fetchTags true, git config --global --add safe.directory "$(Build.SourcesDirectory)", ./relnote --until "$BUILD_SOURCEBRANCHNAME" --output RELEASE_NOTES.md --quiet. No token. A compare link is added only when origin is github.com. Guide: https://loki-inu.github.io/relnote/docker.html
+
 ## Bitbucket Pipelines and Azure DevOps Pipelines
 
 Tag push, pinned zipapp v0.3.8, full history, RELEASE_NOTES.md. relnote does not call either product.
@@ -137,6 +151,7 @@ gh relnote prints the notes; gh relnote create TAG [gh release create flags] [--
 - GitHub Action guide (tag-push draft Release, has-changes gating, monorepo matrix): https://loki-inu.github.io/relnote/github-action.html
 - Monorepo release notes (per-package tags api/v1.2.0 or @scope/pkg@1.2.0, per-package CHANGELOG.md, GitHub Actions matrix): https://loki-inu.github.io/relnote/monorepo.html
 - GitLab CI, Jenkins or any CI (single-file download): https://loki-inu.github.io/relnote/ci.html
+- Run relnote in Docker / containers (python:3.12-slim plus git, safe.directory, full history, local Dockerfile, GitLab image / Bitbucket image / Azure container job): https://loki-inu.github.io/relnote/docker.html
 - Bitbucket Pipelines and Azure DevOps Pipelines (tag push, v0.3.8 zipapp, RELEASE_NOTES.md artifact, optional Bitbucket Downloads API or GitHubRelease@1): https://loki-inu.github.io/relnote/bitbucket-azure-devops.html
 - Release notes for Gitea and Forgejo, including Codeberg (local notes, Gitea Actions, Forgejo Actions, releases API, tea; GitHub compare link only when origin is github.com): https://loki-inu.github.io/relnote/gitea-forgejo.html
 - Release notes with pre-commit / git hooks (pre-push preview or check, .pre-commit-hooks.yaml, exit statuses 0/1/2, no --check flag): https://loki-inu.github.io/relnote/pre-commit.html
