@@ -239,6 +239,7 @@
       <a href="single-file.html">Single-file install (zipapp)</a>
       <a href="changelog.html">CHANGELOG.md from conventional commits</a>
       · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a>
+      · <a href="release-notes-template.html">Release notes template</a>
       · <a href="next-version.html">Next version and monorepos</a>
       · <a href="monorepo.html">Monorepo release notes (per-package tags)</a>
       · <a href="github-action.html">GitHub Action guide</a>
@@ -275,6 +276,7 @@ relnote --help</code></pre>
     <p>conda-forge (any OS, brings its own Python and git): <code>pixi global install relnote</code> or <code>conda install -c conda-forge relnote</code>. Package: <a href="https://anaconda.org/conda-forge/relnote">anaconda.org/conda-forge/relnote</a>.</p>
     <p>Using the GitHub CLI? <code>gh extension install loki-inu/gh-relnote</code>, then <code>gh relnote create v1.3.0 --draft</code>. See <a href="gh-extension.html">gh relnote</a>.</p>
     <p>Keeping a <code>CHANGELOG.md</code>? <code>relnote --changelog CHANGELOG.md --changelog-title v1.3.0</code> prepends the new release above the last one. Headings are Breaking, Features, Fixes, and Other. The <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a> names (Added, Changed, Deprecated, Removed, Fixed, Security) are a hand edit: <a href="keep-a-changelog.html">Keep a Changelog</a>. Need the next tag too? <code>relnote --next-version</code> prints it, and <code>--path</code> / <code>--tag-prefix</code> scope everything to one package in a monorepo (<a href="next-version.html">details</a>, <a href="monorepo.html">monorepo guide</a>). See <a href="changelog.html">CHANGELOG.md from conventional commits</a>.</p>
+    <p>Writing the Release body? Copy the <a href="release-notes-template.html">release notes template</a> (Highlights, Breaking changes, Features, Fixes, Upgrade notes). relnote prints the Breaking, Features, Fixes, and Other groups from the git range. Highlights and upgrade notes are written by hand.</p>
 
     <h2>What it does</h2>
     <p>relnote is an offline conventional-commits release notes tool in Python. It reads the current repository, from the latest tag (or <code>--since</code>) to HEAD, and prints a GitHub Release body grouped from conventional commits:</p>

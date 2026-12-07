@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Release notes template — relnote</title>
+  <meta name="description" content="How to write release notes: a short Markdown template with Highlights, Breaking changes, Features, Fixes, and Upgrade notes. relnote fills Breaking, Features, Fixes, and Other from conventional commits. Highlights and upgrade notes are written by hand. This is the Release body, not CHANGELOG.md.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/release-notes-template.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Release notes template — relnote">
+  <meta property="og:description" content="How to write release notes: a short Markdown template with Highlights, Breaking changes, Features, Fixes, and Upgrade notes. relnote fills Breaking, Features, Fixes, and Other from conventional commits. Highlights and upgrade notes are written by hand. This is the Release body, not CHANGELOG.md.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/release-notes-template.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release notes template — relnote">
+  <meta name="twitter:description" content="How to write release notes: a short Markdown template with Highlights, Breaking changes, Features, Fixes, and Upgrade notes. relnote fills Breaking, Features, Fixes, and Other from conventional commits. Highlights and upgrade notes are written by hand. This is the Release body, not CHANGELOG.md.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://loki-inu.github.io/relnote/release-notes-template.html#webpage",
+        "url": "https://loki-inu.github.io/relnote/release-notes-template.html",
+        "name": "Release notes template — relnote",
+        "description": "How to write release notes: a short Markdown template with Highlights, Breaking changes, Features, Fixes, and Upgrade notes. relnote fills Breaking, Features, Fixes, and Other from conventional commits. Highlights and upgrade notes are written by hand. This is the Release body, not CHANGELOG.md.",
+        "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/" },
+          { "@type": "ListItem", "position": 2, "name": "Release notes template", "item": "https://loki-inu.github.io/relnote/release-notes-template.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Fill a release notes template from git history",
+        "step": [
+          { "@type": "HowToStep", "name": "Copy the template", "text": "Start from Highlights, Breaking changes, Features, Fixes, and Upgrade notes. Leave a section out when it is empty." },
+          { "@type": "HowToStep", "name": "Generate the grouped commits", "text": "Run python3 -m relnote --since v0.2.0 --until v0.3.0. The default format is github. --format plain is the other format. Empty groups are omitted." },
+          { "@type": "HowToStep", "name": "Write the sections relnote does not emit", "text": "Paste Breaking, Features, Fixes, and Other between a Highlights section and an Upgrade notes section that you write. There is no flag to rename headings or to add those two sections." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which sections belong in release notes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Highlights, Breaking changes, Features, Fixes, and Upgrade notes. Leave a section out when it is empty. Highlights is the change a reader should see first. Upgrade notes are the steps required to move to this release. The commit list is not either of those." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does relnote write, and what do you write?",
+            "acceptedAnswer": { "@type": "Answer", "text": "python3 -m relnote prints a GitHub Release body that starts with ## What's changed, then ### Breaking, ### Features, ### Fixes, and ### Other, and only the groups that have commits. You write Highlights and Upgrade notes. There is no config file and no flag that selects a template or renames a heading. --format accepts github (the default) or plain." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this template the same file as CHANGELOG.md?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. This template is the Release body on stdout, or the file written by --output. --changelog FILE prepends a ## [TITLE] - YYYY-MM-DD section to a changelog and is a different guide. The headings inside that section are the same four groups." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the example have no Breaking or Fixes section?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Empty groups are omitted. python3 -m relnote --since v0.2.0 --until v0.3.0 in this repository has one feat commit and one docs commit. There is no fix commit and no breaking change in that range, so the notes contain Features and Other only." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a> · <a href="compare.html">Compare</a> · <a href="offline-github-release-notes.html">Offline notes</a> · <a href="next-version.html">Next version</a></p>
+    <h1>How to write release notes</h1>
+    <p class="tag">A release notes template you can copy, plus the part relnote fills from git history. <code>CHANGELOG.md</code> is a different file: flag behavior is on the <a href="changelog.html">CHANGELOG.md guide</a>, and the Keep a Changelog 1.1.0 heading names are on <a href="keep-a-changelog.html">Keep a Changelog</a>. Which tool to run is on <a href="compare.html">Compare</a>.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">relnote on GitHub</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8 release</a>
+      · <a href="changelog.html">CHANGELOG.md guide</a>
+      · <a href="keep-a-changelog.html">Keep a Changelog</a>
+      · <a href="offline-github-release-notes.html">Offline notes</a>
+    </div>
+
+    <h2>Copy this template</h2>
+    <p>Use this for the GitHub Release body, or for a <code>RELEASE_NOTES.md</code> you paste somewhere else. Five sections. Leave one out when you have nothing to say in it.</p>
+    <pre><code># v1.3.0
+
+## Highlights
+
+- The one change most people should know about, in a sentence.
+
+## Breaking changes
+
+- What no longer works, and what to do instead.
+
+## Features
+
+- What is new.
+
+## Fixes
+
+- What is repaired.
+
+## Upgrade notes
+
+- The version, command, or config step required to move to this release.</code></pre>
+
+    <h2>What each section is for</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Section</th><th>Who writes it</th><th>relnote heading</th></tr></thead>
+        <tbody>
+          <tr><td>Highlights</td><td>You</td><td>None. The generated body starts with <code>## What's changed</code></td></tr>
+          <tr><td>Breaking changes</td><td>relnote, then rename the heading if you want</td><td><code>### Breaking</code></td></tr>
+          <tr><td>Features</td><td>relnote</td><td><code>### Features</code></td></tr>
+          <tr><td>Fixes</td><td>relnote</td><td><code>### Fixes</code></td></tr>
+          <tr><td>Upgrade notes</td><td>You</td><td>None</td></tr>
+          <tr><td>Other (not in the template)</td><td>relnote</td><td><code>### Other</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Highlights</h3>
+    <p>One to three sentences a reader can use without the commit list. relnote does not emit a Highlights heading, and there is no flag to replace <code>## What's changed</code>. Write the version heading yourself and put Highlights under it.</p>
+    <h3>Breaking changes</h3>
+    <p>A <code>type!</code> subject (<code>feat!:</code>, <code>fix!:</code>, and the other types under Other) or a <code>BREAKING CHANGE:</code> / <code>BREAKING-CHANGE:</code> footer. The footer text is a nested bullet under <code>### Breaking</code>. Rename that heading to Breaking changes in the editor if you want the template’s name. There is no flag that renames a heading. The Keep a Changelog names (Added, Changed, Deprecated, Removed, Fixed, Security) are a separate edit, on <code>CHANGELOG.md</code> only: <a href="keep-a-changelog.html">Keep a Changelog</a>.</p>
+    <h3>Features</h3>
+    <p><code>feat</code> and <code>feat(scope)</code>. In the default format a scope is rendered as <code>**scope:**</code>.</p>
+    <h3>Fixes</h3>
+    <p><code>fix</code> and <code>fix(scope)</code>. A subject that merely starts with the word “Fix” and has no <code>fix:</code> prefix stays under Other.</p>
+    <h3>Upgrade notes</h3>
+    <p>The steps a person must take to move to this release: a command, a config key, a minimum version. relnote does not emit an Upgrade notes heading. The commit list is not that section. The version in the title is the tag you are publishing. <code>python3 -m relnote --next-version</code> prints the next tag and does not write notes. The bump rule is on the <a href="next-version.html">next version</a> page.</p>
+    <h3>Other</h3>
+    <p>The template above leaves this out on purpose. relnote still prints <code>### Other</code> for <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>, and any subject that is not one of those types. A recognized type is bolded (<code>**docs:**</code>). Types are matched without regard to case. Keep the bullets you want readers to see and delete the rest. A Release body you pasted by hand is not edited by a later run. <code>--output FILE</code> overwrites the file you name.</p>
+
+    <h2>What relnote prints</h2>
+    <p>There is no config file. <code>--format</code> is <code>github</code> (the default) or <code>plain</code>. Those are the only two formats. With no <code>--since</code>, the start is the latest tag, or the full history of <code>--until</code> when the repository has no tags. <code>--until</code> defaults to <code>HEAD</code>. When <code>--until</code> is <code>HEAD</code> and <code>HEAD</code> is tagged, the range line uses that tag name.</p>
+    <p>This repository, from tag <code>v0.2.0</code> to tag <code>v0.3.0</code>:</p>
+    <pre><code>python3 -m relnote --since v0.2.0 --until v0.3.0</code></pre>
+    <p>Stdout from that command:</p>
+    <pre><code>## What's changed
+
+### Features
+
+- --next-version, --path, --tag-prefix for monorepos (v0.3.0) (#17) (`83bb5a5`) — loki-inu
+
+### Other
+
+- **docs:** Homebrew install (loki-inu/tap/relnote) (#16) (`457b94e`) — loki-inu
+
+---
+
+Range: `v0.2.0` → `v0.3.0`.
+</code></pre>
+    <p>Empty groups are omitted, so this range has Features and Other and no Breaking or Fixes. The same command with <code>--format plain</code>:</p>
+    <pre><code>python3 -m relnote --since v0.2.0 --until v0.3.0 --format plain</code></pre>
+    <pre><code>What's changed
+
+Features
+  * --next-version, --path, --tag-prefix for monorepos (v0.3.0) (#17) (83bb5a5) — loki-inu
+
+Other
+  * docs: Homebrew install (loki-inu/tap/relnote) (#16) (457b94e) — loki-inu
+
+Range: v0.2.0 -> v0.3.0
+</code></pre>
+    <p><code>--output notes.md</code> writes the github markdown and still prints it. <code>--quiet</code> (or <code>-q</code>) with <code>--output</code> or <code>--changelog</code> writes the file and prints nothing:</p>
+    <pre><code>python3 -m relnote --since v0.2.0 --until v0.3.0 --output notes.md --quiet</code></pre>
+    <p><code>--quiet</code> without <code>--output</code> or <code>--changelog</code> exits 2 and prints <code>relnote: --quiet requires --output or --changelog</code>.</p>
+    <p>The same range, asking for the next tag instead of notes, prints one line and does not write a file:</p>
+    <pre><code>python3 -m relnote --since v0.2.0 --until v0.3.0 --next-version</code></pre>
+    <pre><code>v0.3.0</code></pre>
+    <p>Merge commits are left out unless you pass <code>--include-merges</code>. A <code>chore(release):</code> subject is left out unless you pass <code>--include-release-commits</code>. A subject that looks like a token or a key is left out. <code>Co-authored-by</code> trailers are listed after the author name. Names are not invented. The short hash and the author name are printed when git has them. There is no flag to hide either.</p>
+    <p>A <code>**Full changelog:**</code> line is added only when <code>origin</code> is <code>https://github.com/owner/repo</code>, <code>git@github.com:owner/repo</code>, or <code>ssh://git@github.com/owner/repo</code>. The URL is <code>https://github.com/owner/repo/compare/SINCE...UNTIL</code>. The capture above has the range line and no compare line, because that checkout’s <code>origin</code> URL did not match those three shapes. An https URL with a username in it does not match. On stdout, a squash-merge reference such as <code>(#17)</code> stays text. In <code>CHANGELOG.md</code> only, and only for a matching github.com <code>origin</code>, it becomes a pull request link. That file is the <a href="changelog.html">CHANGELOG.md guide</a> and the <a href="squash-merge.html">squash-merge page</a>, not this template.</p>
+
+    <h2>The same release, filled in</h2>
+    <p>Highlights and Upgrade notes below were written for this page. The Features and Other bullets are the lines from the command above, including the short hash and the author. Breaking changes and Fixes are omitted because that range had none. Other is kept here so you can see it; delete it when you publish if those commits are not for readers.</p>
+    <pre><code># v0.3.0
+
+## Highlights
+
+- Print the next tag with `--next-version`, and limit notes to one directory with `--path` and `--tag-prefix`.
+
+## Features
+
+- --next-version, --path, --tag-prefix for monorepos (v0.3.0) (#17) (`83bb5a5`) — loki-inu
+
+## Other
+
+- **docs:** Homebrew install (loki-inu/tap/relnote) (#16) (`457b94e`) — loki-inu
+
+## Upgrade notes
+
+- No migration. The new flags are optional. Omit them and the range is still the latest tag to HEAD.</code></pre>
+    <p><code>--changelog CHANGELOG.md</code> does not write this template. It prepends one <code>## [TITLE] - YYYY-MM-DD</code> section to a changelog file, with the same four group headings, and it refuses a title that is already there. Use the <a href="changelog.html">CHANGELOG.md guide</a> for that file.</p>
+
+    <h2>Install and run</h2>
+    <p>Python 3.11+ and git on <code>PATH</code>. The v0.3.8 zipapp is the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI.</p>
+    <pre><code>mkdir -p ~/.local/bin
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+chmod +x ~/.local/bin/relnote</code></pre>
+    <p>In GitHub Actions the <code>notes</code> output is this Release body. The workflow, inputs, and a tag-push draft are on the <a href="github-action.html">GitHub Action guide</a>. Publishing somewhere other than GitHub.com is the <a href="offline-github-release-notes.html">offline notes</a> page and the <a href="gitea-forgejo.html">Gitea and Forgejo</a> page: paste the same markdown, or pass <code>--output</code>.</p>
+
+    <h2>FAQ</h2>
+    <h3>Which sections belong in release notes?</h3>
+    <p>Highlights, Breaking changes, Features, Fixes, and Upgrade notes. Leave a section out when it is empty. Highlights is the change a reader should see first. Upgrade notes are the steps required to move to this release. The commit list is not either of those.</p>
+    <h3>What does relnote write, and what do you write?</h3>
+    <p><code>python3 -m relnote</code> prints a GitHub Release body that starts with <code>## What's changed</code>, then <code>### Breaking</code>, <code>### Features</code>, <code>### Fixes</code>, and <code>### Other</code>, and only the groups that have commits. You write Highlights and Upgrade notes. There is no config file and no flag that selects a template or renames a heading. <code>--format</code> accepts <code>github</code> (the default) or <code>plain</code>.</p>
+    <h3>Is this template the same file as CHANGELOG.md?</h3>
+    <p>No. This template is the Release body on stdout, or the file written by <code>--output</code>. <code>--changelog FILE</code> prepends a <code>## [TITLE] - YYYY-MM-DD</code> section to a changelog and is a different guide. The headings inside that section are the same four groups.</p>
+    <h3>Why does the example have no Breaking or Fixes section?</h3>
+    <p>Empty groups are omitted. <code>python3 -m relnote --since v0.2.0 --until v0.3.0</code> in this repository has one <code>feat</code> commit and one <code>docs</code> commit. There is no <code>fix</code> commit and no breaking change in that range, so the notes contain Features and Other only.</p>
+
+    <footer>MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/issues">Issues</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+</body>
+</html>
