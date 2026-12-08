@@ -258,6 +258,8 @@ Releasing an npm package? [Release an npm package from conventional commits](htt
 
 Releasing a Go module? [Release notes for a Go module from git tags](https://loki-inu.github.io/relnote/go-module.html) writes the GitHub Release body from conventional commits between two tags (`v1.2.0..v1.3.0`). The version is the tag; for v2 and later the module path in `go.mod` ends in `/vN`. A tag-push workflow uses the relnote action. GoReleaser can take the same notes with `--release-notes`.
 
+Releasing a Ruby gem? [Release a Ruby gem from conventional commits](https://loki-inu.github.io/relnote/ruby-gem.html) bumps a `version = "..."` line that the gemspec loads, prepends CHANGELOG.md, and tags with `release.sh`. `gem build` writes the `.gem`. A tag-push workflow checks the tag against the gemspec, publishes with RubyGems trusted publishing (`rubygems/release-gem`, which runs `rake release`), and creates the GitHub Release with relnote notes.
+
 ```sh
 ./release.sh --dry-run --bump-file package.json
 ./release.sh --bump-file package.json && git push --follow-tags

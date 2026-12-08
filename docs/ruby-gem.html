@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Release a Ruby gem from conventional commits — relnote</title>
+  <meta name="description" content="Bump the version string a Ruby gemspec loads, prepend CHANGELOG.md, and tag. gem build writes the .gem. A tag-push workflow publishes with RubyGems trusted publishing and creates a GitHub Release with grouped notes.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/ruby-gem.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Release a Ruby gem from conventional commits — relnote">
+  <meta property="og:description" content="Bump the version string a Ruby gemspec loads, prepend CHANGELOG.md, and tag. gem build writes the .gem. A tag-push workflow publishes with RubyGems trusted publishing and creates a GitHub Release with grouped notes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/ruby-gem.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release a Ruby gem from conventional commits — relnote">
+  <meta name="twitter:description" content="Bump the version string a Ruby gemspec loads, prepend CHANGELOG.md, and tag. gem build writes the .gem. A tag-push workflow publishes with RubyGems trusted publishing and creates a GitHub Release with grouped notes.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://loki-inu.github.io/relnote/ruby-gem.html#webpage",
+      "url": "https://loki-inu.github.io/relnote/ruby-gem.html",
+      "name": "Release a Ruby gem from conventional commits — relnote",
+      "description": "Bump the version string a Ruby gemspec loads, prepend CHANGELOG.md, and tag. gem build writes the .gem. A tag-push workflow publishes with RubyGems trusted publishing and creates a GitHub Release with grouped notes.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "relnote",
+        "url": "https://loki-inu.github.io/relnote/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "relnote",
+        "url": "https://github.com/loki-inu/relnote"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "relnote docs",
+          "item": "https://loki-inu.github.io/relnote/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ruby gem releases",
+          "item": "https://loki-inu.github.io/relnote/ruby-gem.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Release a Ruby gem from conventional commits",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Cut the release",
+          "text": "Run examples/release.sh --bump-file lib/demo/version.rb. That bumps the version = \"...\" line, prepends CHANGELOG.md, commits chore(release), and creates an annotated tag."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Build the gem",
+          "text": "gem build demo.gemspec writes demo-1.3.0.gem in the current directory. It does not tag or upload."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Publish on the tag",
+          "text": "git push --follow-tags starts a workflow that checks the tag against the gemspec, runs rubygems/release-gem@v1, and creates a GitHub Release from the loki-inu/relnote action."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is the version assigned to a lowercase version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "release.sh rewrites the first line that starts with optional whitespace, then version, then = or :, then a double-quoted string. VERSION = \"1.2.0\" does not match, and spec.version = Demo::VERSION does not either. The string sits on version = \"1.2.0\", and VERSION = version keeps spec.version = Demo::VERSION. To bump a constant by hand, commit that edit first, then run release.sh without --bump-file. A dirty tree is refused."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the tag and the gemspec disagree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The check step fails before the gem is published, and the error names both values. RubyGems does not let you push the same version twice, so the check is worth keeping."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why trusted publishing instead of an API token?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RubyGems trusted publishing exchanges the job's OpenID Connect token for a short-lived API token, so the repository does not store a long-lived secret. On the gem, add a trusted publisher for this repository, workflow release.yml, and environment release. A new gem can use a pending trusted publisher on your profile instead. rubygems/release-gem leaves setup-trusted-publisher at its default, which turns that on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does rake release do if the tag already exists?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It prints Tag v1.3.0 has already been created. and skips the git push. The gem is still uploaded. Push the commit and tag yourself with git push --follow-tags. gem_push=no skips the upload. A dirty tree fails with There are files that need to be committed first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does relnote read the gemspec?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reads git tags and commits. --next-version prints the next tag from those commits: a breaking change bumps the major, a feat bumps the minor, and anything else bumps the patch. While the major is 0, a breaking change bumps the minor. The gemspec version is what gem build and rake release publish, which is why the workflow compares the two."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the changelog rules and the other CI examples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Headings, the compare link, and how an existing CHANGELOG.md is updated are on the CHANGELOG.md page. Action inputs, a draft Release, and has-changes are on the GitHub Action guide. GitLab CI, Jenkins, and a plain shell are on the CI page."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="github-action.html">GitHub Action</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="ci.html">CI</a> · <a href="python-package.html">Python packages</a> · <a href="rust-crate.html">Rust crates</a> · <a href="npm-package.html">npm packages</a> · <a href="go-module.html">Go modules</a></p>
+    <h1>Release a Ruby gem from conventional commits</h1>
+    <p class="tag">Bump the version string the gemspec loads, prepend a <code>CHANGELOG.md</code> section, and tag in one local command. <code>gem build</code> writes the <code>.gem</code>. Pushing the tag publishes it with RubyGems trusted publishing and creates a GitHub Release with grouped notes. No config file.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">GitHub</a>
+      · <a href="https://github.com/loki-inu/relnote/blob/main/examples/release.sh">release.sh</a>
+      · <a href="changelog.html">CHANGELOG.md</a>
+      · <a href="github-action.html">GitHub Action</a>
+      · <a href="ci.html">GitLab CI, Jenkins, or any CI</a>
+      · <a href="single-file.html">Single-file install</a>
+    </div>
+
+    <h2>1. A version line the gemspec loads</h2>
+    <p><code>lib/demo/version.rb</code> holds the string. <code>release.sh --bump-file</code> rewrites the first line that starts with optional whitespace, then <code>version</code>, then <code>=</code> or <code>:</code>, then a double-quoted string. A <code>VERSION = &quot;1.2.0&quot;</code> constant does not match, and neither does <code>spec.version = Demo::VERSION</code>. Point <code>VERSION</code> at the line that does match, and keep the gemspec on <code>Demo::VERSION</code>:</p>
+    <pre><code>module Demo
+  version = &quot;1.2.0&quot;
+  VERSION = version
+end</code></pre>
+    <pre><code>require_relative &quot;lib/demo/version&quot;
+
+Gem::Specification.new do |spec|
+  spec.name = &quot;demo&quot;
+  spec.version = Demo::VERSION
+  spec.summary = &quot;A small example gem&quot;
+  spec.authors = [&quot;Ada Lovelace&quot;]
+  spec.homepage = &quot;https://github.com/you/demo&quot;
+  spec.license = &quot;MIT&quot;
+  spec.files = [&quot;lib/demo.rb&quot;, &quot;lib/demo/version.rb&quot;]
+  spec.require_paths = [&quot;lib&quot;]
+  spec.required_ruby_version = &quot;&gt;= 3.0&quot;
+end</code></pre>
+    <pre><code>require_relative &quot;demo/version&quot;
+
+module Demo
+  def self.hello
+    &quot;demo #{VERSION}&quot;
+  end
+end</code></pre>
+    <p>relnote does not read the gemspec. It reads commits. The gemspec version is what <code>gem build</code> and <code>rake release</code> publish.</p>
+
+    <h2>2. Cut the release locally</h2>
+    <p>Three commits since <code>v1.2.0</code>:</p>
+    <pre><code>git log --oneline v1.2.0..HEAD
+docs: document gem build
+fix: freeze the version string
+feat: add a configure helper</code></pre>
+    <p>Install relnote (<code>pipx install git+https://github.com/loki-inu/relnote.git</code>, <code>brew install loki-inu/tap/relnote</code>, or the <a href="single-file.html">single file</a>), then run the release script pinned to a version. It calls <code>relnote --next-version</code>, then <code>relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --quiet</code>:</p>
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+bash release.sh --bump-file lib/demo/version.rb</code></pre>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+bump: lib/demo/version.rb -&gt; 1.3.0
+committed: chore(release): v1.3.0
+tagged: v1.3.0
+next step: git push --follow-tags</code></pre>
+    <p>A <code>feat</code> made it a minor bump. The release commit changes one line of <code>lib/demo/version.rb</code>:</p>
+    <pre><code>-  version = &quot;1.2.0&quot;
++  version = &quot;1.3.0&quot;</code></pre>
+    <p>and adds this section to <code>CHANGELOG.md</code>. Headings, the compare link, and what happens to a file that already exists are on the <a href="changelog.html">CHANGELOG.md page</a>:</p>
+    <pre><code>## [v1.3.0] - 2026-12-08
+
+### Features
+
+- add a configure helper (`96fdcd6`) — Ada Lovelace
+
+### Fixes
+
+- freeze the version string (`9daa627`) — Ada Lovelace
+
+### Other
+
+- **docs:** document gem build (`7477f5b`) — Ada Lovelace
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>Output from a test repository built in relnote&#x27;s CI (<code>tests/test_ruby_gem_docs.py</code>); your hashes and date differ. Use <code>--dry-run</code> first to see the version and notes without changing anything. <code>release.sh</code> refuses a dirty tree (<code>working tree has uncommitted changes; commit or stash them first</code>).</p>
+
+    <h2>3. Build the gem</h2>
+    <p>Do this before you push, so you can see the package the tag will publish. <code>gem build</code> reads the gemspec and writes <code>demo-1.3.0.gem</code> in the current directory. It does not tag and it does not upload:</p>
+    <pre><code>gem build demo.gemspec</code></pre>
+    <pre><code>  Successfully built RubyGem
+  Name: demo
+  Version: 1.3.0
+  File: demo-1.3.0.gem</code></pre>
+    <p>Bundler&#x27;s <code>rake build</code> is the same build moved into <code>pkg/</code>. The Rakefile that defines it, and the Gemfile the publish action will use, are:</p>
+    <pre><code>require &quot;bundler/gem_tasks&quot;</code></pre>
+    <pre><code>source &quot;https://rubygems.org&quot;
+
+gemspec
+
+gem &quot;rake&quot;</code></pre>
+    <p><code>require &quot;bundler/gem_tasks&quot;</code> installs the <code>build</code> and <code>release</code> tasks. <code>bundle exec rake build</code> runs <code>gem build</code> and moves the file to <code>pkg/demo-1.3.0.gem</code>. Then:</p>
+    <pre><code>git push --follow-tags</code></pre>
+
+    <h2>4. Publish on the tag</h2>
+    <p>Save as <code>.github/workflows/release.yml</code>. On RubyGems, add a trusted publisher for this repository with workflow <code>release.yml</code> and environment <code>release</code>, and create that environment in the repository settings. A gem that does not exist yet uses a pending trusted publisher on your profile, with the gem name filled in. The workflow below is the <a href="https://guides.rubygems.org/trusted-publishing/">RubyGems trusted publishing</a> example, plus a tag check and the relnote action. Action inputs, a draft Release, and <code>has-changes</code> are on the <a href="github-action.html">GitHub Action guide</a>. The same notes file in GitLab CI or Jenkins is on the <a href="ci.html">CI page</a>.</p>
+    <pre><code>name: Release
+on:
+  push:
+    tags: [&quot;v*&quot;]
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+          ruby-version: ruby
+      - name: Tag matches the gemspec
+        run: |
+          version=$(ruby -e &#x27;puts Gem::Specification.load(&quot;demo.gemspec&quot;).version&#x27;)
+          if [ &quot;v$version&quot; != &quot;$GITHUB_REF_NAME&quot; ]; then
+            echo &quot;::error::tag $GITHUB_REF_NAME but demo.gemspec says $version&quot;
+            exit 1
+          fi
+      - uses: rubygems/release-gem@v1
+      - id: relnote
+        uses: loki-inu/relnote@v0.3.8
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: ${{ steps.relnote.outputs.notes }}
+        run: |
+          printf &#x27;%s\n&#x27; &quot;$NOTES&quot; &gt; notes.md
+          gh release create &quot;$GITHUB_REF_NAME&quot; --verify-tag --notes-file notes.md</code></pre>
+    <p><code>fetch-depth: 0</code> is required. The default checkout is one commit with no tags, so relnote cannot find <code>v1.2.0</code>. <code>id-token: write</code> is what trusted publishing uses; without it the publish step cannot identify the workflow to RubyGems. <code>rubygems/release-gem@v1</code> runs <code>bundle exec rake release</code>. That task creates the tag only when <code>v</code> plus the gemspec version is not already a local tag. On this tag push it is, so the task builds <code>pkg/demo-1.3.0.gem</code> and pushes that file. It does not push git again. The GitHub Release is created only after that push. Its body is the action&#x27;s <code>notes</code> output, passed through <code>env:</code> because commit subjects can contain backticks:</p>
+    <pre><code>## What&#x27;s changed
+
+### Features
+
+- add a configure helper (`96fdcd6`) — Ada Lovelace
+
+### Fixes
+
+- freeze the version string (`9daa627`) — Ada Lovelace
+
+### Other
+
+- **docs:** document gem build (`7477f5b`) — Ada Lovelace
+
+---
+
+Range: `v1.2.0` → `v1.3.0`.
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>The <code>chore(release): v1.3.0</code> commit is left out of the notes by default. The action&#x27;s <code>no-bots</code> input defaults to true; the CLI includes those commits unless you pass <code>--no-bots</code>. This history has neither, so the Release body matches the local notes.</p>
+
+    <h2>5. rake release on your machine</h2>
+    <p>Bundler&#x27;s <code>release</code> task builds the gem, tags <code>v</code> plus the gemspec version when that tag is not already local, pushes the branch and the tag, and runs <code>gem push</code>. It wants a clean work tree. If <code>release.sh</code> already tagged, this task will not push git. Use it to create the tag instead of <code>release.sh</code>:</p>
+    <pre><code>bash release.sh --bump-file lib/demo/version.rb --skip-tag
+bundle exec rake release</code></pre>
+    <p><code>--skip-tag</code> still commits the version bump and <code>CHANGELOG.md</code>. <code>bundle exec rake release</code> then tags <code>v1.3.0</code> (message <code>Version 1.3.0</code>), pushes, and uploads. Do not also publish from the workflow above, or the second push is a version RubyGems already has. <code>gem_push=no bundle exec rake release</code> tags and pushes git without uploading. Set <code>gem_push</code> to <code>n</code>, <code>no</code>, <code>false</code>, <code>off</code>, or <code>0</code> for the same skip.</p>
+
+    <h2>FAQ</h2>
+    <h3>Why is the version assigned to a lowercase version?</h3>
+    <p>release.sh rewrites the first line that starts with optional whitespace, then version, then = or :, then a double-quoted string. VERSION = &quot;1.2.0&quot; does not match, and spec.version = Demo::VERSION does not either. The string sits on version = &quot;1.2.0&quot;, and VERSION = version keeps spec.version = Demo::VERSION. To bump a constant by hand, commit that edit first, then run release.sh without --bump-file. A dirty tree is refused.</p>
+    <h3>What if the tag and the gemspec disagree?</h3>
+    <p>The check step fails before the gem is published, and the error names both values. RubyGems does not let you push the same version twice, so the check is worth keeping.</p>
+    <h3>Why trusted publishing instead of an API token?</h3>
+    <p>RubyGems trusted publishing exchanges the job&#x27;s OpenID Connect token for a short-lived API token, so the repository does not store a long-lived secret. On the gem, add a trusted publisher for this repository, workflow release.yml, and environment release. A new gem can use a pending trusted publisher on your profile instead. rubygems/release-gem leaves setup-trusted-publisher at its default, which turns that on.</p>
+    <h3>What does rake release do if the tag already exists?</h3>
+    <p>It prints Tag v1.3.0 has already been created. and skips the git push. The gem is still uploaded. Push the commit and tag yourself with git push --follow-tags. gem_push=no skips the upload. A dirty tree fails with There are files that need to be committed first.</p>
+    <h3>Does relnote read the gemspec?</h3>
+    <p>No. It reads git tags and commits. --next-version prints the next tag from those commits: a breaking change bumps the major, a feat bumps the minor, and anything else bumps the patch. While the major is 0, a breaking change bumps the minor. The gemspec version is what gem build and rake release publish, which is why the workflow compares the two.</p>
+    <h3>Where are the changelog rules and the other CI examples?</h3>
+    <p>Headings, the compare link, and how an existing CHANGELOG.md is updated are on the <a href="changelog.html">CHANGELOG.md page</a>. Action inputs, a draft Release, and has-changes are on the <a href="github-action.html">GitHub Action guide</a>. GitLab CI, Jenkins, and a plain shell are on the <a href="ci.html">CI page</a>.</p>
+
+    <footer>
+      <p>relnote is MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/releases/latest">Latest release</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+  </main>
+</body>
+</html>
