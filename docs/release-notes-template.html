@@ -164,7 +164,7 @@
 </head>
 <body>
   <main>
-    <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a> · <a href="compare.html">Compare</a> · <a href="offline-github-release-notes.html">Offline notes</a> · <a href="next-version.html">Next version</a></p>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="changelog-from-git-tags.html">Git tags</a> · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a> · <a href="compare.html">Compare</a> · <a href="offline-github-release-notes.html">Offline notes</a> · <a href="next-version.html">Next version</a></p>
     <h1>How to write release notes</h1>
     <p class="tag">A release notes template you can copy, plus the part relnote fills from git history. <code>CHANGELOG.md</code> is a different file: flag behavior is on the <a href="changelog.html">CHANGELOG.md guide</a>, and the Keep a Changelog 1.1.0 heading names are on <a href="keep-a-changelog.html">Keep a Changelog</a>. Which tool to run is on <a href="compare.html">Compare</a>.</p>
     <div class="links">
@@ -227,7 +227,7 @@
     <p>The template above leaves this out on purpose. relnote still prints <code>### Other</code> for <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>, and any subject that is not one of those types. A recognized type is bolded (<code>**docs:**</code>). Types are matched without regard to case. Keep the bullets you want readers to see and delete the rest. A Release body you pasted by hand is not edited by a later run. <code>--output FILE</code> overwrites the file you name.</p>
 
     <h2>What relnote prints</h2>
-    <p>There is no config file. <code>--format</code> is <code>github</code> (the default) or <code>plain</code>. Those are the only two formats. With no <code>--since</code>, the start is the latest tag, or the full history of <code>--until</code> when the repository has no tags. <code>--until</code> defaults to <code>HEAD</code>. When <code>--until</code> is <code>HEAD</code> and <code>HEAD</code> is tagged, the range line uses that tag name.</p>
+    <p>There is no config file. <code>--format</code> is <code>github</code> (the default) or <code>plain</code>. Those are the only two formats. With no <code>--since</code>, the start is the latest tag, or the full history of <code>--until</code> when the repository has no tags. <code>--until</code> defaults to <code>HEAD</code>. When <code>--until</code> is <code>HEAD</code> and <code>HEAD</code> is tagged, the range line uses that tag name. Choosing that range, including notes for the latest tag, is <a href="changelog-from-git-tags.html">release notes between two git tags</a>. This page is the template you paste around that output.</p>
     <p>This repository, from tag <code>v0.2.0</code> to tag <code>v0.3.0</code>:</p>
     <pre><code>python3 -m relnote --since v0.2.0 --until v0.3.0</code></pre>
     <p>Stdout from that command:</p>
