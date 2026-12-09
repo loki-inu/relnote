@@ -247,6 +247,7 @@ Range: `v1.2.0` → `v1.3.0`.
     <pre><code>python3 -m relnote</code></pre>
     <p>To write a file and stay quiet:</p>
     <pre><code>python3 -m relnote --since v1.2.0 --until v1.3.0 --output notes.md --quiet</code></pre>
+    <p>Those flags are the same for a repository that is not a Go module: <a href="changelog-from-git-tags.html">generate a changelog from git tags</a>.</p>
 
     <h2>3. GitHub Actions on a tag push</h2>
     <p>Save as <code>.github/workflows/release.yml</code>. Pushing <code>v1.3.0</code> checks out the full history, runs the action, and creates the GitHub Release. The <code>notes</code> output is the body. It is passed through <code>env:</code> because commit subjects can contain backticks:</p>

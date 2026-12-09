@@ -131,7 +131,7 @@ gh relnote create v1.3.0 --draft
 
 ## Why not git log
 
-Conventional commits already have the grouping; relnote just prints a Release body. stdlib-only, no config file.
+Conventional commits already have the grouping; relnote just prints a Release body. stdlib-only, no config file. `git log v1.2.0..v1.3.0` is the same range as `relnote --since v1.2.0 --until v1.3.0`, as a flat list. When `HEAD` is the latest tag, `relnote` with no flags covers the previous tag through that tag. Guide: [Generate a changelog from git tags](https://loki-inu.github.io/relnote/changelog-from-git-tags.html).
 
 ## What it does
 

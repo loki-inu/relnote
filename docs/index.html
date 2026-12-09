@@ -238,6 +238,7 @@
       <a href="gh-extension.html">gh relnote (GitHub CLI extension)</a>
       <a href="single-file.html">Single-file install (zipapp)</a>
       <a href="changelog.html">CHANGELOG.md from conventional commits</a>
+      · <a href="changelog-from-git-tags.html">Changelog from git tags</a>
       · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a>
       · <a href="release-notes-template.html">Release notes template</a>
       · <a href="next-version.html">Next version and monorepos</a>
@@ -288,6 +289,7 @@ relnote --help</code></pre>
       <li><strong>Other</strong> — docs, chore, refactor, and everything else</li>
     </ul>
     <p>Merge commits are omitted by default. Bot authors can be dropped with <code>--no-bots</code>. Subjects that look like tokens are never printed. For CI, write a file and stay quiet: <code>relnote --output notes.md --quiet</code>.</p>
+    <p>For the commits between two tags, run <code>python3 -m relnote --since v1.2.0 --until v1.3.0</code>. When <code>HEAD</code> is the latest tag, <code>python3 -m relnote</code> with no flags covers the previous tag through that tag. Walkthrough: <a href="changelog-from-git-tags.html">generate a changelog from git tags</a>.</p>
 
     <h2>GitHub Action for conventional-commit release notes</h2>
     <pre><code>- uses: actions/checkout@v4

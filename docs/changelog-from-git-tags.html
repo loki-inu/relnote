@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Generate a changelog from git tags — relnote</title>
+  <meta name="description" content="Generate release notes between two git tags, or for the latest tag, with relnote. python3 -m relnote --since v1.2.0 --until v1.3.0 reads the same commits as git log v1.2.0..v1.3.0 and groups them. When HEAD is the latest tag, python3 -m relnote with no flags uses the previous tag through that tag. CHANGELOG.md, Keep a Changelog headings, the release notes template, and the next version are separate guides.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/changelog-from-git-tags.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Generate a changelog from git tags — relnote">
+  <meta property="og:description" content="Generate release notes between two git tags, or for the latest tag, with relnote. python3 -m relnote --since v1.2.0 --until v1.3.0 reads the same commits as git log v1.2.0..v1.3.0 and groups them. When HEAD is the latest tag, python3 -m relnote with no flags uses the previous tag through that tag. CHANGELOG.md, Keep a Changelog headings, the release notes template, and the next version are separate guides.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/changelog-from-git-tags.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Generate a changelog from git tags — relnote">
+  <meta name="twitter:description" content="Generate release notes between two git tags, or for the latest tag, with relnote. python3 -m relnote --since v1.2.0 --until v1.3.0 reads the same commits as git log v1.2.0..v1.3.0 and groups them. When HEAD is the latest tag, python3 -m relnote with no flags uses the previous tag through that tag. CHANGELOG.md, Keep a Changelog headings, the release notes template, and the next version are separate guides.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://loki-inu.github.io/relnote/changelog-from-git-tags.html#webpage",
+        "url": "https://loki-inu.github.io/relnote/changelog-from-git-tags.html",
+        "name": "Generate a changelog from git tags — relnote",
+        "description": "Generate release notes between two git tags, or for the latest tag, with relnote. python3 -m relnote --since v1.2.0 --until v1.3.0 reads the same commits as git log v1.2.0..v1.3.0 and groups them. When HEAD is the latest tag, python3 -m relnote with no flags uses the previous tag through that tag. CHANGELOG.md, Keep a Changelog headings, the release notes template, and the next version are separate guides.",
+        "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/" },
+          { "@type": "ListItem", "position": 2, "name": "Changelog from git tags", "item": "https://loki-inu.github.io/relnote/changelog-from-git-tags.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Generate release notes between two git tags with relnote",
+        "step": [
+          { "@type": "HowToStep", "name": "See the range", "text": "git log v1.2.0..v1.3.0 lists commits reachable from the second tag and not from the first, newest first. The commit that v1.2.0 points at is not in the list." },
+          { "@type": "HowToStep", "name": "Print notes for that range", "text": "python3 -m relnote --since v1.2.0 --until v1.3.0 reads that same range and groups conventional commits into Breaking, Features, Fixes, and Other." },
+          { "@type": "HowToStep", "name": "Print notes for the latest tag", "text": "When HEAD is that tag, python3 -m relnote with no flags uses the previous tag through the latest tag. When HEAD has moved on, python3 -m relnote --until v1.3.0 prints the notes for that tag." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I generate release notes between two git tags?",
+            "acceptedAnswer": { "@type": "Answer", "text": "python3 -m relnote --since v1.2.0 --until v1.3.0. --since is exclusive and --until is inclusive, the same commits as git log v1.2.0..v1.3.0. There is no --from flag and no --to flag." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I generate notes for the latest tag?",
+            "acceptedAnswer": { "@type": "Answer", "text": "When HEAD is the latest tag, python3 -m relnote with no flags starts at the previous tag and the range line ends at the tag name, not HEAD. When HEAD has moved past that tag, python3 -m relnote --until v1.3.0 prints the same notes. With no flags on an untagged HEAD, the range is the latest tag to HEAD, which is the commits after the tag." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is relnote different from git log for a tag range?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The commit range matches. git log prints a flat list and includes merge commits and chore(release) commits. relnote groups feat, fix, breaking changes, and other subjects, omits merge commits unless --include-merges, and omits chore(release) commits unless --include-release-commits. Empty groups are left out." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this write CHANGELOG.md?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The commands on this page print a Release body. --changelog FILE prepends one section to CHANGELOG.md and is a different guide. Heading names compared with Keep a Changelog 1.1.0 are another guide. A Release body template with Highlights and Upgrade notes is another guide. --next-version prints the next tag and does not write notes." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="keep-a-changelog.html">Keep a Changelog 1.1.0</a> · <a href="release-notes-template.html">Release notes template</a> · <a href="next-version.html">Next version</a> · <a href="go-module.html">Go module</a></p>
+    <h1>Generate a changelog from git tags</h1>
+    <p class="tag">Release notes between two git tags, or for the latest tag. relnote reads the same commits as <code>git log v1.2.0..v1.3.0</code> and prints them grouped. Writing <code>CHANGELOG.md</code> is the <a href="changelog.html">CHANGELOG.md guide</a>. The Keep a Changelog 1.1.0 heading names are <a href="keep-a-changelog.html">Keep a Changelog</a>. Highlights and upgrade notes are the <a href="release-notes-template.html">release notes template</a>. The next tag is <a href="next-version.html">next version</a>.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">relnote on GitHub</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8 release</a>
+      · <a href="changelog.html">CHANGELOG.md guide</a>
+      · <a href="go-module.html">Go module tags</a>
+    </div>
+
+    <h2>Install</h2>
+    <p>Python 3.11+ and git on <code>PATH</code>. No config file. From a checkout of this repository, <code>python3 -m relnote</code> is the same CLI. The v0.3.8 zipapp is the <a href="single-file.html">single-file install</a>:</p>
+    <pre><code>mkdir -p ~/.local/bin
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+chmod +x ~/.local/bin/relnote
+python3 -m relnote --version</code></pre>
+    <pre><code>relnote 0.3.8</code></pre>
+
+    <h2>The range git already has</h2>
+    <p>This history is what the commands below were run on. Oldest commit first. <code>origin</code> is <code>https://github.com/you/project.git</code>.</p>
+    <ul>
+      <li><code>v1.2.0</code> points at <code>feat: first release</code>. That commit is the start of the range, so it is not included.</li>
+      <li><code>feat(cli): add export command</code></li>
+      <li><code>fix: handle empty config</code></li>
+      <li><code>docs: document the export command</code></li>
+      <li><code>feat: side branch feature</code>, then a merge commit <code>Merge branch 'side'</code></li>
+      <li><code>feat!: remove the v1 endpoint</code>, with footer <code>BREAKING CHANGE: clients must call /v2.</code></li>
+      <li><code>chore(release): v1.3.0</code>, then the tag <code>v1.3.0</code> on that commit</li>
+      <li>one later commit on <code>main</code>: <code>fix: correct the export path</code></li>
+    </ul>
+    <p><code>git log v1.2.0..v1.3.0</code> lists commits reachable from <code>v1.3.0</code> and not from <code>v1.2.0</code>, newest first. This is that range, one subject per line:</p>
+    <pre><code>git log --format='%h %s' v1.2.0..v1.3.0</code></pre>
+    <pre><code>54886c9 chore(release): v1.3.0
+1b077a8 feat!: remove the v1 endpoint
+531e5b2 Merge branch 'side'
+9566d6d feat: side branch feature
+f572b9e docs: document the export command
+966ea20 fix: handle empty config
+7e8c47d feat(cli): add export command</code></pre>
+    <p><code>feat: first release</code> is absent. The later fix on <code>main</code> is absent. The merge and <code>chore(release): v1.3.0</code> are present. Short hashes follow the commits in <code>tests/test_changelog_from_git_tags_docs.py</code>.</p>
+
+    <h2>Notes between two tags</h2>
+    <pre><code>python3 -m relnote --since v1.2.0 --until v1.3.0</code></pre>
+    <p>Stdout from that command:</p>
+    <pre><code>## What's changed
+
+### Breaking
+
+- remove the v1 endpoint (`1b077a8`) — Ada Lovelace
+  - BREAKING CHANGE: clients must call /v2.
+
+### Features
+
+- side branch feature (`9566d6d`) — Ada Lovelace
+- **cli:** add export command (`7e8c47d`) — Ada Lovelace
+
+### Fixes
+
+- handle empty config (`966ea20`) — Ada Lovelace
+
+### Other
+
+- **docs:** document the export command (`f572b9e`) — Ada Lovelace
+
+---
+
+Range: `v1.2.0` → `v1.3.0`.
+
+**Full changelog:** https://github.com/you/project/compare/v1.2.0...v1.3.0</code></pre>
+    <p><code>--since</code> is exclusive and <code>--until</code> is inclusive. There is no <code>--from</code> flag and no <code>--to</code> flag. Passing either one exits 2 with <code>unrecognized arguments</code>.</p>
+    <p>The same two refs as a range with no commits between them exits 1:</p>
+    <pre><code>python3 -m relnote --since v1.3.0 --until v1.3.0</code></pre>
+    <pre><code>relnote: no commits in range v1.3.0..v1.3.0</code></pre>
+    <p>An unknown tag exits 1 with <code>relnote: unknown ref: v9.9.9</code> for <code>python3 -m relnote --since v9.9.9 --until v1.3.0</code>. A repository with no tags uses the full history of <code>--until</code> (default <code>HEAD</code>).</p>
+
+    <h2>Notes for the latest tag</h2>
+    <p><code>git describe --tags --abbrev=0</code> prints <code>v1.3.0</code> both on that tag and on the later <code>main</code> commit. The notes for the tag depend on whether <code>HEAD</code> is the tag.</p>
+    <h3>HEAD is the latest tag</h3>
+    <p>Checked out at <code>v1.3.0</code> (a tag-push checkout of that commit is the same case):</p>
+    <pre><code>python3 -m relnote</code></pre>
+    <p>The stdout matches the two-tag command above, including <code>Range: `v1.2.0` → `v1.3.0`.</code> With no <code>--since</code>, the start is the newest tag reachable from <code>--until</code>. <code>--until</code> defaults to <code>HEAD</code>. When that commit is itself tagged, the start is the tag before it, and the range line uses the tag name rather than <code>HEAD</code>.</p>
+    <h3>HEAD has moved past the tag</h3>
+    <p>To print the notes for <code>v1.3.0</code> while <code>main</code> has the later fix:</p>
+    <pre><code>python3 -m relnote --until v1.3.0</code></pre>
+    <p>Same stdout again. <code>--until</code> is the tagged commit, so the default <code>--since</code> is the tag before it (<code>v1.2.0</code>).</p>
+    <h3>Commits after the latest tag</h3>
+    <p>No flags, while <code>HEAD</code> is the untagged fix, is a different range. It starts at the latest tag and stops at <code>HEAD</code>. That is the commits after <code>v1.3.0</code>, not the notes for <code>v1.3.0</code>:</p>
+    <pre><code>python3 -m relnote</code></pre>
+    <pre><code>## What's changed
+
+### Fixes
+
+- correct the export path (`da54e9c`) — Ada Lovelace
+
+---
+
+Range: `v1.3.0` → `HEAD`.
+
+**Full changelog:** https://github.com/you/project/compare/v1.3.0...HEAD</code></pre>
+
+    <h2>What relnote changes about that list</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th><code>git log v1.2.0..v1.3.0</code></th><th><code>relnote --since v1.2.0 --until v1.3.0</code></th></tr></thead>
+        <tbody>
+          <tr><td>Commits</td><td>Reachable from <code>v1.3.0</code>, not from <code>v1.2.0</code></td><td>That same range</td></tr>
+          <tr><td>Order</td><td>Newest first</td><td>Newest first, then grouped. Inside a group the newer commit stays first</td></tr>
+          <tr><td>Merge commits</td><td>Listed (<code>Merge branch 'side'</code>)</td><td>Omitted. <code>--include-merges</code> keeps them. <code>--exclude-merges</code> is the default</td></tr>
+          <tr><td><code>chore(release): v1.3.0</code></td><td>Listed</td><td>Omitted. <code>--include-release-commits</code> keeps it</td></tr>
+          <tr><td>Shape</td><td>One subject per commit</td><td>Breaking, Features, Fixes, Other. A group with no commits is omitted</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>feat!:</code> and the <code>BREAKING CHANGE:</code> footer go under Breaking. The footer text is a nested bullet. <code>feat</code> and <code>feat(scope)</code> go under Features. A scope is rendered as <code>**cli:**</code>. <code>fix</code> goes under Fixes. <code>docs</code> goes under Other, rendered as <code>**docs:**</code>. The subject, the short hash, and the author name are printed. There is no flag to hide the hash or the author.</p>
+    <p>A <code>**Full changelog:**</code> line is added only when <code>origin</code> is <code>https://github.com/owner/repo</code>, <code>git@github.com:owner/repo</code>, or <code>ssh://git@github.com/owner/repo</code>. The URL uses three dots (<code>compare/v1.2.0...v1.3.0</code>). The git range and the empty-range error use two dots (<code>v1.2.0..v1.3.0</code>). An https URL with a username in it does not match, and then the range line is the last line.</p>
+    <p><code>--format</code> is <code>github</code> (the default, shown above) or <code>plain</code>. To write the github markdown and print nothing:</p>
+    <pre><code>python3 -m relnote --since v1.2.0 --until v1.3.0 --output notes.md --quiet</code></pre>
+    <p><code>--quiet</code> without <code>--output</code> or <code>--changelog</code> exits 2 and prints <code>relnote: --quiet requires --output or --changelog</code>. <code>--output</code> without <code>--quiet</code> writes the file and still prints the notes.</p>
+
+    <h2>CHANGELOG.md, the template, and the next tag</h2>
+    <p>The commands above print a Release body. They do not prepend <code>CHANGELOG.md</code>. This does, and a second run with the same title exits 1 (<code>changelog already has a section for v1.3.0</code>) and leaves the file unchanged:</p>
+    <pre><code>python3 -m relnote --since v1.2.0 --until v1.3.0 --changelog CHANGELOG.md --changelog-title v1.3.0 --date 2026-12-09 --quiet</code></pre>
+    <p>The section shape, the compare link inside the file, and what a later run refuses are the <a href="changelog.html">CHANGELOG.md guide</a>. The headings stay Breaking, Features, Fixes, and Other. Added, Changed, Deprecated, Removed, Fixed, and Security are a hand edit on <a href="keep-a-changelog.html">Keep a Changelog</a>. Highlights and Upgrade notes are written around the Release body using the <a href="release-notes-template.html">release notes template</a>. relnote does not emit those two sections.</p>
+    <p><code>--next-version</code> prints one tag and does not write notes. On this history it follows the range:</p>
+    <pre><code>python3 -m relnote --until v1.3.0 --next-version</code></pre>
+    <pre><code>v2.0.0</code></pre>
+    <pre><code>python3 -m relnote --next-version</code></pre>
+    <pre><code>v1.3.1</code></pre>
+    <p>The first command is the <code>v1.2.0..v1.3.0</code> range, which has a breaking change, so the printed tag is <code>v2.0.0</code>. The second is no flags while <code>HEAD</code> is the later fix, so the range is that fix and the printed tag is <code>v1.3.1</code>. Checked out at <code>v1.3.0</code>, <code>python3 -m relnote --next-version</code> also prints <code>v2.0.0</code>. relnote does not create the tag. The bump rule is on the <a href="next-version.html">next version</a> page. Per-package tags (<code>--path</code>, <code>--tag-prefix</code>) are the <a href="monorepo.html">monorepo guide</a>. A Go module’s version is the tag itself: <a href="go-module.html">Go module release notes</a>.</p>
+
+    <h2>FAQ</h2>
+    <h3>How do I generate release notes between two git tags?</h3>
+    <p><code>python3 -m relnote --since v1.2.0 --until v1.3.0</code>. <code>--since</code> is exclusive and <code>--until</code> is inclusive, the same commits as <code>git log v1.2.0..v1.3.0</code>. There is no <code>--from</code> flag and no <code>--to</code> flag.</p>
+    <h3>How do I generate notes for the latest tag?</h3>
+    <p>When <code>HEAD</code> is the latest tag, <code>python3 -m relnote</code> with no flags starts at the previous tag and the range line ends at the tag name, not <code>HEAD</code>. When <code>HEAD</code> has moved past that tag, <code>python3 -m relnote --until v1.3.0</code> prints the same notes. With no flags on an untagged <code>HEAD</code>, the range is the latest tag to <code>HEAD</code>, which is the commits after the tag.</p>
+    <h3>How is relnote different from git log for a tag range?</h3>
+    <p>The commit range matches. <code>git log</code> prints a flat list and includes merge commits and <code>chore(release)</code> commits. relnote groups <code>feat</code>, <code>fix</code>, breaking changes, and other subjects, omits merge commits unless <code>--include-merges</code>, and omits <code>chore(release)</code> commits unless <code>--include-release-commits</code>. Empty groups are left out.</p>
+    <h3>Does this write CHANGELOG.md?</h3>
+    <p>The commands that print notes on this page write a Release body (stdout, or <code>--output</code>). <code>--changelog FILE</code> prepends one section to <code>CHANGELOG.md</code> and is a different guide. Heading names compared with Keep a Changelog 1.1.0 are another guide. A Release body template with Highlights and Upgrade notes is another guide. <code>--next-version</code> prints the next tag and does not write notes.</p>
+
+    <footer>MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/issues">Issues</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+</body>
+</html>

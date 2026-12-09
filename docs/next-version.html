@@ -139,7 +139,7 @@
 </head>
 <body>
   <main>
-    <p class="tag"><a href="./">relnote docs</a> · <a href="single-file.html">Single-file</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="compare.html">Compare</a> · <a href="gh-extension.html">gh relnote</a></p>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="single-file.html">Single-file</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="changelog-from-git-tags.html">Git tags</a> · <a href="compare.html">Compare</a> · <a href="gh-extension.html">gh relnote</a></p>
     <h1>Next semver version and monorepo release notes from conventional commits</h1>
     <p class="tag">Since v0.3.0, relnote can tell you what the next tag should be, and it can scope notes, changelog sections, and versions to one package in a monorepo. It still reads only your local git history: no config file, no API token, no Node.</p>
     <div class="links">
@@ -181,7 +181,7 @@ v1.4.0</code></pre>
 relnote --changelog CHANGELOG.md --changelog-title "$next" -q
 git commit -am "chore(release): $next" &amp;&amp; git tag "$next"
 gh relnote create "$next"     # or: relnote --output notes.md -q &amp;&amp; gh release create "$next" --notes-file notes.md</code></pre>
-    <p>After you tag, plain <code>relnote</code> notices that <code>HEAD</code> is the new tag and uses the tag before it as the start of the range, so the notes cover the release you just made.</p>
+    <p>After you tag, plain <code>relnote</code> notices that <code>HEAD</code> is the new tag and uses the tag before it as the start of the range, so the notes cover the release you just made. The notes for that tag, or for any two tags, are on <a href="changelog-from-git-tags.html">release notes between two git tags</a>.</p>
 
     <h2>Monorepos: one package at a time</h2>
     <p>Two flags scope everything to a package:</p>
