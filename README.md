@@ -260,6 +260,8 @@ Releasing a Go module? [Release notes for a Go module from git tags](https://lok
 
 Releasing a Ruby gem? [Release a Ruby gem from conventional commits](https://loki-inu.github.io/relnote/ruby-gem.html) bumps a `version = "..."` line that the gemspec loads, prepends CHANGELOG.md, and tags with `release.sh`. `gem build` writes the `.gem`. A tag-push workflow checks the tag against the gemspec, publishes with RubyGems trusted publishing (`rubygems/release-gem`, which runs `rake release`), and creates the GitHub Release with relnote notes.
 
+Releasing a Java or Kotlin project with Maven or Gradle? [Release a Maven or Gradle project from conventional commits](https://loki-inu.github.io/relnote/java-maven-gradle.html) bumps `pom.xml` with `versions:set`, or the `version=` line in `gradle.properties`, prepends CHANGELOG.md, and tags with `release.sh`. A tag-push workflow uses `actions/setup-java`, checks the tag, and creates the GitHub Release with relnote notes.
+
 ```sh
 ./release.sh --dry-run --bump-file package.json
 ./release.sh --bump-file package.json && git push --follow-tags

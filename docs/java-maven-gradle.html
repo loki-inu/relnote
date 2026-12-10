@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Release a Maven or Gradle project from conventional commits — relnote</title>
+  <meta name="description" content="Changelog and GitHub release notes for a Java or Kotlin project built with Maven or Gradle. Bump pom.xml or gradle.properties, prepend CHANGELOG.md, and tag v1.2.3. The workflow uses actions/setup-java and notes from git.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/java-maven-gradle.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Release a Maven or Gradle project from conventional commits — relnote">
+  <meta property="og:description" content="Changelog and GitHub release notes for a Java or Kotlin project built with Maven or Gradle. Bump pom.xml or gradle.properties, prepend CHANGELOG.md, and tag v1.2.3. The workflow uses actions/setup-java and notes from git.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/java-maven-gradle.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release a Maven or Gradle project from conventional commits — relnote">
+  <meta name="twitter:description" content="Changelog and GitHub release notes for a Java or Kotlin project built with Maven or Gradle. Bump pom.xml or gradle.properties, prepend CHANGELOG.md, and tag v1.2.3. The workflow uses actions/setup-java and notes from git.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://loki-inu.github.io/relnote/java-maven-gradle.html#webpage",
+      "url": "https://loki-inu.github.io/relnote/java-maven-gradle.html",
+      "name": "Release a Maven or Gradle project from conventional commits — relnote",
+      "description": "Changelog and GitHub release notes for a Java or Kotlin project built with Maven or Gradle. Bump pom.xml or gradle.properties, prepend CHANGELOG.md, and tag v1.2.3. The workflow uses actions/setup-java and notes from git.",
+      "isPartOf": {"@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/"},
+      "about": {"@type": "SoftwareApplication", "name": "relnote", "url": "https://github.com/loki-inu/relnote"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/"},
+        {"@type": "ListItem", "position": 2, "name": "Java and Kotlin releases", "item": "https://loki-inu.github.io/relnote/java-maven-gradle.html"}
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Release a Maven or Gradle project from conventional commits",
+      "step": [
+        {"@type": "HowToStep", "name": "Cut a Maven release", "text": "Run examples/release.sh --exec with mvn -B org.codehaus.mojo:versions-maven-plugin:2.23.0:set -DnewVersion=$NEXT_VERSION -DgenerateBackupPoms=false. That writes the release version into pom.xml, prepends CHANGELOG.md, commits chore(release), and creates an annotated tag."},
+        {"@type": "HowToStep", "name": "Cut a Gradle release", "text": "Keep version=1.2.0 in gradle.properties and do not set version in the build script. release.sh --exec rewrites that line with Python, then commits and tags the same way."},
+        {"@type": "HowToStep", "name": "Create the GitHub Release", "text": "git push --follow-tags starts a workflow that uses actions/checkout@v7 and actions/setup-java@v6, checks the tag against pom.xml or gradle.properties, runs mvn -B verify or ./gradlew test --no-daemon, and creates a GitHub Release from the loki-inu/relnote action."}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does relnote read pom.xml or gradle.properties?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "relnote reads git tags and commits. It does not read pom.xml or gradle.properties. --next-version prints the next tag from those commits: a breaking change bumps the major, a feat bumps the minor, and anything else bumps the patch. While the major is 0, a breaking change bumps the minor. The tag has a leading v, as in v1.3.0. The file stores 1.3.0. The workflow compares v plus that number to the tag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does --bump-file fail on pom.xml and gradle.properties?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "release.sh rewrites the first line that starts with optional whitespace, then version, then = or :, then a double-quoted string. A pom.xml version element does not match, and version=1.2.0 in gradle.properties does not match. The command exits 1 and prints release.sh: no version line found in pom.xml, or release.sh: no version line found in gradle.properties. version = \"1.2.0\" in build.gradle.kts or build.gradle does match. Single quotes do not: release.sh: no version line found in build.gradle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the tag and the file disagree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The check step exits 1 before mvn -B verify or ./gradlew test, and before gh release create. The message names the tag and the version from the file, for example ::error::tag v1.4.0 but pom.xml says 1.3.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the pom version is ${revision}?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "versions:set writes the new version into the project version element. When that element is ${revision}, the element becomes a literal version and the revision property stays at the old number. set-property -Dproperty=revision updates the property and leaves the element as ${revision}. mvn -q -DforceStdout help:evaluate -Dexpression=project.version then prints the property value. versions-maven-plugin 2.23.0 runs on Maven 3.6.3 or later. Versions 2.24.0 and later of that plugin require Maven 3.9.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about a parent version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "mvn -q -DforceStdout help:evaluate -Dexpression=project.version prints the project version, not the parent version. On a pom whose parent is org.springframework.boot:spring-boot-starter-parent:3.3.5 and whose own version is 1.2.0, the command printed 1.2.0. versions:set on that pom changed the project's version element and left the parent version, a dependency on com.example:demo-core at 1.2.0, and kotlin-maven-plugin at 1.2.0 unchanged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the build script override gradle.properties?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gradle uses the version property from gradle.properties when the build script does not set version. With Gradle 9.9.3, gradle properties --no-daemon prints version: 1.2.0 for a file that contains version=1.2.0. A version = \"9.9.9\" line in build.gradle.kts overrides it, and the same command prints version: 9.9.9. Keep the version in one file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why pass -DgenerateBackupPoms=false?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The versions:set goal writes pom.xml.versionsBackup unless -DgenerateBackupPoms=false is set. The backup is a new untracked file, so the release commit does not contain it, and it stays in the work tree. The command on this page passes false."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this publish to Maven Central?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This workflow runs the tests and creates the GitHub Release. It does not deploy. mvn deploy and Gradle's publish tasks need repository credentials. Maven Central also expects a signed artifact. Add a deploy step after the tests when the project already publishes that way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the changelog rules and the other CI examples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Headings, the compare link, and how an existing CHANGELOG.md is updated are on the CHANGELOG.md page. Action inputs, a draft Release, and has-changes are on the GitHub Action guide. GitLab CI, Jenkins, and a plain shell are on the CI page. Per-module tags are on the monorepo page."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="github-action.html">GitHub Action</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="ci.html">CI</a> · <a href="monorepo.html">Monorepo</a> · <a href="python-package.html">Python packages</a> · <a href="rust-crate.html">Rust crates</a> · <a href="npm-package.html">npm packages</a> · <a href="go-module.html">Go modules</a> · <a href="ruby-gem.html">Ruby gems</a></p>
+    <h1>Release a Maven or Gradle project from conventional commits</h1>
+    <p class="tag">Use this for a changelog for a Maven project, or for Gradle release notes from git, when the commits already follow conventional commits. Bump the version the build publishes, prepend a <code>CHANGELOG.md</code> section, and tag in one local command. Tags look like <code>v1.2.3</code>. Pushing the tag runs <code>actions/setup-java</code>, checks the tag, and creates a GitHub Release with grouped notes. The same version line is what a Kotlin/JVM build publishes. The Kotlin compiler version is a different number, and nothing here changes it. No config file.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">GitHub</a>
+      · <a href="https://github.com/loki-inu/relnote/blob/main/examples/release.sh">release.sh</a>
+      · <a href="changelog.html">CHANGELOG.md</a>
+      · <a href="github-action.html">GitHub Action</a>
+      · <a href="ci.html">GitLab CI, Jenkins, or any CI</a>
+      · <a href="monorepo.html">Monorepo</a>
+      · <a href="single-file.html">Single-file install</a>
+    </div>
+
+    <h2>1. The version Maven publishes</h2>
+    <p><code>pom.xml</code> holds the project version. This example has no parent, so the only <code>&lt;version&gt;</code> is the project's. relnote does not read the pom. It reads commits. The pom version is what <code>mvn</code> builds:</p>
+    <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;com.example&lt;/groupId&gt;
+  &lt;artifactId&gt;demo&lt;/artifactId&gt;
+  &lt;version&gt;1.2.0&lt;/version&gt;
+  &lt;name&gt;demo&lt;/name&gt;
+&lt;/project&gt;</code></pre>
+    <p>The number in the file has no leading <code>v</code>. The git tag does. A later parent, dependency, or plugin version is a different element. The workflow reads the project version with <code>mvn -q -DforceStdout help:evaluate -Dexpression=project.version</code>, which prints <code>1.2.0</code> for this pom.</p>
+
+    <h2>2. Cut the Maven release locally</h2>
+    <p>Three commits since <code>v1.2.0</code>:</p>
+    <pre><code>git log --oneline v1.2.0..HEAD
+docs: document mvn verify
+fix: close the input stream
+feat: add a health endpoint</code></pre>
+    <p>Install relnote (<code>pipx install git+https://github.com/loki-inu/relnote.git</code>, <code>brew install loki-inu/tap/relnote</code>, or the <a href="single-file.html">single file</a>), then run the release script pinned to a version. It calls <code>relnote --next-version</code>, then <code>relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --quiet</code>. <code>--bump-file pom.xml</code> exits 1 with <code>release.sh: no version line found in pom.xml</code>, because the pom has no double-quoted <code>version</code> line. <code>--exec</code> runs after the changelog is written and before the commit. <code>NEXT_VERSION</code> is the number without the leading <code>v</code>. Tracked files the command changes are committed with the changelog:</p>
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+bash release.sh --exec 'mvn -B org.codehaus.mojo:versions-maven-plugin:2.23.0:set -DnewVersion=&quot;$NEXT_VERSION&quot; -DgenerateBackupPoms=false'</code></pre>
+    <p>Maven prints its own log between the <code>exec:</code> line and <code>committed:</code>. A successful run contains <code>BUILD SUCCESS</code>. These are release.sh's own lines:</p>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+exec: mvn -B org.codehaus.mojo:versions-maven-plugin:2.23.0:set -DnewVersion=&quot;$NEXT_VERSION&quot; -DgenerateBackupPoms=false
+committed: chore(release): v1.3.0
+tagged: v1.3.0
+next step: git push --follow-tags</code></pre>
+    <p>A <code>feat</code> made it a minor bump. The release commit changes one line of <code>pom.xml</code>:</p>
+    <pre><code>-  &lt;version&gt;1.2.0&lt;/version&gt;
++  &lt;version&gt;1.3.0&lt;/version&gt;</code></pre>
+    <p>The number written into the pom is the release version from the tag, <code>1.3.0</code>, with no <code>-SNAPSHOT</code> suffix. The goal's default also writes <code>pom.xml.versionsBackup</code>. That file is untracked, so the release commit leaves it out and it stays in the work tree. <code>-DgenerateBackupPoms=false</code> skips it. <code>versions-maven-plugin</code> 2.23.0 runs on Maven 3.6.3 or later. Versions 2.24.0 and later of that plugin require Maven 3.9.0. The new <code>CHANGELOG.md</code> section (headings, the compare link, and what happens to a file that already exists are on the <a href="changelog.html">CHANGELOG.md page</a>):</p>
+    <pre><code>## [v1.3.0] - 2026-12-10
+
+### Features
+
+- add a health endpoint (`ba8a203`) — Ada Lovelace
+
+### Fixes
+
+- close the input stream (`691e434`) — Ada Lovelace
+
+### Other
+
+- **docs:** document mvn verify (`fd5de33`) — Ada Lovelace
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>Output from a test repository built in relnote's CI (<code>tests/test_java_maven_gradle_docs.py</code>); your hashes and date differ. <code>release.sh --dry-run</code> prints the next version, the exec command, and the notes, and does not run the exec command or change files. <code>release.sh</code> refuses a dirty tree (<code>working tree has uncommitted changes; commit or stash them first</code>). <code>mvn -B verify</code> on this pom exits 0. <code>target/</code> is build output; leave it untracked. This is one tag for the repository. Modules with their own tags are on the <a href="monorepo.html">monorepo page</a>.</p>
+
+    <h2>3. Check the tag and create the Release</h2>
+    <p>Save as <code>.github/workflows/release.yml</code>. The steps follow the <a href="https://github.com/actions/setup-java">actions/setup-java</a> README: <code>actions/checkout@v7</code>, <code>actions/setup-java@v6</code>, Temurin, and <code>cache: maven</code>. <code>java-version</code> is <code>21</code>, the JDK these Maven commands were run with. The README marks setup-java v1 through v4 as deprecated. <code>setup-java</code> installs the JDK and can cache <code>~/.m2</code>. <code>mvn</code> is the Maven on the runner. Action inputs, a draft Release, and <code>has-changes</code> are on the <a href="github-action.html">GitHub Action guide</a>. The same notes file in GitLab CI or Jenkins is on the <a href="ci.html">CI page</a>.</p>
+    <pre><code>name: Maven release
+on:
+  push:
+    tags: [&quot;v*&quot;]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: &quot;21&quot;
+          cache: maven
+      - name: Tag matches pom.xml
+        run: |
+          version=$(mvn -q -DforceStdout help:evaluate -Dexpression=project.version)
+          if [ &quot;v$version&quot; != &quot;$GITHUB_REF_NAME&quot; ]; then
+            echo &quot;::error::tag $GITHUB_REF_NAME but pom.xml says $version&quot;
+            exit 1
+          fi
+      - run: mvn -B verify
+      - id: relnote
+        uses: loki-inu/relnote@v0.3.8
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: ${{ steps.relnote.outputs.notes }}
+        run: |
+          printf '%s\n' &quot;$NOTES&quot; &gt; notes.md
+          gh release create &quot;$GITHUB_REF_NAME&quot; --verify-tag --notes-file notes.md</code></pre>
+    <p><code>fetch-depth: 0</code> is required. The default checkout is one commit with no tags, so relnote cannot find <code>v1.2.0</code>. The check exits 1 before <code>mvn -B verify</code> when the tag and the pom disagree. The GitHub Release is created only after that. Its body is the action's <code>notes</code> output, passed through <code>env:</code> because commit subjects can contain backticks:</p>
+    <pre><code>## What's changed
+
+### Features
+
+- add a health endpoint (`ba8a203`) — Ada Lovelace
+
+### Fixes
+
+- close the input stream (`691e434`) — Ada Lovelace
+
+### Other
+
+- **docs:** document mvn verify (`fd5de33`) — Ada Lovelace
+
+---
+
+Range: `v1.2.0` → `v1.3.0`.
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>The <code>chore(release): v1.3.0</code> commit is left out of the notes by default. This job does not deploy. <code>mvn deploy</code> needs repository credentials, and Maven Central also expects a signed artifact. Add that step after <code>mvn -B verify</code> when the project already publishes that way.</p>
+
+    <h2>4. The version Gradle publishes</h2>
+    <p><code>gradle.properties</code> holds the project version when the build script does not set <code>version</code>. With Gradle 9.9.3, <code>gradle properties --no-daemon</code> prints <code>version: 1.2.0</code> for this build:</p>
+    <pre><code>version=1.2.0</code></pre>
+    <pre><code>rootProject.name = &quot;demo&quot;</code></pre>
+    <pre><code>plugins {
+    java
+}
+
+group = &quot;com.example&quot;</code></pre>
+    <pre><code>version: 1.2.0</code></pre>
+    <p><code>--bump-file gradle.properties</code> exits 1 with <code>release.sh: no version line found in gradle.properties</code>. An unquoted <code>version=</code> line is not the double-quoted form the script rewrites. A <code>version = &quot;...&quot;</code> line in the build script overrides the property. With Gradle 9.9.3, adding <code>version = &quot;9.9.9&quot;</code> to <code>build.gradle.kts</code> makes <code>gradle properties --no-daemon</code> print <code>version: 9.9.9</code>. Keep the version in one file. <code>.gradle/</code> is local build output; leave it untracked.</p>
+
+    <h2>5. Cut the Gradle release locally</h2>
+    <p>Three commits since <code>v1.2.0</code>:</p>
+    <pre><code>git log --oneline v1.2.0..HEAD
+docs: document the test task
+fix: close the input stream on failure
+feat: add a health endpoint</code></pre>
+    <p><code>--exec</code> rewrites the first <code>version=</code> line and leaves every other line as it was. <code>NEXT_VERSION</code> is read from the environment inside the script:</p>
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+bash release.sh --exec 'python3 - &lt;&lt;&quot;PY&quot;
+import os, pathlib, re
+path = pathlib.Path(&quot;gradle.properties&quot;)
+number = os.environ[&quot;NEXT_VERSION&quot;]
+text = path.read_text(encoding=&quot;utf-8&quot;)
+new, count = re.subn(r&quot;(?m)^(version=)[^\r\n]*&quot;, &quot;version=&quot; + number, text, count=1)
+if count != 1:
+    raise SystemExit(&quot;no version= line in gradle.properties&quot;)
+path.write_text(new, encoding=&quot;utf-8&quot;)
+PY'</code></pre>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+exec: python3 - &lt;&lt;&quot;PY&quot;
+import os, pathlib, re
+path = pathlib.Path(&quot;gradle.properties&quot;)
+number = os.environ[&quot;NEXT_VERSION&quot;]
+text = path.read_text(encoding=&quot;utf-8&quot;)
+new, count = re.subn(r&quot;(?m)^(version=)[^\r\n]*&quot;, &quot;version=&quot; + number, text, count=1)
+if count != 1:
+    raise SystemExit(&quot;no version= line in gradle.properties&quot;)
+path.write_text(new, encoding=&quot;utf-8&quot;)
+PY
+committed: chore(release): v1.3.0
+tagged: v1.3.0
+next step: git push --follow-tags</code></pre>
+    <p>The release commit changes one line of <code>gradle.properties</code>:</p>
+    <pre><code>-version=1.2.0
++version=1.3.0</code></pre>
+    <p>and adds this section to <code>CHANGELOG.md</code>:</p>
+    <pre><code>## [v1.3.0] - 2026-12-10
+
+### Features
+
+- add a health endpoint (`590bc7a`) — Ada Lovelace
+
+### Fixes
+
+- close the input stream on failure (`552b1b3`) — Ada Lovelace
+
+### Other
+
+- **docs:** document the test task (`5f12d25`) — Ada Lovelace
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>Then:</p>
+    <pre><code>git push --follow-tags</code></pre>
+
+    <h2>6. The Gradle workflow</h2>
+    <p><code>gradle wrapper</code> writes <code>gradlew</code> and <code>gradle/wrapper/gradle-wrapper.properties</code> for the Gradle version you ran. Gradle 9.9.3 wrote a distribution URL for 9.9.3. Commit those files. The workflow calls <code>./gradlew</code>, so the runner does not pick a Gradle version of its own. <code>./gradlew test --no-daemon</code> on this build exits 0 (<code>test</code> is <code>NO-SOURCE</code> when the tree has no tests). <code>cache: gradle</code> is the setup-java README's Gradle cache.</p>
+    <pre><code>name: Gradle release
+on:
+  push:
+    tags: [&quot;v*&quot;]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: &quot;21&quot;
+          cache: gradle
+      - name: Tag matches gradle.properties
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties | head -n 1)
+          if [ &quot;v$version&quot; != &quot;$GITHUB_REF_NAME&quot; ]; then
+            echo &quot;::error::tag $GITHUB_REF_NAME but gradle.properties says $version&quot;
+            exit 1
+          fi
+      - run: ./gradlew test --no-daemon
+      - id: relnote
+        uses: loki-inu/relnote@v0.3.8
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: ${{ steps.relnote.outputs.notes }}
+        run: |
+          printf '%s\n' &quot;$NOTES&quot; &gt; notes.md
+          gh release create &quot;$GITHUB_REF_NAME&quot; --verify-tag --notes-file notes.md</code></pre>
+    <p>The Release body for this history:</p>
+    <pre><code>## What's changed
+
+### Features
+
+- add a health endpoint (`590bc7a`) — Ada Lovelace
+
+### Fixes
+
+- close the input stream on failure (`552b1b3`) — Ada Lovelace
+
+### Other
+
+- **docs:** document the test task (`5f12d25`) — Ada Lovelace
+
+---
+
+Range: `v1.2.0` → `v1.3.0`.
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>The <code>chore(release): v1.3.0</code> commit is left out of the notes by default. This job does not publish. Add Gradle's <code>publish</code> task after <code>test</code> when the project already publishes that way.</p>
+
+    <h2>7. A double-quoted version in the build script</h2>
+    <p>When the version lives on a double-quoted line, <code>--bump-file</code> rewrites it the same way it rewrites <code>Cargo.toml</code>. Do not also keep <code>version=</code> in <code>gradle.properties</code>, or the build script wins and the properties file goes stale. One <code>feat</code> commit since <code>v1.2.0</code>:</p>
+    <pre><code>plugins {
+    java
+}
+
+group = &quot;com.example&quot;
+version = &quot;1.2.0&quot;</code></pre>
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+bash release.sh --bump-file build.gradle.kts</code></pre>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+bump: build.gradle.kts -&gt; 1.3.0
+committed: chore(release): v1.3.0
+tagged: v1.3.0
+next step: git push --follow-tags</code></pre>
+    <pre><code>-version = &quot;1.2.0&quot;
++version = &quot;1.3.0&quot;</code></pre>
+    <p>A Groovy <code>build.gradle</code> with double quotes is the same match:</p>
+    <pre><code>version = &quot;1.2.0&quot;</code></pre>
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+bash release.sh --bump-file build.gradle</code></pre>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+bump: build.gradle -&gt; 1.3.0
+committed: chore(release): v1.3.0
+tagged: v1.3.0
+next step: git push --follow-tags</code></pre>
+    <p>The diff is the same two lines. Single quotes do not match. <code>version = '1.2.0'</code> makes release.sh exit 1 with <code>release.sh: no version line found in build.gradle</code>.</p>
+
+    <h2>FAQ</h2>
+    <h3>Does relnote read pom.xml or gradle.properties?</h3>
+    <p>relnote reads git tags and commits. It does not read pom.xml or gradle.properties. --next-version prints the next tag from those commits: a breaking change bumps the major, a feat bumps the minor, and anything else bumps the patch. While the major is 0, a breaking change bumps the minor. The tag has a leading v, as in v1.3.0. The file stores 1.3.0. The workflow compares v plus that number to the tag.</p>
+    <h3>Why does --bump-file fail on pom.xml and gradle.properties?</h3>
+    <p>release.sh rewrites the first line that starts with optional whitespace, then version, then = or :, then a double-quoted string. A pom.xml version element does not match, and version=1.2.0 in gradle.properties does not match. The command exits 1 and prints release.sh: no version line found in pom.xml, or release.sh: no version line found in gradle.properties. version = &quot;1.2.0&quot; in build.gradle.kts or build.gradle does match. Single quotes do not: release.sh: no version line found in build.gradle.</p>
+    <h3>What if the tag and the file disagree?</h3>
+    <p>The check step exits 1 before mvn -B verify or ./gradlew test, and before gh release create. The message names the tag and the version from the file, for example ::error::tag v1.4.0 but pom.xml says 1.3.0.</p>
+    <h3>What if the pom version is ${revision}?</h3>
+    <p>versions:set writes the new version into the project version element. When that element is ${revision}, the element becomes a literal version and the revision property stays at the old number. set-property -Dproperty=revision updates the property and leaves the element as ${revision}. mvn -q -DforceStdout help:evaluate -Dexpression=project.version then prints the property value. versions-maven-plugin 2.23.0 runs on Maven 3.6.3 or later. Versions 2.24.0 and later of that plugin require Maven 3.9.0.</p>
+    <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;com.example&lt;/groupId&gt;
+  &lt;artifactId&gt;demo&lt;/artifactId&gt;
+  &lt;version&gt;${revision}&lt;/version&gt;
+  &lt;properties&gt;
+    &lt;revision&gt;1.2.0&lt;/revision&gt;
+  &lt;/properties&gt;
+&lt;/project&gt;</code></pre>
+    <pre><code>mvn -B org.codehaus.mojo:versions-maven-plugin:2.23.0:set -DnewVersion=1.3.0 -DgenerateBackupPoms=false</code></pre>
+    <p>That command rewrites the version element to <code>1.3.0</code> and leaves <code>&lt;revision&gt;1.2.0&lt;/revision&gt;</code>. To update the property and keep <code>${revision}</code>:</p>
+    <pre><code>mvn -B org.codehaus.mojo:versions-maven-plugin:2.23.0:set-property -Dproperty=revision -DnewVersion=1.3.0 -DgenerateBackupPoms=false</code></pre>
+    <h3>What about a parent version?</h3>
+    <p>mvn -q -DforceStdout help:evaluate -Dexpression=project.version prints the project version, not the parent version. On a pom whose parent is org.springframework.boot:spring-boot-starter-parent:3.3.5 and whose own version is 1.2.0, the command printed 1.2.0. versions:set on that pom changed the project's version element and left the parent version, a dependency on com.example:demo-core at 1.2.0, and kotlin-maven-plugin at 1.2.0 unchanged.</p>
+    <h3>Does the build script override gradle.properties?</h3>
+    <p>Gradle uses the version property from gradle.properties when the build script does not set version. With Gradle 9.9.3, gradle properties --no-daemon prints version: 1.2.0 for a file that contains version=1.2.0. A version = &quot;9.9.9&quot; line in build.gradle.kts overrides it, and the same command prints version: 9.9.9. Keep the version in one file.</p>
+    <h3>Why pass -DgenerateBackupPoms=false?</h3>
+    <p>The versions:set goal writes pom.xml.versionsBackup unless -DgenerateBackupPoms=false is set. The backup is a new untracked file, so the release commit does not contain it, and it stays in the work tree. The command on this page passes false.</p>
+    <h3>Does this publish to Maven Central?</h3>
+    <p>This workflow runs the tests and creates the GitHub Release. It does not deploy. mvn deploy and Gradle's publish tasks need repository credentials. Maven Central also expects a signed artifact. Add a deploy step after the tests when the project already publishes that way.</p>
+    <h3>Where are the changelog rules and the other CI examples?</h3>
+    <p>Headings, the compare link, and how an existing CHANGELOG.md is updated are on the <a href="changelog.html">CHANGELOG.md page</a>. Action inputs, a draft Release, and has-changes are on the <a href="github-action.html">GitHub Action guide</a>. GitLab CI, Jenkins, and a plain shell are on the <a href="ci.html">CI page</a>. Per-module tags are on the <a href="monorepo.html">monorepo page</a>.</p>
+
+    <footer>
+      <p>relnote is MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/releases/latest">Latest release</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+  </main>
+</body>
+</html>
