@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Release a .NET NuGet package from conventional commits — relnote</title>
+  <meta name="description" content="Changelog and GitHub release notes for a .NET project. Bump the Version element, write PackageReleaseNotes from the changelog, tag v1.2.3, and pack with dotnet pack. The workflow uses actions/setup-dotnet and notes from git.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/dotnet-nuget.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Release a .NET NuGet package from conventional commits — relnote">
+  <meta property="og:description" content="Changelog and GitHub release notes for a .NET project. Bump the Version element, write PackageReleaseNotes from the changelog, tag v1.2.3, and pack with dotnet pack. The workflow uses actions/setup-dotnet and notes from git.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/dotnet-nuget.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release a .NET NuGet package from conventional commits — relnote">
+  <meta name="twitter:description" content="Changelog and GitHub release notes for a .NET project. Bump the Version element, write PackageReleaseNotes from the changelog, tag v1.2.3, and pack with dotnet pack. The workflow uses actions/setup-dotnet and notes from git.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://loki-inu.github.io/relnote/dotnet-nuget.html#webpage",
+      "url": "https://loki-inu.github.io/relnote/dotnet-nuget.html",
+      "name": "Release a .NET NuGet package from conventional commits — relnote",
+      "description": "Changelog and GitHub release notes for a .NET project. Bump the Version element, write PackageReleaseNotes from the changelog, tag v1.2.3, and pack with dotnet pack. The workflow uses actions/setup-dotnet and notes from git.",
+      "isPartOf": {"@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/"},
+      "about": {"@type": "SoftwareApplication", "name": "relnote", "url": "https://github.com/loki-inu/relnote"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/"},
+        {"@type": "ListItem", "position": 2, "name": ".NET and NuGet", "item": "https://loki-inu.github.io/relnote/dotnet-nuget.html"}
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Release a .NET NuGet package from conventional commits",
+      "step": [
+        {"@type": "HowToStep", "name": "Cut the release", "text": "Run examples/release.sh --exec. It calls relnote --next-version, prepends CHANGELOG.md, rewrites the first Version element to NEXT_VERSION, and copies that changelog section into PackageReleaseNotes.txt. Then it commits chore(release) and creates an annotated tag."},
+        {"@type": "HowToStep", "name": "Pack the nupkg", "text": "dotnet pack -c Release with the .NET SDK 10.0.405 writes bin/Release/Demo.1.3.0.nupkg. The nuspec version is 1.3.0 and releaseNotes is the changelog section."},
+        {"@type": "HowToStep", "name": "Create the GitHub Release", "text": "git push --follow-tags starts a workflow that uses actions/checkout@v7 and actions/setup-dotnet@v6, checks the tag against the Version element, runs dotnet pack -c Release, and creates a GitHub Release from the loki-inu/relnote action."}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does relnote read the csproj?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "relnote reads git tags and commits. The Version element is what dotnet pack publishes and what the workflow compares to the tag. --next-version prints the next tag from those commits: a breaking change bumps the major, a feat bumps the minor, and anything else bumps the patch. While the major is 0, a breaking change bumps the minor. With no previous tag the next tag is v0.1.0. The tag has a leading v, as in v1.3.0. The Version element stores 1.3.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does --bump-file fail on a csproj?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "release.sh rewrites the first line that starts with optional whitespace, then version, then = or :, then a double-quoted string. A Version element does not match. The command prints bump: Demo.csproj -> 1.3.0, then exits 1 and prints release.sh: no version line found in Demo.csproj. The Version element stays 1.2.0. The same refusal on pom.xml is on the Maven and Gradle page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does PackageReleaseNotes put in the nupkg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The property reads PackageReleaseNotes.txt with the MSBuild ReadAllText call shown above. With SDK 10.0.405, dotnet pack -c Release wrote bin/Release/Demo.1.3.0.nupkg. The nuspec releaseNotes element is the new CHANGELOG.md section. id is Demo, version is 1.3.0, authors is Demo, and description is A small example package. The nuspec also has a repository element, type git, whose commit attribute is the commit that was packed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if PackageReleaseNotes.txt is missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "dotnet pack exits non-zero. SDK 10.0.405 printed error MSB4184 and Could not find file for PackageReleaseNotes.txt. The file has to be tracked so the release commit contains it. release.sh stages tracked edits from --exec. A new untracked file is not staged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the tag and the Version element disagree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The check step exits 1 before dotnet pack and before gh release create. The message names the tag and the version from the file, for example ::error::tag v1.4.0 but Demo.csproj says 1.3.0. The sed expression matches a line that is only a Version element. A VersionPrefix line does not match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do VersionPrefix, VersionSuffix, and PackageVersion interact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With SDK 10.0.405, VersionPrefix 1.2.0 alone packed as Demo.1.2.0.nupkg. VersionPrefix 1.2.0 and VersionSuffix beta packed as Demo.1.2.0-beta.nupkg. Version 1.2.0 with VersionPrefix 9.9.9 packed as Demo.1.2.0.nupkg. A PackageVersion property of 9.9.9 next to Version 1.2.0 packed as Demo.9.9.9.nupkg, while dotnet msbuild Demo.csproj -getProperty:Version still printed 1.2.0. Leave the PackageVersion property unset so the tag check and the nupkg agree. dotnet pack --version 4.5.6 packed Demo.4.5.6.nupkg from a project whose Version element was 1.2.0. The workflow does not pass --version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Directory.Build.props supply the version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Directory.Build.props whose Version was 1.2.0, with no Version element in the csproj, packed as Demo.1.2.0.nupkg. Version 3.4.5 in the csproj packed as Demo.3.4.5.nupkg. The exec script and the tag check on this page read Demo.csproj only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this push to nuget.org?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This workflow packs the nupkg and creates the GitHub Release. Pushing is a separate command. dotnet nuget push bin/Release/Demo.1.3.0.nupkg --source DIR copied that nupkg into a local folder and printed Your package was pushed. dotnet nuget push --help says --api-key is the API key for the server, and when --api-key is omitted the NUGET_API_KEY environment variable is read. nuget.org documents trusted publishing for GitHub Actions at https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing. That page's example runs dotnet nuget push with --api-key and --source https://api.nuget.org/v3/index.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the changelog rules and the other CI examples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Headings, the compare link, and how an existing CHANGELOG.md is updated are on the CHANGELOG.md page. How the next tag is chosen is on the next-version page. Action inputs, a draft Release, and has-changes are on the GitHub Action guide. GitLab CI, Jenkins, and a plain shell are on the CI page. Azure DevOps Pipelines for the notes file are on the Bitbucket and Azure DevOps page. PowerShell and UTF-8 are on the Windows page. Per-project tags are on the monorepo page. An npm package.json bump is on the npm page."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.35rem;
+    }
+    p, li { max-width: 40rem; }
+    a { color: var(--accent); }
+    pre, code {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: #ece8e1;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0;
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.75rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th:first-child, td:first-child {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="github-action.html">GitHub Action</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="next-version.html">Next version</a> · <a href="ci.html">CI</a> · <a href="windows.html">Windows</a> · <a href="bitbucket-azure-devops.html">Azure DevOps</a> · <a href="monorepo.html">Monorepo</a> · <a href="java-maven-gradle.html">Maven and Gradle</a> · <a href="npm-package.html">npm packages</a></p>
+    <h1>Release a .NET NuGet package from conventional commits</h1>
+    <p class="tag">Use this when a .NET project already uses conventional commits and you want a <code>CHANGELOG.md</code> plus the notes inside the nupkg. Rewrite the <code>Version</code> element, copy the new changelog section into <code>PackageReleaseNotes.txt</code>, and tag in one local command. Tags look like <code>v1.2.3</code>. Pushing the tag runs <code>actions/setup-dotnet</code>, checks the tag, packs, and creates a GitHub Release with grouped notes. No config file.</p>
+    <div class="links">
+      <a href="https://github.com/loki-inu/relnote">GitHub</a>
+      · <a href="https://github.com/loki-inu/relnote/blob/main/examples/release.sh">release.sh</a>
+      · <a href="changelog.html">CHANGELOG.md</a>
+      · <a href="github-action.html">GitHub Action</a>
+      · <a href="ci.html">GitLab CI, Jenkins, or any CI</a>
+      · <a href="next-version.html">Next version</a>
+      · <a href="monorepo.html">Monorepo</a>
+      · <a href="single-file.html">Single-file install</a>
+    </div>
+
+    <h2>1. The version dotnet pack publishes</h2>
+    <p>An SDK-style project keeps the package version in a <code>Version</code> element. relnote reads commits. <code>dotnet pack</code> reads the project. These commands were run with the .NET SDK 10.0.405 (<code>dotnet --version</code> printed <code>10.0.405</code>):</p>
+    <pre><code>&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+    &lt;Version&gt;1.2.0&lt;/Version&gt;
+    &lt;PackageId&gt;Demo&lt;/PackageId&gt;
+    &lt;Authors&gt;Demo&lt;/Authors&gt;
+    &lt;Description&gt;A small example package&lt;/Description&gt;
+    &lt;PackageReleaseNotes&gt;$([System.IO.File]::ReadAllText(&#x27;$(MSBuildProjectDirectory)/PackageReleaseNotes.txt&#x27;))&lt;/PackageReleaseNotes&gt;
+  &lt;/PropertyGroup&gt;
+&lt;/Project&gt;</code></pre>
+    <p><code>PackageReleaseNotes.txt</code> is tracked and starts as one line. The release command replaces it:</p>
+    <pre><code>previous notes</code></pre>
+    <p>The number in the file has no leading <code>v</code>. The git tag does. <code>PackageId</code> is the nupkg id. With <code>Authors</code> and <code>Description</code> omitted, SDK 10.0.405 still wrote <code>authors</code> <code>Demo</code> (the <code>PackageId</code>) and <code>description</code> <code>Package Description</code>. This example sets both.</p>
+
+    <h2>2. Cut the release locally</h2>
+    <p>Three commits since <code>v1.2.0</code>:</p>
+    <pre><code>git log --oneline v1.2.0..HEAD
+feat: add a health endpoint
+fix: close the stream on failure
+docs: document dotnet pack</code></pre>
+    <p>Install relnote (<code>pipx install git+https://github.com/loki-inu/relnote.git</code>, <code>brew install loki-inu/tap/relnote</code>, or the <a href="single-file.html">single file</a>), then run the release script pinned to a version. It calls <code>relnote --next-version</code>, then <code>relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --quiet</code>. <code>--bump-file Demo.csproj</code> exits 1. It prints the bump line and then the error, and leaves the element at <code>1.2.0</code>:</p>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+bump: Demo.csproj -&gt; 1.3.0
+release.sh: no version line found in Demo.csproj</code></pre>
+    <p><code>--exec</code> runs after the changelog is written and before the commit. <code>NEXT_VERSION</code> is the number without the leading <code>v</code>. The script rewrites the first <code>Version</code> element and writes the new changelog section to <code>PackageReleaseNotes.txt</code>. Tracked files the command changes are committed with the changelog. A <code>VersionPrefix</code> element is left unchanged, because the substitution matches a <code>Version</code> element:</p>
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+bash release.sh --exec &#x27;python3 - &lt;&lt;&quot;PY&quot;
+import os, pathlib, re
+path = pathlib.Path(&quot;Demo.csproj&quot;)
+number = os.environ[&quot;NEXT_VERSION&quot;]
+text = path.read_text(encoding=&quot;utf-8&quot;)
+new, count = re.subn(r&quot;(&lt;Version&gt;)[^&lt;]*(&lt;/Version&gt;)&quot;, r&quot;\g&lt;1&gt;&quot; + number + r&quot;\g&lt;2&gt;&quot;, text, count=1)
+if count != 1:
+    raise SystemExit(&quot;no Version element in Demo.csproj&quot;)
+path.write_text(new, encoding=&quot;utf-8&quot;)
+changelog = pathlib.Path(&quot;CHANGELOG.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+start = changelog.index(&quot;## [&quot;)
+rest = changelog[start:]
+next_heading = rest.find(&quot;\n## [&quot;, 1)
+section = rest if next_heading &lt; 0 else rest[:next_heading]
+section = section.strip() + &quot;\n&quot;
+pathlib.Path(&quot;PackageReleaseNotes.txt&quot;).write_text(section, encoding=&quot;utf-8&quot;)
+PY&#x27;</code></pre>
+    <p>These are release.sh's own lines:</p>
+    <pre><code>next: v1.3.0
+changelog: CHANGELOG.md
+exec: python3 - &lt;&lt;&quot;PY&quot;
+import os, pathlib, re
+path = pathlib.Path(&quot;Demo.csproj&quot;)
+number = os.environ[&quot;NEXT_VERSION&quot;]
+text = path.read_text(encoding=&quot;utf-8&quot;)
+new, count = re.subn(r&quot;(&lt;Version&gt;)[^&lt;]*(&lt;/Version&gt;)&quot;, r&quot;\g&lt;1&gt;&quot; + number + r&quot;\g&lt;2&gt;&quot;, text, count=1)
+if count != 1:
+    raise SystemExit(&quot;no Version element in Demo.csproj&quot;)
+path.write_text(new, encoding=&quot;utf-8&quot;)
+changelog = pathlib.Path(&quot;CHANGELOG.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+start = changelog.index(&quot;## [&quot;)
+rest = changelog[start:]
+next_heading = rest.find(&quot;\n## [&quot;, 1)
+section = rest if next_heading &lt; 0 else rest[:next_heading]
+section = section.strip() + &quot;\n&quot;
+pathlib.Path(&quot;PackageReleaseNotes.txt&quot;).write_text(section, encoding=&quot;utf-8&quot;)
+PY
+committed: chore(release): v1.3.0
+tagged: v1.3.0
+next step: git push --follow-tags</code></pre>
+    <p>A <code>feat</code> made it a minor bump. The release commit changes one line of <code>Demo.csproj</code>:</p>
+    <pre><code>-    &lt;Version&gt;1.2.0&lt;/Version&gt;
++    &lt;Version&gt;1.3.0&lt;/Version&gt;</code></pre>
+    <p>and replaces <code>PackageReleaseNotes.txt</code> with the new <code>CHANGELOG.md</code> section (headings, the compare link, and what happens to a file that already exists are on the <a href="changelog.html">CHANGELOG.md page</a>; how the next tag is chosen is on the <a href="next-version.html">next-version page</a>):</p>
+    <pre><code>## [v1.3.0] - 2026-12-11
+
+### Features
+
+- add a health endpoint (`e44eb40`) — Demo
+
+### Fixes
+
+- close the stream on failure (`b122521`) — Demo
+
+### Other
+
+- **docs:** document dotnet pack (`7d2de51`) — Demo
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>Output from a test repository built in relnote's CI (<code>tests/test_dotnet_nuget_docs.py</code>); your hashes and date differ. <code>release.sh --dry-run</code> prints the next version, the exec command, and the notes, and does not run the exec command or change files. <code>release.sh</code> refuses a dirty tree (<code>working tree has uncommitted changes; commit or stash them first</code>). Untracked files stay out of that check, so <code>bin/</code> and <code>obj/</code> from a pack can sit in the work tree. This is one tag for the repository. Projects with their own tags are on the <a href="monorepo.html">monorepo page</a>. A <code>pom.xml</code> version element, which <code>--bump-file</code> also refuses, is on the <a href="java-maven-gradle.html">Maven and Gradle page</a>.</p>
+    <p>Then:</p>
+    <pre><code>git push --follow-tags</code></pre>
+
+    <h2>3. Pack the nupkg</h2>
+    <p><code>dotnet pack --help</code> says the default configuration is Release. <code>dotnet pack</code> with no <code>-c</code> on a project at version <code>1.2.0</code> wrote <code>bin/Release/Demo.1.2.0.nupkg</code>. After the release above, the explicit configuration is the same default:</p>
+    <pre><code>dotnet pack -c Release</code></pre>
+    <p>SDK 10.0.405 printed <code>The package Demo.1.3.0 is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.</code> and <code>Successfully created package</code> for <code>bin/Release/Demo.1.3.0.nupkg</code>. The command exited 0. The assembly is <code>bin/Release/net10.0/Demo.dll</code>. The nuspec inside the nupkg has <code>id</code> <code>Demo</code>, <code>version</code> <code>1.3.0</code>, <code>authors</code> <code>Demo</code>, <code>description</code> <code>A small example package</code>, and a <code>releaseNotes</code> element whose text is the changelog section above. It also has a <code>repository</code> element, <code>type</code> <code>git</code>, whose <code>commit</code> attribute is the commit that was packed. <code>dotnet test -c Release</code> on this project exited 0 and printed only the restore lines. There is no test project. The workflow packs.</p>
+
+    <h2>4. Check the tag and create the Release</h2>
+    <p>Save as <code>.github/workflows/release.yml</code>. The steps follow the <a href="https://github.com/actions/setup-dotnet">actions/setup-dotnet</a> v6 README: <code>actions/checkout@v7</code> and <code>actions/setup-dotnet@v6</code>. That README says an <code>A.B.C</code> value of <code>dotnet-version</code> installs that exact SDK, and an <code>A.B.x</code> value installs the latest patch on the channel, including prerelease. This workflow pins <code>10.0.405</code>, the SDK the pack commands on this page used. The README also says <code>cache</code> is off unless you set it, and the action throws if <code>cache</code> is true and it finds no <code>packages.lock.json</code>. This workflow leaves <code>cache</code> unset. Action inputs, a draft Release, and <code>has-changes</code> are on the <a href="github-action.html">GitHub Action guide</a>. The same notes file in GitLab CI or Jenkins is on the <a href="ci.html">CI page</a>. Azure DevOps Pipelines are on the <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps page</a>. PowerShell redirection is on the <a href="windows.html">Windows page</a>.</p>
+    <pre><code>name: NuGet release
+on:
+  push:
+    tags: [&quot;v*&quot;]
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: &quot;10.0.405&quot;
+      - name: Tag matches Demo.csproj
+        run: |
+          version=$(sed -n &#x27;s/^[[:space:]]*&lt;Version&gt;\([^&lt;]*\)&lt;\/Version&gt;[[:space:]]*$/\1/p&#x27; Demo.csproj)
+          if [ &quot;v$version&quot; != &quot;$GITHUB_REF_NAME&quot; ]; then
+            echo &quot;::error::tag $GITHUB_REF_NAME but Demo.csproj says $version&quot;
+            exit 1
+          fi
+      - run: dotnet pack -c Release
+      - id: relnote
+        uses: loki-inu/relnote@v0.3.8
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: ${{ steps.relnote.outputs.notes }}
+        run: |
+          printf &#x27;%s\n&#x27; &quot;$NOTES&quot; &gt; notes.md
+          gh release create &quot;$GITHUB_REF_NAME&quot; bin/Release/*.nupkg --verify-tag --notes-file notes.md</code></pre>
+    <p><code>fetch-depth: 0</code> is required. The default checkout is one commit with no tags, so relnote cannot find <code>v1.2.0</code>. The check exits 1 before <code>dotnet pack</code> when the tag and the <code>Version</code> element disagree. The GitHub Release is created only after the pack. Its body is the action's <code>notes</code> output, passed through <code>env:</code> because commit subjects can contain backticks. <code>gh release create --help</code> documents <code>--verify-tag</code> (abort when the tag is not already in the remote repository) and <code>--notes-file</code>. The asset is the nupkg from the pack step. For this history that file is <code>bin/Release/Demo.1.3.0.nupkg</code>:</p>
+    <pre><code>## What&#x27;s changed
+
+### Features
+
+- add a health endpoint (`e44eb40`) — Demo
+
+### Fixes
+
+- close the stream on failure (`b122521`) — Demo
+
+### Other
+
+- **docs:** document dotnet pack (`7d2de51`) — Demo
+
+---
+
+Range: `v1.2.0` → `v1.3.0`.
+
+**Full changelog:** https://github.com/you/demo/compare/v1.2.0...v1.3.0</code></pre>
+    <p>The <code>chore(release): v1.3.0</code> commit is left out of the notes by default.</p>
+
+    <h2>FAQ</h2>
+    <h3>Does relnote read the csproj?</h3>
+    <p>relnote reads git tags and commits. The Version element is what dotnet pack publishes and what the workflow compares to the tag. --next-version prints the next tag from those commits: a breaking change bumps the major, a feat bumps the minor, and anything else bumps the patch. While the major is 0, a breaking change bumps the minor. With no previous tag the next tag is v0.1.0. The tag has a leading v, as in v1.3.0. The Version element stores 1.3.0.</p>
+    <h3>Why does --bump-file fail on a csproj?</h3>
+    <p>release.sh rewrites the first line that starts with optional whitespace, then version, then = or :, then a double-quoted string. A Version element does not match. The command prints bump: Demo.csproj -&gt; 1.3.0, then exits 1 and prints release.sh: no version line found in Demo.csproj. The Version element stays 1.2.0. The same refusal on pom.xml is on the <a href="java-maven-gradle.html">Maven and Gradle page</a>.</p>
+    <h3>What does PackageReleaseNotes put in the nupkg?</h3>
+    <p>The property reads PackageReleaseNotes.txt with the MSBuild ReadAllText call shown above. With SDK 10.0.405, dotnet pack -c Release wrote bin/Release/Demo.1.3.0.nupkg. The nuspec releaseNotes element is the new CHANGELOG.md section. id is Demo, version is 1.3.0, authors is Demo, and description is A small example package. The nuspec also has a repository element, type git, whose commit attribute is the commit that was packed.</p>
+    <h3>What if PackageReleaseNotes.txt is missing?</h3>
+    <p>dotnet pack exits non-zero. SDK 10.0.405 printed error MSB4184 and Could not find file for PackageReleaseNotes.txt. The file has to be tracked so the release commit contains it. release.sh stages tracked edits from --exec. A new untracked file is not staged.</p>
+    <h3>What if the tag and the Version element disagree?</h3>
+    <p>The check step exits 1 before dotnet pack and before gh release create. The message names the tag and the version from the file, for example ::error::tag v1.4.0 but Demo.csproj says 1.3.0. The sed expression matches a line that is only a Version element. A VersionPrefix line does not match.</p>
+    <h3>How do VersionPrefix, VersionSuffix, and PackageVersion interact?</h3>
+    <p>With SDK 10.0.405, VersionPrefix 1.2.0 alone packed as Demo.1.2.0.nupkg. VersionPrefix 1.2.0 and VersionSuffix beta packed as Demo.1.2.0-beta.nupkg. Version 1.2.0 with VersionPrefix 9.9.9 packed as Demo.1.2.0.nupkg. A PackageVersion property of 9.9.9 next to Version 1.2.0 packed as Demo.9.9.9.nupkg, while dotnet msbuild Demo.csproj -getProperty:Version still printed 1.2.0. Leave the PackageVersion property unset so the tag check and the nupkg agree. dotnet pack --version 4.5.6 packed Demo.4.5.6.nupkg from a project whose Version element was 1.2.0. The workflow does not pass --version.</p>
+    <h3>Does Directory.Build.props supply the version?</h3>
+    <p>A Directory.Build.props whose Version was 1.2.0, with no Version element in the csproj, packed as Demo.1.2.0.nupkg. Version 3.4.5 in the csproj packed as Demo.3.4.5.nupkg. The exec script and the tag check on this page read Demo.csproj only.</p>
+    <h3>Does this push to nuget.org?</h3>
+    <p>This workflow packs the nupkg and creates the GitHub Release. Pushing is a separate command. dotnet nuget push bin/Release/Demo.1.3.0.nupkg --source DIR copied that nupkg into a local folder and printed Your package was pushed. dotnet nuget push --help says --api-key is the API key for the server, and when --api-key is omitted the NUGET_API_KEY environment variable is read. nuget.org documents trusted publishing for GitHub Actions at <a href="https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing">learn.microsoft.com/nuget/nuget-org/trusted-publishing</a>. That page's example runs dotnet nuget push with --api-key and --source https://api.nuget.org/v3/index.json.</p>
+    <h3>Where are the changelog rules and the other CI examples?</h3>
+    <p>Headings, the compare link, and how an existing CHANGELOG.md is updated are on the <a href="changelog.html">CHANGELOG.md page</a>. How the next tag is chosen is on the <a href="next-version.html">next-version page</a>. Action inputs, a draft Release, and has-changes are on the <a href="github-action.html">GitHub Action guide</a>. GitLab CI, Jenkins, and a plain shell are on the <a href="ci.html">CI page</a>. Azure DevOps Pipelines for the notes file are on the <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps page</a>. PowerShell and UTF-8 are on the <a href="windows.html">Windows page</a>. Per-project tags are on the <a href="monorepo.html">monorepo page</a>. An npm package.json bump is on the <a href="npm-package.html">npm page</a>.</p>
+
+    <footer>
+      <p>relnote is MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/releases/latest">Latest release</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+  </main>
+</body>
+</html>
