@@ -262,6 +262,8 @@ Releasing a Ruby gem? [Release a Ruby gem from conventional commits](https://lok
 
 Releasing a Java or Kotlin project with Maven or Gradle? [Release a Maven or Gradle project from conventional commits](https://loki-inu.github.io/relnote/java-maven-gradle.html) bumps `pom.xml` with `versions:set`, or the `version=` line in `gradle.properties`, prepends CHANGELOG.md, and tags with `release.sh`. A tag-push workflow uses `actions/setup-java`, checks the tag, and creates the GitHub Release with relnote notes.
 
+Releasing a .NET library or NuGet package? [Release a .NET NuGet package from conventional commits](https://loki-inu.github.io/relnote/dotnet-nuget.html) rewrites the `Version` element, writes `PackageReleaseNotes` from the new CHANGELOG.md section, and tags with `release.sh`. A tag-push workflow uses `actions/setup-dotnet`, checks the tag, runs `dotnet pack`, and creates the GitHub Release with relnote notes.
+
 ```sh
 ./release.sh --dry-run --bump-file package.json
 ./release.sh --bump-file package.json && git push --follow-tags
