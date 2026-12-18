@@ -8,6 +8,10 @@ It is a small git-cliff alternative when you want a Release body rather than a t
 
 It does not create the Release or the tag. Since v0.3.0, --next-version prints the next semver tag (breaking → major, feat → minor, else patch; 0.x breaking → minor), and --path DIR / --tag-prefix PREFIX scope notes and versions to one package in a monorepo. Since v0.2.0, --changelog CHANGELOG.md prepends a Keep a Changelog style "## [TITLE] - DATE" section for the new release (older entries untouched; duplicate titles refused). Headings are Breaking, Features, Fixes, and Other, not Added, Changed, Deprecated, Removed, Fixed, and Security. Guide: https://loki-inu.github.io/relnote/keep-a-changelog.html. Since v0.3.5, with a github.com origin, (#41) squash-merge references in CHANGELOG.md bullets become pull request links.
 
+## Playground
+
+Browser playground, no install and no upload: paste conventional commit subjects, or git log --format="%h%x09%s%x09%an" lines, and read GitHub Release notes (Breaking, Features, Fixes, Other), the --changelog section (same headings, ## [title] - date), and --next-version (breaking → major, feat → minor, else patch; 0.x breaking → minor). https://loki-inu.github.io/relnote/playground.html
+
 ## GitHub Action
 
 loki-inu/relnote@v0.3.8 after actions/checkout with fetch-depth: 0. The notes output is the Release body. Outputs: notes, next-version, has-changes. With no new commits (e.g. an untouched monorepo package) the step succeeds with has-changes=false and empty notes (fail-on-empty: true restores the old failure). chore(release) commits are left out of notes by default (--include-release-commits / include-release-commits: true keeps them). On a tag push (HEAD is the new tag) the range runs from the previous tag to the pushed tag, and from v0.3.4 the compare link ends at that tag instead of HEAD. Pass outputs to run: scripts via env:, not inline ${{ }} (notes contain backticks). Guide (tag-push draft Release, has-changes gated release button, monorepo matrix, CHANGELOG.md, inputs/outputs table): https://loki-inu.github.io/relnote/github-action.html. CI can also run: relnote --output notes.md --quiet
@@ -169,6 +173,7 @@ gh relnote prints the notes; gh relnote create TAG [gh release create flags] [--
 
 ## Links
 
+- Browser playground (conventional commits to release notes, changelog, and next version; no install): https://loki-inu.github.io/relnote/playground.html
 - Docs: https://loki-inu.github.io/relnote/
 - Single-file zipapp install: https://loki-inu.github.io/relnote/single-file.html
 - CHANGELOG.md from conventional commits: https://loki-inu.github.io/relnote/changelog.html

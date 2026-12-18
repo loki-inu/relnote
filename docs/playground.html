@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Conventional Commits to Release Notes and Changelog playground — relnote</title>
+  <meta name="description" content="Conventional commits release notes generator online. Paste commit subjects or git log lines and see GitHub release notes, a Keep a Changelog section, and the next semantic version. A git log to release notes tool with no install.">
+  <link rel="canonical" href="https://loki-inu.github.io/relnote/playground.html">
+  <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
+  <meta property="og:site_name" content="relnote">
+  <meta property="og:title" content="Conventional Commits to Release Notes and Changelog playground — relnote">
+  <meta property="og:description" content="Conventional commits release notes generator online. Paste commit subjects or git log lines and see GitHub release notes, a Keep a Changelog section, and the next semantic version. A git log to release notes tool with no install.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loki-inu.github.io/relnote/playground.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conventional Commits to Release Notes and Changelog playground — relnote">
+  <meta name="twitter:description" content="Conventional commits release notes generator online. Paste commit subjects or git log lines and see GitHub release notes, a Keep a Changelog section, and the next semantic version. A git log to release notes tool with no install.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://loki-inu.github.io/relnote/playground.html#webpage",
+        "url": "https://loki-inu.github.io/relnote/playground.html",
+        "name": "Conventional Commits to Release Notes and Changelog playground — relnote",
+        "description": "Conventional commits release notes generator online. Paste commit subjects or git log lines and see GitHub release notes, a Keep a Changelog section, and the next semantic version. A git log to release notes tool with no install.",
+        "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "relnote docs", "item": "https://loki-inu.github.io/relnote/" },
+          { "@type": "ListItem", "position": 2, "name": "Playground", "item": "https://loki-inu.github.io/relnote/playground.html" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Turn conventional commits into release notes in the browser",
+        "description": "Paste commit subjects or git log lines into the relnote playground. It groups them the same way as relnote 0.3.8 and shows the next semantic version.",
+        "totalTime": "PT1M",
+        "tool": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8" },
+        "step": [
+          { "@type": "HowToStep", "name": "Paste commits", "text": "Paste one subject per line, such as feat(cli): add --json flag, or hash, subject, and author separated by tabs from git log --format=%h%x09%s%x09%an. Put a BREAKING CHANGE: line under the commit it belongs to." },
+          { "@type": "HowToStep", "name": "Set the current tag", "text": "Leave the current tag at v1.2.0 or type the previous release tag. The optional next title becomes the changelog heading. Empty means Unreleased." },
+          { "@type": "HowToStep", "name": "Read the notes", "text": "GitHub Release Notes groups Breaking, Features, Fixes, and Other. Keep a Changelog is the relnote --changelog section. Next SemVer explains the major, minor, or patch bump." },
+          { "@type": "HowToStep", "name": "Run it locally", "text": "Copy the commands. From a checkout use python3 -m relnote. Install with brew install loki-inu/tap/relnote, conda install -c conda-forge relnote, or gh extension install loki-inu/gh-relnote." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a conventional commits release notes generator online?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. This playground turns conventional commit subjects into GitHub release notes, a Keep a Changelog section, and the next semantic version in the browser. Nothing is installed and nothing is uploaded. The grouping matches relnote 0.3.8." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I turn git log into release notes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Run git log --format=%h%x09%s%x09%an and paste the lines. Each line is a short hash, a subject, and an author, separated by tabs. Subjects alone, such as feat(cli): add --json flag, work too." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the changelog use Added, Changed, and Fixed?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Keep a Changelog tab matches relnote --changelog. The section shape is ## [title] - YYYY-MM-DD. The headings are Breaking, Features, Fixes, and Other. Added, Changed, Deprecated, Removed, Fixed, and Security are a hand edit after you write the file." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f6f4ef, #161513);
+      --fg: light-dark(#1c1916, #ece8e1);
+      --muted: light-dark(#5c564e, #b4aea4);
+      --accent: light-dark(#1d4f8a, #8cbcf0);
+      --card: light-dark(#fffdf8, #221f1c);
+      --border: light-dark(#d8d2c6, #3a3530);
+      --code-bg: light-dark(#efeae1, #0f0e0c);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 2.4vw, 2rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+    .tag, .hint {
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .hint { font-size: 0.9rem; margin: 0.35rem 0 0; }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.6rem;
+    }
+    p, li { max-width: 42rem; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    pre, code, textarea, .version {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    code { font-size: 0.9em; }
+    p code, .hint code, .tag code { overflow-wrap: anywhere; }
+    pre {
+      color-scheme: dark;
+      background: transparent;
+      color: #ece8e1;
+      margin: 0;
+      padding: 0;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      border: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    form { margin: 0; }
+    fieldset {
+      border: 1px solid var(--border);
+      background: var(--card);
+      margin: 0 0 1rem;
+      padding: 0.75rem 0.9rem 1rem;
+      min-inline-size: 0;
+    }
+    legend { padding: 0 0.35rem; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      margin: 0 0 0.9rem;
+    }
+    .field:last-child { margin-bottom: 0; }
+    label { font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      color: var(--fg);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 0.45rem 0.55rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      min-block-size: 16rem;
+      resize: vertical;
+    }
+    .release-fields {
+      display: grid;
+      gap: 0.75rem;
+    }
+    @media (min-width: 36rem) {
+      .release-fields { grid-template-columns: 1fr 1fr; }
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    button {
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--fg);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-block-size: 2.75rem;
+      min-inline-size: 2.75rem;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .work {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .work > * { min-inline-size: 0; }
+    @media (min-width: 60rem) {
+      .work {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .tabs, .cli, fieldset, .panel-body, .semver-card { min-inline-size: 0; max-inline-size: 100%; }
+    .tablist {
+      display: flex;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: inline proximity;
+      border-bottom: 1px solid var(--border);
+    }
+    .tablist button {
+      flex: none;
+      position: relative;
+      scroll-snap-align: start;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+    }
+    .tablist [aria-selected="true"] { color: var(--accent); }
+    .tablist [aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+    .panel-body, .semver-card {
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+    }
+    .panel-body {
+      color-scheme: dark;
+      background: var(--code-bg);
+      color: #ece8e1;
+    }
+    .panel-body .hint { color: #b4aea4; }
+    .panel-body a { color: #8cbcf0; }
+    .semver-card { background: var(--card); }
+    .version {
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+    }
+    .semver-card p:last-child { margin-bottom: 0; }
+    .output-bar, .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0 0;
+    }
+    .copy { position: relative; display: inline-block; }
+    .tip {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: calc(100% + 0.25rem);
+      opacity: 0;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 0.15rem 0.45rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .copy-button[data-copied] + .tip,
+    .copy-button[data-failed] + .tip { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .tip { transition: none; }
+    }
+    .cli { margin-top: 1.5rem; }
+    .cli .panel-body { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="keep-a-changelog.html">Keep a Changelog</a> · <a href="next-version.html">Next version</a> · <a href="squash-merge.html">Squash-merged PR titles</a></p>
+    <h1 id="playground-title">Conventional Commits → Release Notes &amp; Changelog playground</h1>
+    <p class="tag">A conventional commits release notes generator online. Paste subjects, or git log output, and read the notes here. No install.</p>
+    <p>Use this as a git log to release notes tool. One line is a commit subject, for example <code>feat(cli): add --json flag</code>. A line with tabs is a short hash, a subject, and an author, the same columns as <code>git log --format="%h%x09%s%x09%an"</code>. A following <code>BREAKING CHANGE:</code> line belongs to the commit above it. Grouping matches relnote 0.3.8: Breaking, Features, Fixes, and Other. The page runs entirely in the browser. Nothing is uploaded.</p>
+
+    <form id="playground" action="playground.html" method="post" aria-labelledby="playground-title">
+      <div class="work">
+        <div>
+          <fieldset>
+            <legend>Examples</legend>
+            <div class="presets">
+              <button type="button" data-preset="conventional">Conventional Commits</button>
+              <button type="button" data-preset="breaking">Breaking Change</button>
+              <button type="button" data-preset="squash">Squash-Merge PRs</button>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="commits">Commits</label>
+            <textarea id="commits" name="commits" rows="14" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" aria-describedby="commits-hint">feat(cli): add --json flag
+fix: handle empty input
+feat!: drop the v1 config file
+
+BREAKING CHANGE: v1 config files are no longer read.
+docs: document the json flag
+chore: bump dev dependencies</textarea>
+            <p class="hint" id="commits-hint">One subject per line, or <code>hash</code>, subject, and author separated by tabs. A <code>BREAKING CHANGE:</code> or <code>BREAKING-CHANGE:</code> line is a footer on the commit above it.</p>
+          </div>
+          <fieldset>
+            <legend>Release</legend>
+            <div class="release-fields">
+              <div class="field">
+                <label for="since">Current tag</label>
+                <input id="since" name="since" type="text" value="v1.2.0" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" aria-describedby="since-hint">
+                <p class="hint" id="since-hint"><code>--since</code>. Empty means a first release.</p>
+              </div>
+              <div class="field">
+                <label for="title">Next title</label>
+                <input id="title" name="title" type="text" value="" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" aria-describedby="title-hint">
+                <p class="hint" id="title-hint">Optional <code>--changelog-title</code>, for example v1.3.0. Empty means Unreleased.</p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div>
+          <div class="tabs">
+            <div class="tablist" id="output-tabs" focusgroup="tablist nomemory" role="tablist" aria-label="Output">
+              <button type="button" id="tab-github" role="tab" aria-selected="true" focusgroupstart tabindex="0" data-panel="panel-github">GitHub Release Notes</button>
+              <button type="button" id="tab-changelog" role="tab" aria-selected="false" tabindex="-1" data-panel="panel-changelog">Keep a Changelog</button>
+              <button type="button" id="tab-semver" role="tab" aria-selected="false" tabindex="-1" data-panel="panel-semver">Next SemVer</button>
+            </div>
+            <div class="output-bar">
+              <span class="copy">
+                <button type="button" class="copy-button" id="copy-output" command="--copy" commandfor="out-github">Copy output</button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <div role="tabpanel" id="panel-github" aria-labelledby="tab-github" tabindex="0">
+              <div class="panel-body">
+<pre><code id="out-github">## What's changed
+
+### Breaking
+
+- drop the v1 config file
+  - BREAKING CHANGE: v1 config files are no longer read.
+
+### Features
+
+- **cli:** add --json flag
+
+### Fixes
+
+- handle empty input
+
+### Other
+
+- **docs:** document the json flag
+- **chore:** bump dev dependencies
+
+---
+
+Range: `v1.2.0` → `HEAD`.
+</code></pre>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-changelog" aria-labelledby="tab-changelog" hidden="until-found">
+              <div class="panel-body">
+                <p class="hint">Same section as <code>relnote --changelog</code>. Headings are Breaking, Features, Fixes, and Other. Added, Changed, and Fixed are a hand edit. See <a href="keep-a-changelog.html">Keep a Changelog</a>.</p>
+<pre><code id="out-changelog"># Changelog
+
+All notable changes to this project are documented in this file.
+
+## [Unreleased] - 2026-12-18
+
+### Breaking
+
+- drop the v1 config file
+  - BREAKING CHANGE: v1 config files are no longer read.
+
+### Features
+
+- **cli:** add --json flag
+
+### Fixes
+
+- handle empty input
+
+### Other
+
+- **docs:** document the json flag
+- **chore:** bump dev dependencies
+</code></pre>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-semver" aria-labelledby="tab-semver" hidden="until-found">
+              <div class="semver-card" id="out-semver">
+                <p class="version">v2.0.0</p>
+                <p>major — a breaking change (a type! subject or a BREAKING CHANGE footer) bumps the major version. v1.2.0 → v2.0.0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="cli" aria-labelledby="cli-heading">
+        <h2 id="cli-heading">Run the same thing locally</h2>
+        <p>From a checkout, <code>python3 -m relnote</code> prints the GitHub notes. The second command writes the changelog section. The third prints only the next tag. After Homebrew, conda, or the <code>gh</code> extension, pass the same flags to <code>relnote</code>.</p>
+        <div class="copy-row">
+          <span class="copy">
+            <button type="button" class="copy-button" id="copy-cli" command="--copy" commandfor="out-cli">Copy commands</button>
+            <span class="tip" role="status"></span>
+          </span>
+        </div>
+        <div class="panel-body">
+<pre><code id="out-cli">python3 -m relnote --since v1.2.0
+python3 -m relnote --since v1.2.0 --changelog CHANGELOG.md --date 2026-12-18
+python3 -m relnote --since v1.2.0 --next-version
+
+brew install loki-inu/tap/relnote
+conda install -c conda-forge relnote
+gh extension install loki-inu/gh-relnote</code></pre>
+        </div>
+      </section>
+    </form>
+    <footer>MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/issues">Issues</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <script>
+(function () {
+  var CATEGORIES = ["breaking", "features", "fixes", "other"];
+  var HEADINGS = { breaking: "Breaking", features: "Features", fixes: "Fixes", other: "Other" };
+  var CONV_RE = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\(([^)]*)\))?(!)?:[ \t]*(.+?)\s*$/i;
+  var BREAKING_RE = /^BREAKING[ -]CHANGE:[ \t]*(.+)/im;
+  var VERSION_RE = /^(v?)(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/;
+  var SECRET_PATTERNS = [
+    /\bghp_[A-Za-z0-9]{20,}\b/,
+    /\bgho_[A-Za-z0-9]{20,}\b/,
+    /\bghu_[A-Za-z0-9]{20,}\b/,
+    /\bghs_[A-Za-z0-9]{20,}\b/,
+    /\bghr_[A-Za-z0-9]{20,}\b/,
+    /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
+    /\bsk-[A-Za-z0-9]{20,}\b/,
+    /\bsk_live_[A-Za-z0-9]{16,}\b/,
+    /\bsk_test_[A-Za-z0-9]{16,}\b/,
+    /\brk_live_[A-Za-z0-9]{16,}\b/,
+    /\bAKIA[0-9A-Z]{16}\b/,
+    /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/,
+    /-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----/,
+    /\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/,
+    /\b(?:api[_-]?key|secret|token|password|passwd|bearer)[ \t]*[=:][ \t]*\S{8,}/i
+  ];
+  var PRESETS = {
+    conventional: "feat(cli): add --json flag\nfix: handle empty input\nfeat!: drop the v1 config file\n\nBREAKING CHANGE: v1 config files are no longer read.\ndocs: document the json flag\nchore: bump dev dependencies",
+    breaking: "feat!: remove the legacy config\n\nBREAKING CHANGE: the v1 config file is no longer read.\nfix(cli): reject an empty --config path",
+    squash: "feat(api): add cursor pagination (#128)\nfix(cli): quote paths that contain spaces (#131)\ndocs: describe squash-merge subjects (#134)"
+  };
+  var DEFAULT_HEADER = "# Changelog\n\nAll notable changes to this project are documented in this file.\n\n";
+
+  function looksLikeSecret(text) {
+    if (!text) return false;
+    for (var i = 0; i < SECRET_PATTERNS.length; i++) {
+      if (SECRET_PATTERNS[i].test(text)) return true;
+    }
+    return false;
+  }
+
+  function parseCoauthors(body) {
+    var found = [];
+    var seen = {};
+    if (!body) return found;
+    var re = /^Co-authored-by:[ \t]*([^<\n]+?)(?:[ \t]+<([^>\n]+)>)?[ \t]*$/gim;
+    var match;
+    while ((match = re.exec(body))) {
+      var name = (match[1] || "").trim();
+      var email = (match[2] || "").trim();
+      if (!name && !email) continue;
+      var key = name.toLowerCase() + "\0" + email.toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = true;
+      found.push([name, email]);
+    }
+    return found;
+  }
+
+  function parseConventional(subject) {
+    if (!subject) return null;
+    var match = CONV_RE.exec(subject.trim());
+    if (!match) return null;
+    var scope = (match[2] || "").trim() || null;
+    return {
+      type: match[1].toLowerCase(),
+      scope: scope,
+      breaking: !!match[3],
+      description: match[4].trim()
+    };
+  }
+
+  function classify(subject, body, authorName, shortHash) {
+    subject = (subject || "").trim();
+    body = body || "";
+    var parsed = subject ? parseConventional(subject) : null;
+    var footer = BREAKING_RE.exec(body);
+    var breakingNote = null;
+    if (footer) {
+      var note = footer[1].trim();
+      if (note && looksLikeSecret(note)) breakingNote = "(omitted: looked like a secret)";
+      else if (note) breakingNote = note;
+    }
+    var isBreaking = !!(parsed && parsed.breaking) || !!footer;
+    var description = parsed ? parsed.description : subject;
+    var ctype = parsed ? parsed.type : null;
+    var scope = parsed ? parsed.scope : null;
+    var category = "other";
+    if (isBreaking) category = "breaking";
+    else if (ctype === "feat") category = "features";
+    else if (ctype === "fix") category = "fixes";
+    return {
+      category: category,
+      description: description,
+      shortHash: shortHash || "",
+      authorName: authorName || "",
+      coauthors: parseCoauthors(body),
+      ctype: ctype,
+      scope: scope,
+      breakingNote: breakingNote,
+      secret: looksLikeSecret(subject),
+      release: ctype === "chore" && (scope || "").toLowerCase() === "release" && !isBreaking
+    };
+  }
+
+  function select(items) {
+    var chosen = [];
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (item.secret) continue;
+      if (!item.description && !item.breakingNote) continue;
+      if (item.release) continue;
+      chosen.push(item);
+    }
+    return chosen;
+  }
+
+  function authorsOf(item) {
+    var names = [];
+    var seen = {};
+    function add(label) {
+      label = (label || "").trim();
+      if (!label) return;
+      var key = label.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      names.push(label);
+    }
+    add(item.authorName);
+    for (var i = 0; i < item.coauthors.length; i++) {
+      add(item.coauthors[i][0] || item.coauthors[i][1]);
+    }
+    return names;
+  }
+
+  function bullet(item) {
+    var desc = item.description || "(no subject)";
+    if (item.scope) desc = "**" + item.scope + ":** " + desc;
+    else if (item.category === "other" && item.ctype) desc = "**" + item.ctype + ":** " + desc;
+    if (item.shortHash) desc = desc + " (`" + item.shortHash + "`)";
+    var people = authorsOf(item);
+    if (people.length) desc = desc + " — " + people.join(", ");
+    return desc;
+  }
+
+  function groupCommits(items) {
+    var grouped = { breaking: [], features: [], fixes: [], other: [] };
+    for (var i = 0; i < items.length; i++) {
+      var key = grouped[items[i].category] ? items[i].category : "other";
+      grouped[key].push(items[i]);
+    }
+    return grouped;
+  }
+
+  function renderGithub(grouped, since, until, omitted) {
+    var lines = ["## What's changed", ""];
+    var any = false;
+    for (var c = 0; c < CATEGORIES.length; c++) {
+      var key = CATEGORIES[c];
+      var items = grouped[key] || [];
+      if (!items.length) continue;
+      any = true;
+      lines.push("### " + HEADINGS[key], "");
+      for (var i = 0; i < items.length; i++) {
+        lines.push("- " + bullet(items[i]));
+        if (items[i].breakingNote) lines.push("  - BREAKING CHANGE: " + items[i].breakingNote);
+      }
+      lines.push("");
+    }
+    if (!any) return "";
+    lines.push("---", "", "Range: `" + (since || "(start)") + "` → `" + until + "`.");
+    if (omitted) {
+      lines.push("", "_" + omitted + " commit(s) omitted (bots or secret-looking subjects)._");
+    }
+    lines.push("");
+    return lines.join("\n");
+  }
+
+  function splitLines(text) {
+    var parts = String(text).split(/\r?\n/);
+    if (parts.length && parts[parts.length - 1] === "") parts.pop();
+    return parts;
+  }
+
+  function sectionFromNotes(notes, title, date) {
+    var lines = splitLines(notes);
+    if (lines.length && lines[0].trim() === "## What's changed") lines = lines.slice(1);
+    var body = [];
+    var footer = [];
+    var inFooter = false;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (line.trim() === "---") {
+        inFooter = true;
+        continue;
+      }
+      if (inFooter) {
+        if (line.indexOf("**Full changelog:**") === 0) footer.push(line);
+        continue;
+      }
+      body.push(line);
+    }
+    while (body.length && !body[0].trim()) body.shift();
+    while (body.length && !body[body.length - 1].trim()) body.pop();
+    var head = "## [" + title + "]";
+    if (date) head += " - " + date;
+    var out = [head, ""].concat(body);
+    if (footer.length) out.push("");
+    out = out.concat(footer);
+    out.push("");
+    return out.join("\n") + "\n";
+  }
+
+  function parseCommitLine(line) {
+    var trimmed = line.trim();
+    if (trimmed.indexOf("\t") !== -1) {
+      var parts = trimmed.split("\t");
+      var hash = parts[0].trim();
+      if (/^[0-9a-f]{4,40}$/i.test(hash)) {
+        return {
+          subject: (parts[1] || "").trim(),
+          shortHash: hash,
+          authorName: parts.slice(2).join("\t").trim(),
+          body: ""
+        };
+      }
+    }
+    return { subject: trimmed, shortHash: "", authorName: "", body: "" };
+  }
+
+  function parseInput(text) {
+    var commits = [];
+    var current = null;
+    var rows = String(text || "").split(/\r?\n/);
+    for (var i = 0; i < rows.length; i++) {
+      var raw = rows[i].replace(/[ \t]+$/, "");
+      if (!raw.trim()) {
+        if (current) current.gap = true;
+        continue;
+      }
+      var trimmed = raw.trim();
+      var continuation = current && (
+        /^BREAKING[ -]CHANGE:/i.test(trimmed) ||
+        /^Co-authored-by:/i.test(trimmed) ||
+        (/^[ \t]/.test(rows[i]) && !/^[0-9a-f]{4,40}\t/i.test(trimmed))
+      );
+      if (continuation) {
+        current.body += (current.body ? "\n" : "") + trimmed;
+        current.gap = false;
+        continue;
+      }
+      current = parseCommitLine(raw);
+      commits.push(current);
+    }
+    return commits;
+  }
+
+  function analyze(text, sinceRaw) {
+    var commits = parseInput(text);
+    var classified = [];
+    for (var i = 0; i < commits.length; i++) {
+      classified.push(classify(commits[i].subject, commits[i].body, commits[i].authorName, commits[i].shortHash));
+    }
+    var chosen = select(classified);
+    var omitted = 0;
+    for (var j = 0; j < classified.length; j++) if (classified[j].secret) omitted++;
+    return { chosen: chosen, since: (sinceRaw || "").trim(), omitted: omitted };
+  }
+
+  function emptyMessage(since) {
+    return "relnote: no commits in range " + (since || "(start)") + "..HEAD";
+  }
+
+  function notes(text, sinceRaw) {
+    var result = analyze(text, sinceRaw);
+    if (!result.chosen.length) return emptyMessage(result.since);
+    return renderGithub(groupCommits(result.chosen), result.since, "HEAD", result.omitted);
+  }
+
+  function changelog(text, sinceRaw, titleRaw, date) {
+    var result = analyze(text, sinceRaw);
+    if (!result.chosen.length) return emptyMessage(result.since);
+    var title = (titleRaw || "").trim() || "Unreleased";
+    var body = renderGithub(groupCommits(result.chosen), result.since, "HEAD", result.omitted);
+    return DEFAULT_HEADER + sectionFromNotes(body, title, date);
+  }
+
+  function nextVersion(base, kind) {
+    if (!base) return { version: "v0.1.0", applied: kind, kind: kind };
+    var match = VERSION_RE.exec(base);
+    if (!match) throw new Error("tag '" + base + "' is not a semantic version (x.y.z)");
+    var major = parseInt(match[2], 10);
+    var minor = parseInt(match[3], 10);
+    var patch = parseInt(match[4], 10);
+    var applied = kind;
+    if (applied === "major" && major === 0) applied = "minor";
+    if (applied === "major") {
+      major += 1;
+      minor = 0;
+      patch = 0;
+    } else if (applied === "minor") {
+      minor += 1;
+      patch = 0;
+    } else {
+      patch += 1;
+    }
+    return { version: match[1] + major + "." + minor + "." + patch, applied: applied, kind: kind };
+  }
+
+  function bumpKind(items) {
+    var seen = {};
+    for (var i = 0; i < items.length; i++) seen[items[i].category] = true;
+    if (seen.breaking) return "major";
+    if (seen.features) return "minor";
+    return "patch";
+  }
+
+  function semver(text, sinceRaw) {
+    var result = analyze(text, sinceRaw);
+    if (!result.chosen.length) return emptyMessage(result.since);
+    var kind = bumpKind(result.chosen);
+    var bumped;
+    try {
+      bumped = nextVersion(result.since, kind);
+    } catch (err) {
+      return "relnote: " + err.message;
+    }
+    if (!result.since) {
+      return bumped.version + "\n\nFirst release. With no current tag, the next version is " + bumped.version + ". Breaking, feat, and other commits do not change the first tag.";
+    }
+    var why;
+    if (bumped.applied === "major") {
+      why = "major — a breaking change (a type! subject or a BREAKING CHANGE footer) bumps the major version.";
+    } else if (bumped.kind === "major" && bumped.applied === "minor") {
+      why = "minor — a breaking change bumps the minor version while the major version is 0.";
+    } else if (bumped.applied === "minor") {
+      why = "minor — a feat commit bumps the minor version when nothing in the range breaks.";
+    } else {
+      why = "patch — no breaking change and no feat commit, so the patch version bumps.";
+    }
+    var match = VERSION_RE.exec(result.since);
+    var coreLen = match[1].length + match[2].length + match[3].length + match[4].length + 2;
+    var extra = result.since.slice(coreLen) ? " A prerelease or build suffix on the current tag is dropped." : "";
+    return bumped.version + "\n\n" + why + " " + result.since + " → " + bumped.version + "." + extra;
+  }
+
+  function shellArg(value) {
+    if (/^[A-Za-z0-9_@./:+-]+$/.test(value)) return value;
+    return "'" + value.replace(/'/g, "'\\''") + "'";
+  }
+
+  function command(sinceRaw, titleRaw, date) {
+    var since = (sinceRaw || "").trim();
+    var title = (titleRaw || "").trim();
+    var sinceFlag = since ? " --since " + shellArg(since) : "";
+    var titleFlag = title ? " --changelog-title " + shellArg(title) : "";
+    return [
+      "python3 -m relnote" + sinceFlag,
+      "python3 -m relnote" + sinceFlag + " --changelog CHANGELOG.md" + titleFlag + " --date " + date,
+      "python3 -m relnote" + sinceFlag + " --next-version",
+      "",
+      "brew install loki-inu/tap/relnote",
+      "conda install -c conda-forge relnote",
+      "gh extension install loki-inu/gh-relnote"
+    ].join("\n");
+  }
+
+  function utcToday() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  globalThis.RelnotePlay = {
+    notes: notes,
+    changelog: changelog,
+    semver: semver,
+    command: command,
+    presets: PRESETS
+  };
+
+  function boot() {
+    var form = document.getElementById("playground");
+    var commits = document.getElementById("commits");
+    var since = document.getElementById("since");
+    var title = document.getElementById("title");
+    var tablist = document.getElementById("output-tabs");
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var copyOutput = document.getElementById("copy-output");
+    var copyCli = document.getElementById("copy-cli");
+    var timers = new WeakMap();
+
+    function panelFor(tab) {
+      return document.getElementById(tab.getAttribute("data-panel"));
+    }
+
+    function selectTab(tab, focus) {
+      for (var i = 0; i < tabs.length; i++) {
+        var item = tabs[i];
+        var on = item === tab;
+        item.setAttribute("aria-selected", on ? "true" : "false");
+        item.tabIndex = on ? 0 : -1;
+        if (on) item.setAttribute("focusgroupstart", "");
+        else item.removeAttribute("focusgroupstart");
+        var panel = panelFor(item);
+        if (on) {
+          panel.removeAttribute("hidden");
+          if (!panel.querySelector("a, button, input, textarea, select")) panel.tabIndex = 0;
+        } else {
+          panel.setAttribute("hidden", "until-found");
+          panel.removeAttribute("tabindex");
+        }
+      }
+      var target = panelFor(tab).querySelector("[id^='out-']");
+      if (target) copyOutput.setAttribute("commandfor", target.id);
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+    }
+
+    function render() {
+      var date = utcToday();
+      document.getElementById("out-github").textContent = notes(commits.value, since.value);
+      document.getElementById("out-changelog").textContent = changelog(commits.value, since.value, title.value, date);
+      paintSemver(semver(commits.value, since.value));
+      document.getElementById("out-cli").textContent = command(since.value, title.value, date);
+    }
+
+    function paintSemver(text) {
+      var el = document.getElementById("out-semver");
+      el.textContent = "";
+      if (text.indexOf("relnote:") === 0 || text.indexOf("\n\n") === -1) {
+        var only = document.createElement("p");
+        only.textContent = text;
+        el.appendChild(only);
+        return;
+      }
+      var parts = text.split("\n\n");
+      var ver = document.createElement("p");
+      ver.className = "version";
+      ver.textContent = parts[0];
+      var exp = document.createElement("p");
+      exp.textContent = parts.slice(1).join("\n\n");
+      el.appendChild(ver);
+      el.appendChild(exp);
+    }
+
+    function report(button, ok) {
+      var tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      tip.textContent = "";
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      requestAnimationFrame(function () { tip.textContent = ok ? "Copied" : "Copy failed"; });
+      timers.set(button, setTimeout(function () {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        tip.textContent = "";
+      }, 2000));
+    }
+
+    function legacyCopy(text) {
+      var previous = document.activeElement;
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.appendChild(field);
+      field.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } finally {
+        field.remove();
+        if (previous && previous.focus) previous.focus({ preventScroll: true });
+      }
+      return ok;
+    }
+
+    function copyFrom(button) {
+      var id = button.getAttribute("commandfor");
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      var text = target.matches("input, textarea") ? target.value : target.innerText.trim();
+      if (!text) return;
+      var finish = function (ok) { report(button, ok); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () {
+          finish(legacyCopy(text));
+        });
+      } else {
+        finish(legacyCopy(text));
+      }
+    }
+
+    form.addEventListener("submit", function (event) { event.preventDefault(); });
+    commits.addEventListener("input", render);
+    since.addEventListener("input", render);
+    title.addEventListener("input", render);
+    var presetButtons = form.querySelectorAll("[data-preset]");
+    for (var p = 0; p < presetButtons.length; p++) {
+      presetButtons[p].addEventListener("click", function () {
+        commits.value = PRESETS[this.getAttribute("data-preset")];
+        render();
+        commits.focus();
+      });
+    }
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener("click", function () { selectTab(this, true); });
+      var owned = panelFor(tabs[t]);
+      owned.addEventListener("beforematch", function () {
+        var id = this.id;
+        for (var k = 0; k < tabs.length; k++) {
+          if (tabs[k].getAttribute("data-panel") === id) selectTab(tabs[k], false);
+        }
+      });
+    }
+    tablist.addEventListener("keydown", function (event) {
+      if (typeof tablist.focusgroup === "string") return;
+      var key = event.key;
+      if (key !== "ArrowLeft" && key !== "ArrowRight" && key !== "Home" && key !== "End") return;
+      var current = tabs.indexOf(document.activeElement);
+      if (current < 0) return;
+      event.preventDefault();
+      var next = current;
+      if (key === "ArrowRight") next = (current + 1) % tabs.length;
+      else if (key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+      else if (key === "Home") next = 0;
+      else next = tabs.length - 1;
+      selectTab(tabs[next], true);
+    });
+    copyOutput.addEventListener("click", function () { copyFrom(copyOutput); });
+    copyCli.addEventListener("click", function () { copyFrom(copyCli); });
+    render();
+  }
+
+  if (typeof document !== "undefined") boot();
+})();
+  </script>
+</body>
+</html>
