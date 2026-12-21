@@ -1,0 +1,67 @@
+name: FlakeHub
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - flake.nix
+      - flake.lock
+      - pyproject.toml
+      - relnote/**
+      - .github/workflows/flakehub.yml
+  push:
+    branches: [main]
+    paths:
+      - flake.nix
+      - flake.lock
+      - pyproject.toml
+      - relnote/**
+      - .github/workflows/flakehub.yml
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: DeterminateSystems/determinate-nix-action@v3
+      - name: nix flake check
+        run: nix flake check
+      - name: nix run help
+        run: nix run . -- --help
+      - name: nix run notes
+        run: |
+          set -euo pipefail
+          notes="$(nix run . -- --since v0.3.0 --max 3)"
+          printf '%s\n' "$notes"
+          printf '%s\n' "$notes" | grep -q "What's changed"
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: DeterminateSystems/determinate-nix-action@v3
+      - name: Publish tagged release to FlakeHub
+        if: github.event_name == 'release'
+        uses: DeterminateSystems/flakehub-push@main
+        with:
+          visibility: public
+          tag: ${{ github.ref_name }}
+      - name: Publish rolling release to FlakeHub
+        if: github.event_name != 'release'
+        uses: DeterminateSystems/flakehub-push@main
+        with:
+          visibility: public
+          rolling: true
+          rolling-minor: 3
