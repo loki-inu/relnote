@@ -2,7 +2,7 @@
 
 [![relnote on OSSDrop](https://ossdrop.com/badge/relnote)](https://ossdrop.com/tool/relnote)
 
-Also listed in [awesome-release-management](https://github.com/miguelsalva/awesome-release-management) (Changelog Generators), [awesome-cli-apps-in-a-csv](https://github.com/toolleeo/awesome-cli-apps-in-a-csv) (git), [awesome-efficient-devtools](https://github.com/ejboy/awesome-efficient-devtools) (Fast CLI Tools), [git-extra-commands](https://github.com/unixorn/git-extra-commands) (External Git Utilities), [awesome-docs](https://github.com/testthedocs/awesome-docs) (GitHub Actions), [awesome-cli-tui-software](https://github.com/lgaggini/awesome-cli-tui-software) (git), [awesome-github](https://github.com/fffaraz/awesome-github) (Git), [awesome-devops](https://github.com/frimik/awesome-devops) (Command Line and Tooling), [awesome-versioning](https://github.com/quad/awesome-versioning) (Tools), [awesome-gh-extensions](https://github.com/myzkey/awesome-gh-extensions) (auto-updated gh CLI extensions, via [gh-relnote](https://github.com/loki-inu/gh-relnote)), [scoop.sh](https://scoop.sh/#/apps?q=relnote&o=false) app search (Windows, via [loki-inu/scoop-bucket](https://github.com/loki-inu/scoop-bucket)), and [conda-forge](https://anaconda.org/conda-forge/relnote) ([feedstock](https://github.com/conda-forge/relnote-feedstock); also on [prefix.dev](https://prefix.dev/channels/conda-forge/packages/relnote)).
+Also listed in [awesome-release-management](https://github.com/miguelsalva/awesome-release-management) (Changelog Generators), [awesome-cli-apps-in-a-csv](https://github.com/toolleeo/awesome-cli-apps-in-a-csv) (git), [awesome-efficient-devtools](https://github.com/ejboy/awesome-efficient-devtools) (Fast CLI Tools), [git-extra-commands](https://github.com/unixorn/git-extra-commands) (External Git Utilities), [awesome-docs](https://github.com/testthedocs/awesome-docs) (GitHub Actions), [awesome-cli-tui-software](https://github.com/lgaggini/awesome-cli-tui-software) (git), [awesome-github](https://github.com/fffaraz/awesome-github) (Git), [awesome-devops](https://github.com/frimik/awesome-devops) (Command Line and Tooling), [awesome-versioning](https://github.com/quad/awesome-versioning) (Tools), [awesome-gh-extensions](https://github.com/myzkey/awesome-gh-extensions) (auto-updated gh CLI extensions, via [gh-relnote](https://github.com/loki-inu/gh-relnote)), [scoop.sh](https://scoop.sh/#/apps?q=relnote&o=false) app search (Windows, via [loki-inu/scoop-bucket](https://github.com/loki-inu/scoop-bucket)), [conda-forge](https://anaconda.org/conda-forge/relnote) ([feedstock](https://github.com/conda-forge/relnote-feedstock); also on [prefix.dev](https://prefix.dev/channels/conda-forge/packages/relnote)), and [pkgx mash](https://mash.pkgx.sh/u/loki-inu/relnote).
 
 Turn a git range into clean GitHub release notes. [Try it in the browser](https://loki-inu.github.io/relnote/playground.html).
 
@@ -82,6 +82,28 @@ With [mise](https://mise.jdx.dev/) the same file installs through the GitHub bac
 ```bash
 mise use -g 'github:loki-inu/relnote[bin=relnote]'
 ```
+
+### Docker (GHCR)
+
+Prebuilt multi-arch image (`linux/amd64` and `linux/arm64`) at `ghcr.io/loki-inu/relnote`. Pullable without a registry login. Live tags right now: `edge` (tracks `main`) and `sha-7758566`. Semver tags and `:latest` are published starting on the next GitHub Release. Details, including `safe.directory` and full history: [Docker](https://loki-inu.github.io/relnote/docker.html).
+
+```bash
+docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge
+```
+
+The image entrypoint is `relnote`. Pass flags after the image name (`--version`, `--no-bots --output notes.md --quiet`). With no extra arguments the container prints `relnote --help`.
+
+### pkgx mash
+
+Listed at [mash.pkgx.sh/u/loki-inu/relnote](https://mash.pkgx.sh/u/loki-inu/relnote). Needs [mash](https://mash.pkgx.sh) and [pkgx](https://pkgx.sh). mash's docs accept the short name or the namespaced form:
+
+```bash
+mash relnote
+# or
+mash loki-inu/relnote
+```
+
+The indexed script downloads the v0.3.8 `relnote.pyz` and checks SHA-256 `49a485a39a7f6642e5677177784d5c24e6fb8734a8f17a33a715b12bb9195a69`. Extra arguments are relnote flags (`mash relnote --version`).
 
 ### Other ways
 

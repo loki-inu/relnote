@@ -22,11 +22,13 @@ relnote has no --check flag and no --dry-run flag. A hook runs the CLI, and the 
 
 ## GitLab CI, Jenkins, Buildkite, CircleCI
 
-Download the single file in the job and run it; the clone must have full history and tags (GitLab: GIT_DEPTH: 0). GitLab example: a tag-pipeline job in python:3.12 writes notes.md as an artifact, and a job in registry.gitlab.com/gitlab-org/cli:latest publishes it with the release keyword (description: notes.md) or glab release create TAG --notes-file notes.md. A manual or scheduled job can use --next-version to pick the tag. Guide: https://loki-inu.github.io/relnote/ci.html
+Download the single file in the job and run it; the clone must have full history and tags (GitLab: GIT_DEPTH: 0). GitLab example: a tag-pipeline job in python:3.12 writes notes.md as an artifact, and a job in registry.gitlab.com/gitlab-org/cli:latest publishes it with the release keyword (description: notes.md) or glab release create TAG --notes-file notes.md. A manual or scheduled job can use --next-version to pick the tag. Prebuilt GHCR image ghcr.io/loki-inu/relnote:edge is on the Docker page; GitLab image: jobs that expect a shell should keep python:3.12 because that image sets ENTRYPOINT. Guide: https://loki-inu.github.io/relnote/ci.html
 
 ## Docker and other containers
 
-There is no published relnote image. python:3.12 (official) has Python 3.12, git, and curl, and no ENTRYPOINT. python:3.12-slim has Python 3.12 and does not have git or curl; apt-get install git ca-certificates curl. The image runs as root. Mount the checkout at /repo and set -w /repo (--repo defaults to .).
+Prebuilt multi-arch image: ghcr.io/loki-inu/relnote:edge (linux/amd64 and linux/arm64; pullable without a registry login). Live tags right now: edge (tracks main) and sha-7758566. Semver tags and latest start on the next GitHub Release. docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge. ENTRYPOINT is relnote; extra arguments are relnote flags. The image already sets git config --system --add safe.directory '*'. Full history is still required. Azure container jobs should not use this image (ENTRYPOINT). Guide: https://loki-inu.github.io/relnote/docker.html
+
+python:3.12 (official) has Python 3.12, git, and curl, and no ENTRYPOINT. python:3.12-slim has Python 3.12 and does not have git or curl; apt-get install git ca-certificates curl. The image runs as root. Mount the checkout at /repo and set -w /repo (--repo defaults to .).
 
 One-off: docker run --rm -v "$PWD":/repo -w /repo python:3.12-slim bash -eu -c with git config --global --add safe.directory /repo, then the v0.3.8 zipapp and SHA256SUMS (grep ' relnote$' SHA256SUMS | sha256sum -c - prints "relnote: OK"), install -m 755 to /usr/local/bin/relnote, relnote --version (prints relnote 0.3.8), relnote --no-bots --output notes.md --quiet. --output writes notes.md in the mount, owned by root. --quiet without --output or --changelog exits 2.
 
@@ -165,6 +167,8 @@ Or from a checkout: python3 -m relnote
 
 Homebrew (macOS or Linux): brew install loki-inu/tap/relnote (tap: https://github.com/loki-inu/homebrew-tap)
 conda-forge (any OS): pixi global install relnote, or conda install -c conda-forge relnote (https://anaconda.org/conda-forge/relnote)
+Docker / GHCR: docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge (linux/amd64 and linux/arm64; edge tracks main; semver tags and latest start on the next GitHub Release). Guide: https://loki-inu.github.io/relnote/docker.html
+pkgx mash: mash relnote, or mash loki-inu/relnote (https://mash.pkgx.sh/u/loki-inu/relnote). The indexed script pins v0.3.8 relnote.pyz.
 
 ## GitHub CLI extension
 
@@ -184,7 +188,7 @@ gh relnote prints the notes; gh relnote create TAG [gh release create flags] [--
 - GitHub Action guide (tag-push draft Release, has-changes gating, monorepo matrix): https://loki-inu.github.io/relnote/github-action.html
 - Monorepo release notes (per-package tags api/v1.2.0 or @scope/pkg@1.2.0, per-package CHANGELOG.md, GitHub Actions matrix): https://loki-inu.github.io/relnote/monorepo.html
 - GitLab CI, Jenkins or any CI (single-file download): https://loki-inu.github.io/relnote/ci.html
-- Run relnote in Docker / containers (python:3.12-slim plus git, safe.directory, full history, local Dockerfile, GitLab image / Bitbucket image / Azure container job): https://loki-inu.github.io/relnote/docker.html
+- Run relnote in Docker / containers (prebuilt ghcr.io/loki-inu/relnote:edge, python:3.12-slim plus git, safe.directory, full history, local Dockerfile, GitLab image / Bitbucket image / Azure container job): https://loki-inu.github.io/relnote/docker.html
 - Bitbucket Pipelines and Azure DevOps Pipelines (tag push, v0.3.8 zipapp, RELEASE_NOTES.md artifact, optional Bitbucket Downloads API or GitHubRelease@1): https://loki-inu.github.io/relnote/bitbucket-azure-devops.html
 - Release notes for Gitea and Forgejo, including Codeberg (local notes, Gitea Actions, Forgejo Actions, releases API, tea; GitHub compare link only when origin is github.com): https://loki-inu.github.io/relnote/gitea-forgejo.html
 - Release notes with pre-commit / git hooks (pre-push preview or check, .pre-commit-hooks.yaml, exit statuses 0/1/2, no --check flag): https://loki-inu.github.io/relnote/pre-commit.html

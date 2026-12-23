@@ -28,13 +28,15 @@ DOCS = ROOT / "docs"
 CANONICAL = "https://loki-inu.github.io/relnote/docker.html"
 TITLE = "Run relnote in Docker / containers — relnote"
 DESCRIPTION = (
-    "Run relnote v0.3.8 from the official python:3.12-slim image: install git, "
+    "Run the prebuilt ghcr.io/loki-inu/relnote:edge image (linux/amd64 and "
+    "linux/arm64; edge tracks main). Semver tags and latest start on the next "
+    "GitHub Release. Or run relnote v0.3.8 from python:3.12-slim: install git, "
     "mount the repository, and set git safe.directory when the container user "
     "does not own the checkout. A shallow clone drops the previous tag, so the "
     "range starts at (start) and --next-version prints v0.1.0. Build the optional "
-    "Dockerfile locally. Container jobs for GitLab CI, Bitbucket, and Azure "
-    "DevOps link to the existing CI pages."
+    "Dockerfile locally."
 )
+GHCR = "ghcr.io/loki-inu/relnote:edge"
 
 
 def _blocks() -> list[str]:
@@ -57,6 +59,11 @@ def _invocations() -> list[list[str]]:
             if line.startswith("docker run ") and "relnote-local " in line:
                 parts = shlex.split(line)
                 idx = parts.index("relnote-local")
+                found.append(parts[idx + 1:])
+                continue
+            if line.startswith("docker run ") and f"{GHCR} " in line:
+                parts = shlex.split(line)
+                idx = parts.index(GHCR)
                 found.append(parts[idx + 1:])
     return found
 
@@ -107,13 +114,24 @@ class DockerPageTests(unittest.TestCase):
         self.assertEqual(__version__, "0.3.8")
         self.assertIn(f"releases/download/v{__version__}/relnote", text)
         self.assertIn(f"releases/download/v{__version__}/SHA256SUMS", text)
-        self.assertIn("There is no published image.", text)
-        self.assertNotIn("docker pull", text)
-        self.assertNotIn("ghcr.io", text)
+        self.assertIn("Prebuilt image (GHCR)", text)
+        self.assertIn(GHCR, text)
+        self.assertIn("linux/amd64", text)
+        self.assertIn("linux/arm64", text)
+        self.assertIn("sha-7758566", text)
+        self.assertIn("next GitHub Release", text)
+        self.assertIn("git config --system --add safe.directory '*'", text)
+        self.assertNotIn("There is no published image.", text)
+        self.assertNotIn("There is no published relnote image", text)
+        self.assertNotIn("ghcr.io/loki-inu/relnote:latest", text)
+        self.assertNotIn("ghcr.io/loki-inu/relnote:0.3.8", text)
 
     def test_examples_cover_mount_ownership_history_and_ci(self) -> None:
         blocks = _blocks()
-        one_off, ownership, unshallow, dockerfile, build, as_user, gitlab, azure = blocks
+        ghcr, one_off, ownership, unshallow, dockerfile, build, as_user, gitlab, azure = blocks
+        self.assertIn(f'docker run --rm -v "$PWD":/repo -w /repo {GHCR}', ghcr)
+        self.assertIn(f"{GHCR} --version", ghcr)
+        self.assertIn(f"{GHCR} --no-bots --output notes.md --quiet", ghcr)
         self.assertIn("python:3.12-slim", one_off)
         self.assertIn('-v "$PWD":/repo', one_off)
         self.assertIn("-w /repo", one_off)
@@ -180,9 +198,25 @@ class DockerPageTests(unittest.TestCase):
         self.assertGreater(end, start)
         section = llms.lower()[start:end]
         self.assertIn("safe.directory", section)
-        self.assertIn("no published relnote image", section)
+        self.assertIn("ghcr.io/loki-inu/relnote:edge", section)
+        self.assertIn("linux/amd64", section)
+        self.assertIn("linux/arm64", section)
+        self.assertNotIn("no published relnote image", section)
         self.assertIsNone(re.search(r"\bbot\b", section))
         self.assertIsNone(re.search(r"\bai\b", section))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(GHCR, readme)
+        self.assertIn("mash relnote", readme)
+        self.assertIn("https://mash.pkgx.sh/u/loki-inu/relnote", readme)
+        single = (DOCS / "single-file.html").read_text(encoding="utf-8")
+        self.assertIn("mash relnote", single)
+        self.assertIn("mash loki-inu/relnote", single)
+        self.assertIn("https://mash.pkgx.sh/u/loki-inu/relnote", single)
+        ci = (DOCS / "ci.html").read_text(encoding="utf-8")
+        self.assertIn(GHCR, ci)
+        self.assertIn("docker.html", ci)
+        self.assertIn("mash relnote", llms)
+        self.assertIn(GHCR, llms)
 
     def test_commands_match_the_cli(self) -> None:
         parser = build_parser()
@@ -190,6 +224,8 @@ class DockerPageTests(unittest.TestCase):
         self.assertEqual(
             invocations,
             [
+                ["--version"],
+                ["--no-bots", "--output", "notes.md", "--quiet"],
                 ["--version"],
                 ["--no-bots", "--output", "notes.md", "--quiet"],
                 ["--version"],
