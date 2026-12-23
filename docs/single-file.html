@@ -188,6 +188,11 @@ scoop install loki-inu/relnote</code></pre>
     <pre><code>mise use -g 'github:loki-inu/relnote[bin=relnote]'</code></pre>
     <p>mise's GitHub backend picks a release asset. Without <code>bin=relnote</code> it may choose <code>relnote.pyz</code>; the <code>bin=</code> filter forces the shebang file.</p>
 
+    <h2>pkgx mash</h2>
+    <pre><code>mash relnote
+mash loki-inu/relnote</code></pre>
+    <p>Needs <a href="https://mash.pkgx.sh">mash</a> and pkgx. The listing is <a href="https://mash.pkgx.sh/u/loki-inu/relnote">mash.pkgx.sh/u/loki-inu/relnote</a>. mash's docs accept the short name or the namespaced form. The indexed script downloads the v0.3.8 <code>relnote.pyz</code> and checks SHA-256. Extra arguments are relnote flags.</p>
+
     <h2>CI</h2>
     <p>The same download is the easiest way to run relnote in GitLab CI, Jenkins, Buildkite, or CircleCI. Full history and tags are required (<code>GIT_DEPTH: 0</code> on GitLab). See the <a href="ci.html">CI guide</a> and the copy-paste example at <a href="https://github.com/loki-inu/relnote/blob/main/examples/gitlab-ci.yml"><code>examples/gitlab-ci.yml</code></a>.</p>
 
@@ -201,6 +206,8 @@ scoop install loki-inu/relnote</code></pre>
       <li><a href="https://github.com/loki-inu/homebrew-tap">Homebrew</a>: <code>brew install loki-inu/tap/relnote</code></li>
       <li><a href="https://github.com/loki-inu/scoop-bucket">Scoop</a> (Windows): <code>scoop install loki-inu/relnote</code> after <code>scoop bucket add loki-inu https://github.com/loki-inu/scoop-bucket</code></li>
       <li>pip: <code>pip install git+https://github.com/loki-inu/relnote.git</code></li>
+      <li><a href="https://mash.pkgx.sh/u/loki-inu/relnote">pkgx mash</a>: <code>mash relnote</code></li>
+      <li><a href="docker.html">Docker / GHCR</a>: <code>docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge</code></li>
       <li><a href="gh-extension.html">gh extension</a>: <code>gh extension install loki-inu/gh-relnote</code></li>
     </ul>
 
