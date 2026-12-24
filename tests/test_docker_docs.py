@@ -207,7 +207,7 @@ class DockerPageTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn(GHCR, readme)
         self.assertIn("mash relnote", readme)
-        self.assertIn("https://mash.pkgx.sh/u/loki-inu/relnote", readme)
+        self.assertIn("https://mash.pkgx.sh/loki-inu/relnote", readme)
         single = (DOCS / "single-file.html").read_text(encoding="utf-8")
         self.assertIn("mash relnote", single)
         self.assertIn("mash loki-inu/relnote", single)
