@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Run relnote in Docker / containers — relnote</title>
-  <meta name="description" content="Run the prebuilt ghcr.io/loki-inu/relnote:edge image (linux/amd64 and linux/arm64; edge tracks main). Semver tags and latest start on the next GitHub Release. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.">
+  <meta name="description" content="Run the prebuilt ghcr.io/loki-inu/relnote:0.3.9 image (linux/amd64 and linux/arm64). :latest and :0.3 follow this release; :edge tracks main. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.">
   <link rel="canonical" href="https://loki-inu.github.io/relnote/docker.html">
   <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
   <meta property="og:site_name" content="relnote">
   <meta property="og:title" content="Run relnote in Docker / containers — relnote">
-  <meta property="og:description" content="Run the prebuilt ghcr.io/loki-inu/relnote:edge image (linux/amd64 and linux/arm64; edge tracks main). Semver tags and latest start on the next GitHub Release. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.">
+  <meta property="og:description" content="Run the prebuilt ghcr.io/loki-inu/relnote:0.3.9 image (linux/amd64 and linux/arm64). :latest and :0.3 follow this release; :edge tracks main. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://loki-inu.github.io/relnote/docker.html">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Run relnote in Docker / containers — relnote">
-  <meta name="twitter:description" content="Run the prebuilt ghcr.io/loki-inu/relnote:edge image (linux/amd64 and linux/arm64; edge tracks main). Semver tags and latest start on the next GitHub Release. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.">
+  <meta name="twitter:description" content="Run the prebuilt ghcr.io/loki-inu/relnote:0.3.9 image (linux/amd64 and linux/arm64). :latest and :0.3 follow this release; :edge tracks main. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,7 +26,7 @@
         "@id": "https://loki-inu.github.io/relnote/docker.html#webpage",
         "url": "https://loki-inu.github.io/relnote/docker.html",
         "name": "Run relnote in Docker / containers — relnote",
-        "description": "Run the prebuilt ghcr.io/loki-inu/relnote:edge image (linux/amd64 and linux/arm64; edge tracks main). Semver tags and latest start on the next GitHub Release. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.",
+        "description": "Run the prebuilt ghcr.io/loki-inu/relnote:0.3.9 image (linux/amd64 and linux/arm64). :latest and :0.3 follow this release; :edge tracks main. Or run relnote v0.3.9 from python:3.12-slim: install git, mount the repository, and set git safe.directory when the container user does not own the checkout. A shallow clone drops the previous tag, so the range starts at (start) and --next-version prints v0.1.0. Build the optional Dockerfile locally.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
         "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
@@ -41,7 +41,7 @@
         "@type": "HowTo",
         "name": "Run relnote in a container against a mounted git checkout",
         "step": [
-          { "@type": "HowToStep", "name": "Run the prebuilt GHCR image", "text": "docker run --rm -v \"$PWD\":/repo -w /repo ghcr.io/loki-inu/relnote:edge. The image is linux/amd64 and linux/arm64. edge tracks main. Semver tags and latest start on the next GitHub Release. The image already sets git safe.directory '*'." },
+          { "@type": "HowToStep", "name": "Run the prebuilt GHCR image", "text": "docker run --rm -v \"$PWD\":/repo -w /repo ghcr.io/loki-inu/relnote:0.3.9. The image is linux/amd64 and linux/arm64. :latest and :0.3 follow this release. :edge tracks main. The image already sets git safe.directory '*'." },
           { "@type": "HowToStep", "name": "Install git in python:3.12-slim", "text": "docker run --rm -v \"$PWD\":/repo -w /repo python:3.12-slim, then apt-get install git ca-certificates curl. The slim image has Python 3.12 and does not include git or curl. python:3.12 includes both." },
           { "@type": "HowToStep", "name": "Mark the mount as a safe directory", "text": "git config --global --add safe.directory /repo. The official image runs as root, and a mounted checkout is owned by the host user, so git refuses it. relnote then exits 1 with: relnote: not a git repository (or any parent). The GHCR image already sets safe.directory '*'." },
           { "@type": "HowToStep", "name": "Download the zipapp", "text": "curl the v0.3.9 relnote asset and SHA256SUMS, check grep ' relnote$' SHA256SUMS | sha256sum -c -, and install it on PATH. relnote --version prints relnote 0.3.9." },
@@ -144,7 +144,7 @@
   <main>
     <p class="tag"><a href="./">relnote docs</a> · <a href="ci.html">CI</a> · <a href="single-file.html">Single-file install</a> · <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a> · <a href="github-action.html">GitHub Action</a></p>
     <h1>Run relnote in Docker / containers</h1>
-    <p class="tag">relnote is a single Python zipapp. It needs Python 3.11+ and git on <code>PATH</code>, and it reads the local checkout. A prebuilt image is on GHCR: <code>ghcr.io/loki-inu/relnote:edge</code> (<code>linux/amd64</code> and <code>linux/arm64</code>). You can also run an official <code>python</code> image, install git where the tag does not have it, and mount the repository.</p>
+    <p class="tag">relnote is a single Python zipapp. It needs Python 3.11+ and git on <code>PATH</code>, and it reads the local checkout. A prebuilt image is on GHCR: <code>ghcr.io/loki-inu/relnote:0.3.9</code> (<code>linux/amd64</code> and <code>linux/arm64</code>). You can also run an official <code>python</code> image, install git where the tag does not have it, and mount the repository.</p>
     <div class="links">
       <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote">relnote v0.3.9</a>
       · <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.9/SHA256SUMS">SHA256SUMS</a>
@@ -153,11 +153,11 @@
     </div>
 
     <h2>Prebuilt image (GHCR)</h2>
-    <p>The image <code>ghcr.io/loki-inu/relnote</code> is published from this repository's <code>Dockerfile</code> and can be pulled without a registry login. It is a multi-arch OCI index for <code>linux/amd64</code> and <code>linux/arm64</code>. The live tags right now are <code>edge</code> (tracks <code>main</code>) and a <code>sha-</code> tag for the commit that was published (currently <code>sha-7758566</code>). Semver tags such as <code>0.3.9</code> and the <code>latest</code> tag are published starting on the next GitHub Release. Use <code>ghcr.io/loki-inu/relnote:edge</code> until then.</p>
+    <p>The image <code>ghcr.io/loki-inu/relnote</code> is published from this repository's <code>Dockerfile</code> and can be pulled without a registry login. It is a multi-arch OCI index for <code>linux/amd64</code> and <code>linux/arm64</code>. Pin <code>ghcr.io/loki-inu/relnote:0.3.9</code> for this release. <code>ghcr.io/loki-inu/relnote:latest</code> and <code>ghcr.io/loki-inu/relnote:0.3</code> follow the current 0.3 release. <code>ghcr.io/loki-inu/relnote:edge</code> tracks <code>main</code>. A <code>sha-</code> tag is also published for the commit (currently <code>sha-b71d0ea</code>).</p>
     <p>The image is <code>python:3.12-slim</code> plus git. relnote is installed from this tree. <code>WORKDIR</code> is <code>/repo</code> and <code>ENTRYPOINT</code> is <code>relnote</code>, so extra arguments are relnote flags. With no extra arguments the container prints <code>relnote --help</code>. The image already runs <code>git config --system --add safe.directory '*'</code>, so a bind-mounted checkout does not need the extra <code>safe.directory</code> line that the official <code>python</code> image needs below. Full history is still required: a shallow clone still drops the previous tag.</p>
-    <pre><code>docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge
-docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge --version
-docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge --no-bots --output notes.md --quiet</code></pre>
+    <pre><code>docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:0.3.9
+docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:0.3.9 --version
+docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:0.3.9 --no-bots --output notes.md --quiet</code></pre>
     <p>The container runs as root, so <code>notes.md</code> is owned by root on the host. A shallow clone still needs the fetch under Full history. Azure container jobs should not use this image: it sets <code>ENTRYPOINT</code>. Use <code>python:3.12</code> there.</p>
 
     <h2>One-off docker run</h2>
@@ -247,7 +247,7 @@ docker run --rm -v "$PWD":/repo relnote-local --no-bots --output notes.md --quie
     <p>A Pipelines step is already a container. The <a href="bitbucket-azure-devops.html">Bitbucket page</a> uses <code>image: python:3.12</code> and <code>clone.depth: full</code>. The clone and <code>./relnote</code> run in that image, so the step does not add <code>safe.directory</code>. Do not switch that step to <code>python:3.12-slim</code>: the slim tag has no git.</p>
 
     <h3>Azure DevOps container job</h3>
-    <p>Put <code>container: python:3.12</code> on the job. Steps then run in that image. The agent workspace is mounted in, and the image runs as root, so git hits the same ownership check as <code>docker run -v</code>. <code>$(Build.SourcesDirectory)</code> is the checkout path. <code>fetchDepth</code> and <code>fetchTags</code> are the checkout inputs from the <a href="bitbucket-azure-devops.html">Azure page</a>. The <code>publish</code> step and the <code>GitHubRelease@1</code> task on that page are unchanged. Do not point <code>container:</code> at the Dockerfile above or at <code>ghcr.io/loki-inu/relnote:edge</code>: those images set <code>ENTRYPOINT</code>.</p>
+    <p>Put <code>container: python:3.12</code> on the job. Steps then run in that image. The agent workspace is mounted in, and the image runs as root, so git hits the same ownership check as <code>docker run -v</code>. <code>$(Build.SourcesDirectory)</code> is the checkout path. <code>fetchDepth</code> and <code>fetchTags</code> are the checkout inputs from the <a href="bitbucket-azure-devops.html">Azure page</a>. The <code>publish</code> step and the <code>GitHubRelease@1</code> task on that page are unchanged. Do not point <code>container:</code> at the Dockerfile above or at <code>ghcr.io/loki-inu/relnote:0.3.9</code>: those images set <code>ENTRYPOINT</code>.</p>
     <pre><code>- job: release_notes
   container: python:3.12
   pool:

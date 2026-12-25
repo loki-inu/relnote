@@ -28,15 +28,15 @@ DOCS = ROOT / "docs"
 CANONICAL = "https://loki-inu.github.io/relnote/docker.html"
 TITLE = "Run relnote in Docker / containers — relnote"
 DESCRIPTION = (
-    "Run the prebuilt ghcr.io/loki-inu/relnote:edge image (linux/amd64 and "
-    "linux/arm64; edge tracks main). Semver tags and latest start on the next "
-    "GitHub Release. Or run relnote v0.3.9 from python:3.12-slim: install git, "
+    "Run the prebuilt ghcr.io/loki-inu/relnote:0.3.9 image (linux/amd64 and "
+    "linux/arm64). :latest and :0.3 follow this release; :edge tracks main. "
+    "Or run relnote v0.3.9 from python:3.12-slim: install git, "
     "mount the repository, and set git safe.directory when the container user "
     "does not own the checkout. A shallow clone drops the previous tag, so the "
     "range starts at (start) and --next-version prints v0.1.0. Build the optional "
     "Dockerfile locally."
 )
-GHCR = "ghcr.io/loki-inu/relnote:edge"
+GHCR = "ghcr.io/loki-inu/relnote:0.3.9"
 
 
 def _blocks() -> list[str]:
@@ -118,13 +118,14 @@ class DockerPageTests(unittest.TestCase):
         self.assertIn(GHCR, text)
         self.assertIn("linux/amd64", text)
         self.assertIn("linux/arm64", text)
-        self.assertIn("sha-7758566", text)
-        self.assertIn("next GitHub Release", text)
+        self.assertIn("sha-b71d0ea", text)
+        self.assertIn("ghcr.io/loki-inu/relnote:latest", text)
+        self.assertIn("ghcr.io/loki-inu/relnote:0.3", text)
+        self.assertIn("ghcr.io/loki-inu/relnote:edge", text)
+        self.assertNotIn("next GitHub Release", text)
         self.assertIn("git config --system --add safe.directory '*'", text)
         self.assertNotIn("There is no published image.", text)
         self.assertNotIn("There is no published relnote image", text)
-        self.assertNotIn("ghcr.io/loki-inu/relnote:latest", text)
-        self.assertNotIn("ghcr.io/loki-inu/relnote:0.3.9", text)
 
     def test_examples_cover_mount_ownership_history_and_ci(self) -> None:
         blocks = _blocks()
@@ -198,7 +199,10 @@ class DockerPageTests(unittest.TestCase):
         self.assertGreater(end, start)
         section = llms.lower()[start:end]
         self.assertIn("safe.directory", section)
-        self.assertIn("ghcr.io/loki-inu/relnote:edge", section)
+        self.assertIn("ghcr.io/loki-inu/relnote:0.3.9", section)
+        self.assertIn("ghcr.io/loki-inu/relnote:latest", llms)
+        self.assertIn(":0.3", section)
+        self.assertIn(":edge", section)
         self.assertIn("linux/amd64", section)
         self.assertIn("linux/arm64", section)
         self.assertNotIn("no published relnote image", section)
