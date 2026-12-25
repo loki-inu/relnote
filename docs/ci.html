@@ -28,7 +28,7 @@
         "name": "Release notes in GitLab CI, Jenkins or any CI — relnote",
         "description": "Run relnote as one downloadable file (Python 3.11+, git) in GitLab CI, Jenkins, Buildkite or CircleCI. GitLab example: a tag pipeline writes notes.md and the release keyword publishes it; --next-version picks the next tag; --path and --tag-prefix for monorepos.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
-        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
       {
         "@type": "BreadcrumbList",
@@ -154,7 +154,7 @@
     <p>If a job can pull from GHCR, the prebuilt multi-arch image <code>ghcr.io/loki-inu/relnote:edge</code> (<code>linux/amd64</code> and <code>linux/arm64</code>) already has Python, git, and relnote. <code>edge</code> tracks <code>main</code>. Semver tags and <code>latest</code> start on the next GitHub Release. The image sets <code>ENTRYPOINT</code> to <code>relnote</code>, so GitLab <code>image:</code> jobs that expect a shell should keep <code>python:3.12</code> and the zipapp below. Mount, tags, and full history: <a href="docker.html">Docker page</a>.</p>
     <pre><code>curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/latest/download/relnote
 chmod +x relnote
-./relnote --version          # relnote 0.3.8
+./relnote --version          # relnote 0.3.9
 ./relnote --no-bots --output notes.md --quiet</code></pre>
     <p>Each release has three assets:</p>
     <div class="table-wrap">
@@ -168,7 +168,7 @@ chmod +x relnote
       </table>
     </div>
     <p>In CI, pin a version instead of <code>latest</code> and check the download:</p>
-    <pre><code>base=https://github.com/loki-inu/relnote/releases/download/v0.3.8
+    <pre><code>base=https://github.com/loki-inu/relnote/releases/download/v0.3.9
 curl -fsSL -o relnote "$base/relnote"
 curl -fsSL -o SHA256SUMS "$base/SHA256SUMS"
 grep ' relnote$' SHA256SUMS | sha256sum -c -
@@ -195,7 +195,7 @@ release_notes:
   rules:
     - if: $CI_COMMIT_TAG
   script:
-    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
     - chmod +x relnote
     - ./relnote --version
     - ./relnote --no-bots --output notes.md --quiet
@@ -246,7 +246,7 @@ prepare_release:
       when: manual                                  # or a button on main
       allow_failure: false                          # pipeline waits for it
   script:
-    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
     - chmod +x relnote
     - echo "TAG=$(./relnote --no-bots --next-version)" &gt;&gt; variables.env
     - ./relnote --no-bots --output notes.md --quiet
@@ -286,7 +286,7 @@ release:
   rules:
     - if: $CI_COMMIT_TAG =~ /^api\/v/
   script:
-    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+    - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
     - chmod +x relnote
     - ./relnote --path packages/api --tag-prefix api/v --no-bots --output notes.md --quiet
   artifacts:
@@ -299,7 +299,7 @@ release:
 if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi
 git fetch --tags --force
 
-curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
 chmod +x relnote
 ./relnote --no-bots --output notes.md --quiet
 
@@ -308,7 +308,7 @@ chmod +x relnote
 #   glab release create "$TAG" --notes-file notes.md
 #   relnote --changelog CHANGELOG.md --changelog-title "$TAG" -q</code></pre>
     <p>Pass <code>--since v1.2.0 --until v1.3.0</code> for an explicit range, or <code>--repo /path</code> if the checkout is not the working directory. On GitHub Actions use the <a href="./">action</a> instead; it is the same code. On Gitea, Forgejo, or Codeberg, the same zipapp is the notes step, and the release body is published with their API or with tea: <a href="gitea-forgejo.html">release notes for Gitea and Forgejo</a>.</p>
-    <p>Bitbucket Pipelines and Azure DevOps Pipelines use the same zipapp on a tag push. Each example pins v0.3.8, fetches the previous tag, and writes <code>RELEASE_NOTES.md</code>: <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a>.</p>
+    <p>Bitbucket Pipelines and Azure DevOps Pipelines use the same zipapp on a tag push. Each example pins v0.3.9, fetches the previous tag, and writes <code>RELEASE_NOTES.md</code>: <a href="bitbucket-azure-devops.html">Bitbucket and Azure DevOps</a>.</p>
 
     <h2>Flags you will want in CI</h2>
     <div class="table-wrap">

@@ -269,7 +269,7 @@ docs: document gem build
 fix: freeze the version string
 feat: add a configure helper</code></pre>
     <p>Install relnote (<code>pipx install git+https://github.com/loki-inu/relnote.git</code>, <code>brew install loki-inu/tap/relnote</code>, or the <a href="single-file.html">single file</a>), then run the release script pinned to a version. It calls <code>relnote --next-version</code>, then <code>relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --quiet</code>:</p>
-    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 bash release.sh --bump-file lib/demo/version.rb</code></pre>
     <pre><code>next: v1.3.0
 changelog: CHANGELOG.md
@@ -347,7 +347,7 @@ jobs:
           fi
       - uses: rubygems/release-gem@v1
       - id: relnote
-        uses: loki-inu/relnote@v0.3.8
+        uses: loki-inu/relnote@v0.3.9
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

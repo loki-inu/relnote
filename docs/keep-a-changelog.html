@@ -28,7 +28,7 @@
         "name": "Keep a Changelog 1.1.0 for CHANGELOG.md — relnote",
         "description": "relnote prepends a CHANGELOG.md section in the Keep a Changelog shape (## [version] - YYYY-MM-DD, newest first). Headings are Breaking, Features, Fixes, and Other. keepachangelog.com 1.1.0 uses Added, Changed, Deprecated, Removed, Fixed, and Security. No flag renames them; edit the file. Unreleased is a title, not a section that moves forward on release.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
-        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
       {
         "@type": "BreadcrumbList",
@@ -41,7 +41,7 @@
         "@type": "HowTo",
         "name": "Prepend a Keep a Changelog section with relnote and edit the headings",
         "step": [
-          { "@type": "HowToStep", "name": "Install relnote", "text": "Download the v0.3.8 zipapp, or run python3 -m relnote from a checkout. Python 3.11+ and git on PATH. No config file." },
+          { "@type": "HowToStep", "name": "Install relnote", "text": "Download the v0.3.9 zipapp, or run python3 -m relnote from a checkout. Python 3.11+ and git on PATH. No config file." },
           { "@type": "HowToStep", "name": "Prepend the section", "text": "Run python3 -m relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --date 2026-12-03 --quiet. The new ## [v1.3.0] - 2026-12-03 section is inserted before the first ## heading. Headings inside it are Breaking, Features, Fixes, and Other." },
           { "@type": "HowToStep", "name": "Rename headings by hand", "text": "There is no flag to rename headings. Change ### Features to ### Added and ### Fixes to ### Fixed if you want keepachangelog.com 1.1.0 names. Add Changed, Deprecated, Removed, and Security yourself. The next run prepends a new section and leaves this edit in place." }
         ]
@@ -169,7 +169,7 @@
     <p class="tag"><a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a> is a convention for <code>CHANGELOG.md</code>: newest version first, a <code>YYYY-MM-DD</code> date, and six headings (Added, Changed, Deprecated, Removed, Fixed, Security). relnote can prepend one section from conventional commits. The heading shape matches. The six names do not. Flag-by-flag behavior of <code>--changelog</code> is on the <a href="changelog.html">CHANGELOG.md guide</a>. This page is the format comparison. The commits between two tags, and the notes for the latest tag, are <a href="changelog-from-git-tags.html">release notes between two git tags</a>. A Release body template (Highlights, Breaking changes, Features, Fixes, Upgrade notes) is the <a href="release-notes-template.html">release notes template</a>.</p>
     <div class="links">
       <a href="https://github.com/loki-inu/relnote">relnote on GitHub</a>
-      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8 release</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.9">v0.3.9 release</a>
       · <a href="https://keepachangelog.com/en/1.1.0/">keepachangelog.com/en/1.1.0</a>
       · <a href="changelog.html">CHANGELOG.md guide</a>
       · <a href="next-version.html">Next version</a>
@@ -292,15 +292,15 @@ All notable changes to this project are documented in this file.
     <p><code>--next-version</code> prints the next tag (breaking bumps major, <code>feat</code> bumps minor, anything else bumps patch; while the major is 0, a breaking change bumps minor). It does not write the Semantic Versioning sentence into the file. See <a href="next-version.html">next version</a>.</p>
 
     <h2>Install and run</h2>
-    <p>Python 3.11+ and git on <code>PATH</code>. The v0.3.8 zipapp is the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI.</p>
+    <p>Python 3.11+ and git on <code>PATH</code>. The v0.3.9 zipapp is the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI.</p>
     <pre><code>mkdir -p ~/.local/bin
-curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
 chmod +x ~/.local/bin/relnote</code></pre>
     <p>In GitHub Actions the inputs are <code>changelog</code> and <code>changelog-title</code>. There is no date input, so the section date is today UTC. The action edits the file in the runner only. Committing it, and any heading rename, is a later step. Full workflow: <a href="changelog.html">CHANGELOG.md from conventional commits</a> and the <a href="github-action.html">GitHub Action guide</a>.</p>
     <pre><code>- uses: actions/checkout@v4
   with:
     fetch-depth: 0
-- uses: loki-inu/relnote@v0.3.8
+- uses: loki-inu/relnote@v0.3.9
   with:
     changelog: CHANGELOG.md
     changelog-title: v1.3.0</code></pre>

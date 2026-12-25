@@ -28,7 +28,7 @@
         "name": "Generate a changelog from git tags — relnote",
         "description": "Generate release notes between two git tags, or for the latest tag, with relnote. python3 -m relnote --since v1.2.0 --until v1.3.0 reads the same commits as git log v1.2.0..v1.3.0 and groups them. When HEAD is the latest tag, python3 -m relnote with no flags uses the previous tag through that tag. CHANGELOG.md, Keep a Changelog headings, the release notes template, and the next version are separate guides.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
-        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
       {
         "@type": "BreadcrumbList",
@@ -169,18 +169,18 @@
     <p class="tag">Release notes between two git tags, or for the latest tag. relnote reads the same commits as <code>git log v1.2.0..v1.3.0</code> and prints them grouped. Writing <code>CHANGELOG.md</code> is the <a href="changelog.html">CHANGELOG.md guide</a>. The Keep a Changelog 1.1.0 heading names are <a href="keep-a-changelog.html">Keep a Changelog</a>. Highlights and upgrade notes are the <a href="release-notes-template.html">release notes template</a>. The next tag is <a href="next-version.html">next version</a>.</p>
     <div class="links">
       <a href="https://github.com/loki-inu/relnote">relnote on GitHub</a>
-      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8 release</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.9">v0.3.9 release</a>
       · <a href="changelog.html">CHANGELOG.md guide</a>
       · <a href="go-module.html">Go module tags</a>
     </div>
 
     <h2>Install</h2>
-    <p>Python 3.11+ and git on <code>PATH</code>. No config file. From a checkout of this repository, <code>python3 -m relnote</code> is the same CLI. The v0.3.8 zipapp is the <a href="single-file.html">single-file install</a>:</p>
+    <p>Python 3.11+ and git on <code>PATH</code>. No config file. From a checkout of this repository, <code>python3 -m relnote</code> is the same CLI. The v0.3.9 zipapp is the <a href="single-file.html">single-file install</a>:</p>
     <pre><code>mkdir -p ~/.local/bin
-curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
 chmod +x ~/.local/bin/relnote
 python3 -m relnote --version</code></pre>
-    <pre><code>relnote 0.3.8</code></pre>
+    <pre><code>relnote 0.3.9</code></pre>
 
     <h2>The range git already has</h2>
     <p>This history is what the commands below were run on. Oldest commit first. <code>origin</code> is <code>https://github.com/you/project.git</code>.</p>

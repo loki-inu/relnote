@@ -115,7 +115,7 @@ class RubyGemPageStaticTests(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         self.assertIn(f"loki-inu/relnote/v{__version__}/examples/release.sh", text)
         self.assertIn(f"loki-inu/relnote@v{__version__}", text)
-        self.assertNotIn("loki-inu/relnote@v0.3.9", text)
+        self.assertNotIn("loki-inu/relnote@v0.3.10", text)
 
     def test_flags_are_real(self) -> None:
         text = html.unescape(PAGE.read_text(encoding="utf-8"))

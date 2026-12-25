@@ -28,7 +28,7 @@ DOCS = ROOT / "docs"
 CANONICAL = "https://loki-inu.github.io/relnote/bitbucket-azure-devops.html"
 TITLE = "Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote"
 DESCRIPTION = (
-    "Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or "
+    "Run relnote v0.3.9 when a tag is pushed in Bitbucket Pipelines or "
     "Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, "
     "fetch full history and tags, and write RELEASE_NOTES.md with "
     "--until set to that tag. Publish the file as a pipeline artifact. "
@@ -70,7 +70,7 @@ class BitbucketAzureDevOpsPageTests(unittest.TestCase):
         self.assertIn('"@type": "BreadcrumbList"', text)
         self.assertIn('href="./"', text)
         self.assertIn(f'"softwareVersion": "{__version__}"', text)
-        self.assertEqual(__version__, "0.3.8")
+        self.assertEqual(__version__, "0.3.9")
         self.assertIn(f"releases/download/v{__version__}/relnote", text)
         self.assertIn(f"releases/download/v{__version__}/SHA256SUMS", text)
 
