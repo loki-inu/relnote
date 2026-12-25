@@ -85,10 +85,10 @@ mise use -g 'github:loki-inu/relnote[bin=relnote]'
 
 ### Docker (GHCR)
 
-Prebuilt multi-arch image (`linux/amd64` and `linux/arm64`) at `ghcr.io/loki-inu/relnote`. Pullable without a registry login. Live tags right now: `edge` (tracks `main`) and `sha-7758566`. Semver tags and `:latest` are published starting on the next GitHub Release. Details, including `safe.directory` and full history: [Docker](https://loki-inu.github.io/relnote/docker.html).
+Prebuilt multi-arch image (`linux/amd64` and `linux/arm64`) at `ghcr.io/loki-inu/relnote`. Pullable without a registry login. Pin `0.3.9` for this release. `:latest` and `:0.3` follow the current 0.3 release, and `:edge` tracks `main`. Details, including `safe.directory` and full history: [Docker](https://loki-inu.github.io/relnote/docker.html).
 
 ```bash
-docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:edge
+docker run --rm -v "$PWD":/repo -w /repo ghcr.io/loki-inu/relnote:0.3.9
 ```
 
 The image entrypoint is `relnote`. Pass flags after the image name (`--version`, `--no-bots --output notes.md --quiet`). With no extra arguments the container prints `relnote --help`.

@@ -151,7 +151,7 @@
 
     <h2>One file, no install</h2>
     <p>Full install guide (SHA256, Windows <code>.pyz</code>, mise): <a href="single-file.html">single-file.html</a>. Copy-paste GitLab config: <a href="https://github.com/loki-inu/relnote/blob/main/examples/gitlab-ci.yml"><code>examples/gitlab-ci.yml</code></a>.</p>
-    <p>If a job can pull from GHCR, the prebuilt multi-arch image <code>ghcr.io/loki-inu/relnote:edge</code> (<code>linux/amd64</code> and <code>linux/arm64</code>) already has Python, git, and relnote. <code>edge</code> tracks <code>main</code>. Semver tags and <code>latest</code> start on the next GitHub Release. The image sets <code>ENTRYPOINT</code> to <code>relnote</code>, so GitLab <code>image:</code> jobs that expect a shell should keep <code>python:3.12</code> and the zipapp below. Mount, tags, and full history: <a href="docker.html">Docker page</a>.</p>
+    <p>If a job can pull from GHCR, the prebuilt multi-arch image <code>ghcr.io/loki-inu/relnote:0.3.9</code> (<code>linux/amd64</code> and <code>linux/arm64</code>) already has Python, git, and relnote. <code>:latest</code> and <code>:0.3</code> follow this release. <code>:edge</code> tracks <code>main</code>. The image sets <code>ENTRYPOINT</code> to <code>relnote</code>, so GitLab <code>image:</code> jobs that expect a shell should keep <code>python:3.12</code> and the zipapp below. Mount, tags, and full history: <a href="docker.html">Docker page</a>.</p>
     <pre><code>curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/latest/download/relnote
 chmod +x relnote
 ./relnote --version          # relnote 0.3.9
@@ -184,7 +184,7 @@ chmod +x relnote</code></pre>
 git fetch --tags --force</code></pre>
 
     <h2>GitLab CI: release on tag push</h2>
-    <p>Two jobs. The first runs in any image with Python 3.11+ and git (<code>python:3.12</code> has both; the <code>-slim</code> and <code>-alpine</code> variants do not include git) and writes <code>notes.md</code> as an artifact. The second runs in GitLab's CLI image and uses the <a href="https://docs.gitlab.com/ci/yaml/#release"><code>release</code> keyword</a>, whose <code>description</code> may be a path to a file relative to <code>$CI_PROJECT_DIR</code>. Running <code>python:3.12-slim</code> yourself with <code>docker run -v</code>, including the git <code>safe.directory</code> ownership check, the prebuilt <code>ghcr.io/loki-inu/relnote:edge</code> image, and a local Dockerfile, is on the <a href="docker.html">Docker page</a>.</p>
+    <p>Two jobs. The first runs in any image with Python 3.11+ and git (<code>python:3.12</code> has both; the <code>-slim</code> and <code>-alpine</code> variants do not include git) and writes <code>notes.md</code> as an artifact. The second runs in GitLab's CLI image and uses the <a href="https://docs.gitlab.com/ci/yaml/#release"><code>release</code> keyword</a>, whose <code>description</code> may be a path to a file relative to <code>$CI_PROJECT_DIR</code>. Running <code>python:3.12-slim</code> yourself with <code>docker run -v</code>, including the git <code>safe.directory</code> ownership check, the prebuilt <code>ghcr.io/loki-inu/relnote:0.3.9</code> image, and a local Dockerfile, is on the <a href="docker.html">Docker page</a>.</p>
     <pre><code>stages: [notes, release]
 
 release_notes:
