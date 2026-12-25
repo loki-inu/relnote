@@ -35,7 +35,7 @@
       "about": {
         "@type": "SoftwareApplication",
         "name": "relnote",
-        "softwareVersion": "0.3.8",
+        "softwareVersion": "0.3.9",
         "url": "https://github.com/loki-inu/relnote"
       }
     },
@@ -63,7 +63,7 @@
         {
           "@type": "HowToStep",
           "name": "Install the zipapp",
-          "text": "curl the relnote zipapp from the v0.3.8 GitHub Release. No pipx install commitizen, and relnote does not read .cz.toml or [tool.commitizen]."
+          "text": "curl the relnote zipapp from the v0.3.9 GitHub Release. No pipx install commitizen, and relnote does not read .cz.toml or [tool.commitizen]."
         },
         {
           "@type": "HowToStep",
@@ -117,7 +117,7 @@
           "name": "Should I pin versions?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Pin the curl URL and the loki-inu/relnote action to the same tag (this page uses v0.3.8). The commitizen facts here are from the official Commitizen documentation (introduction, bump, changelog, check, and configuration file). The current package on PyPI is commitizen 4.20.1, which requires Python 3.10 or newer and older than 4."
+            "text": "Yes. Pin the curl URL and the loki-inu/relnote action to the same tag (this page uses v0.3.9). The commitizen facts here are from the official Commitizen documentation (introduction, bump, changelog, check, and configuration file). The current package on PyPI is commitizen 4.20.1, which requires Python 3.10 or newer and older than 4."
           }
         }
       ]
@@ -222,7 +222,7 @@
     <div class="links">
       <a href="https://github.com/loki-inu/relnote">GitHub</a>
       · <a href="https://commitizen-tools.github.io/commitizen/">Commitizen docs</a>
-      · <a href="https://github.com/loki-inu/relnote/blob/v0.3.8/examples/release.sh">examples/release.sh (v0.3.8)</a>
+      · <a href="https://github.com/loki-inu/relnote/blob/v0.3.9/examples/release.sh">examples/release.sh (v0.3.9)</a>
       · <a href="changelog.html">CHANGELOG.md guide</a>
       · <a href="next-version.html">Next version</a>
       · <a href="python-package.html">Python package guide</a>
@@ -255,7 +255,7 @@
     <h2 id="when-to-keep-commitizen">When to keep commitizen</h2>
     <p>Keep commitizen when you want the interactive <code>cz commit</code> prompt, when <code>cz check</code> (or the commitizen pre-commit hook) should reject a message that breaks the rules, when <code>version_files</code> should update several files by glob or by a <code>file:pattern</code> substring, when you cut <code>alpha</code>, <code>beta</code>, or <code>rc</code> versions, or when the bump and changelog rules are customized (<code>cz_customize</code>, a pip plugin, or a Jinja template). relnote does none of those.</p>
     <p>You can keep <code>cz commit</code> and <code>cz check</code> and still use relnote for the notes. The prompt and the linter produce the conventional subjects. relnote reads those subjects. It does not need <code>.cz.toml</code> to do that, and it will not update the <code>version</code> key commitizen stores in that file unless you pass the file to <code>--bump-file</code>, which changes only the first version line.</p>
-    <p>relnote fits when the subjects are already conventional, including a squash-merged title such as <code>feat: … (#12)</code>, and you want the Release body plus one changelog section without a config file. A docs-only or chore-only range is a patch tag here, and the lines show up under Other. Commitizen's bump table does not list those types, and <code>--get-next</code> exits 21 when nothing is eligible. The CI form is one step, <code>loki-inu/relnote@v0.3.8</code> after <code>actions/checkout</code> with <code>fetch-depth: 0</code>, or <code>python3 -m relnote --output notes.md --quiet</code> wherever Python 3.11+ and git are already installed.</p>
+    <p>relnote fits when the subjects are already conventional, including a squash-merged title such as <code>feat: … (#12)</code>, and you want the Release body plus one changelog section without a config file. A docs-only or chore-only range is a patch tag here, and the lines show up under Other. Commitizen's bump table does not list those types, and <code>--get-next</code> exits 21 when nothing is eligible. The CI form is one step, <code>loki-inu/relnote@v0.3.9</code> after <code>actions/checkout</code> with <code>fetch-depth: 0</code>, or <code>python3 -m relnote --output notes.md --quiet</code> wherever Python 3.11+ and git are already installed.</p>
 
     <h2>Install</h2>
     <p>What you are leaving, from the introduction and the command pages:</p>
@@ -264,9 +264,9 @@ cz commit
 cz bump
 cz changelog
 cz check --rev-range main..HEAD</code></pre>
-    <p>Python 3.11+ and git on <code>PATH</code>. The download is the v0.3.8 zipapp from the GitHub Release, the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI. <code>pip install git+https://github.com/loki-inu/relnote.git</code> is the other install on the <a href="offline-github-release-notes.html">offline release notes</a> page. relnote does not read <code>.cz.toml</code> or <code>[tool.commitizen]</code>.</p>
+    <p>Python 3.11+ and git on <code>PATH</code>. The download is the v0.3.9 zipapp from the GitHub Release, the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI. <code>pip install git+https://github.com/loki-inu/relnote.git</code> is the other install on the <a href="offline-github-release-notes.html">offline release notes</a> page. relnote does not read <code>.cz.toml</code> or <code>[tool.commitizen]</code>.</p>
     <pre><code>mkdir -p ~/.local/bin
-curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
 chmod +x ~/.local/bin/relnote</code></pre>
 
     <h2>Release body, next version, CHANGELOG section</h2>
@@ -309,14 +309,14 @@ Range: `v1.3.2` → `HEAD`.
 
     <h2>cz bump, including the version file</h2>
     <p><code>cz bump</code> picks the version, updates <code>version_files</code> and the version in the commitizen config, and by default creates a commit and a tag. The changelog is included when <code>update_changelog_on_bump</code> is set or you pass <code>--changelog</code>. <code>examples/release.sh</code> is the local stand-in for that release step: next tag from <code>relnote --next-version</code>, one changelog section, an optional version-file edit, a <code>chore(release)</code> commit, and an annotated tag. <code>--dry-run</code> prints the plan and writes nothing. Nothing in the script is pushed. It does not read <code>version_files</code>.</p>
-    <pre><code>curl -fsSL -o release.sh https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSL -o release.sh https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 chmod +x release.sh
 ./release.sh --dry-run --bump-file pyproject.toml
 ./release.sh --bump-file pyproject.toml</code></pre>
-    <p>That URL is <a href="https://github.com/loki-inu/relnote/blob/v0.3.8/examples/release.sh"><code>examples/release.sh</code> on the v0.3.8 tag</a>. The v0.3.8 release assets are <code>relnote</code>, <code>relnote.pyz</code>, and <code>SHA256SUMS</code>, so the script is not a release asset. It calls <code>relnote</code> on <code>PATH</code>. Pass <code>--bump-file</code> again for another file, such as <code>src/__version__.py</code>, when that file's first version line is the one you want changed. A pattern such as <code>packages/*/pyproject.toml:version</code> has no equivalent. Guide for a Python package that also publishes: <a href="python-package.html">Python package releases</a>.</p>
+    <p>That URL is <a href="https://github.com/loki-inu/relnote/blob/v0.3.9/examples/release.sh"><code>examples/release.sh</code> on the v0.3.9 tag</a>. The v0.3.9 release assets are <code>relnote</code>, <code>relnote.pyz</code>, and <code>SHA256SUMS</code>, so the script is not a release asset. It calls <code>relnote</code> on <code>PATH</code>. Pass <code>--bump-file</code> again for another file, such as <code>src/__version__.py</code>, when that file's first version line is the one you want changed. A pattern such as <code>packages/*/pyproject.toml:version</code> has no equivalent. Guide for a Python package that also publishes: <a href="python-package.html">Python package releases</a>.</p>
 
     <h2>Draft a Release when the tag is pushed</h2>
-    <p>This is the tag-push workflow from the <a href="github-action.html">GitHub Action guide</a> and from <a href="https://github.com/loki-inu/relnote/blob/v0.3.8/examples/draft-release.yml"><code>examples/draft-release.yml</code></a>. Copy it to <code>.github/workflows/draft-release.yml</code>. Push a tag such as <code>v1.4.0</code> and a draft Release appears with the notes since the previous tag. You review it and press Publish. There is no <code>cz bump</code> step. The Release body is the relnote stdout, not <code>cz bump --changelog-to-stdout</code>.</p>
+    <p>This is the tag-push workflow from the <a href="github-action.html">GitHub Action guide</a> and from <a href="https://github.com/loki-inu/relnote/blob/v0.3.9/examples/draft-release.yml"><code>examples/draft-release.yml</code></a>. Copy it to <code>.github/workflows/draft-release.yml</code>. Push a tag such as <code>v1.4.0</code> and a draft Release appears with the notes since the previous tag. You review it and press Publish. There is no <code>cz bump</code> step. The Release body is the relnote stdout, not <code>cz bump --changelog-to-stdout</code>.</p>
     <pre><code>name: Draft release
 
 on:
@@ -334,7 +334,7 @@ jobs:
         with:
           fetch-depth: 0
       - id: relnote
-        uses: loki-inu/relnote@v0.3.8
+        uses: loki-inu/relnote@v0.3.9
       - uses: softprops/action-gh-release@v2
         with:
           draft: true
@@ -362,7 +362,7 @@ jobs:
         with:
           fetch-depth: 0
       - id: relnote
-        uses: loki-inu/relnote@v0.3.8
+        uses: loki-inu/relnote@v0.3.9
       - if: steps.relnote.outputs.has-changes == 'true'
         run: gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes "$NOTES"
         env:
@@ -378,7 +378,7 @@ jobs:
       <table>
         <thead><tr><th>commitizen</th><th>relnote</th></tr></thead>
         <tbody>
-          <tr><td><code>pipx install commitizen</code> (or uv, brew, or pip)</td><td>The v0.3.8 zipapp above, or <code>python3 -m relnote</code> from a checkout</td></tr>
+          <tr><td><code>pipx install commitizen</code> (or uv, brew, or pip)</td><td>The v0.3.9 zipapp above, or <code>python3 -m relnote</code> from a checkout</td></tr>
           <tr><td><code>cz commit</code> / <code>cz c</code></td><td>No equivalent. Write the conventional subject yourself, or keep <code>cz commit</code> for the prompt</td></tr>
           <tr><td><code>cz check --rev-range main..HEAD</code></td><td>No equivalent. relnote does not lint commit messages</td></tr>
           <tr><td><code>cz bump</code></td><td><code>relnote --next-version</code> prints the tag. <code>examples/release.sh --bump-file pyproject.toml</code> applies it: first version line, <code>CHANGELOG.md</code>, <code>chore(release)</code> commit, annotated tag. It does not read <code>version_files</code></td></tr>
@@ -407,10 +407,10 @@ jobs:
     <h3>How is this different from the conventional-changelog page?</h3>
     <p>The <a href="conventional-changelog-alternative.html">conventional-changelog page</a> is the Node stack: <code>conventional-changelog</code> presets and <code>cz-cli</code> prompts. Those CLIs do not bump or tag. This page is commitizen-tools/commitizen, the Python <code>cz</code> command, which does <code>cz bump</code> and <code>cz changelog</code>. relnote still does not prompt or lint.</p>
     <h3>Should I pin versions?</h3>
-    <p>Yes. Pin the curl URL and the <code>loki-inu/relnote</code> action to the same tag (this page uses <code>v0.3.8</code>). The commitizen facts here are from the official Commitizen documentation (introduction, bump, changelog, check, and configuration file). The current package on PyPI is commitizen 4.20.1, which requires Python 3.10 or newer and older than 4. Floating <code>latest</code> on the relnote zipapp can change behaviour under you.</p>
+    <p>Yes. Pin the curl URL and the <code>loki-inu/relnote</code> action to the same tag (this page uses <code>v0.3.9</code>). The commitizen facts here are from the official Commitizen documentation (introduction, bump, changelog, check, and configuration file). The current package on PyPI is commitizen 4.20.1, which requires Python 3.10 or newer and older than 4. Floating <code>latest</code> on the relnote zipapp can change behaviour under you.</p>
 
     <footer>
-      <p>relnote is MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8</a> · <a href="llms.txt">llms.txt</a></p>
+      <p>relnote is MIT licensed. <a href="https://github.com/loki-inu/relnote">Source</a> · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.9">v0.3.9</a> · <a href="llms.txt">llms.txt</a></p>
     </footer>
   </main>
 </body>

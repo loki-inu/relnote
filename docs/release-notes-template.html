@@ -28,7 +28,7 @@
         "name": "Release notes template — relnote",
         "description": "How to write release notes: a short Markdown template with Highlights, Breaking changes, Features, Fixes, and Upgrade notes. relnote fills Breaking, Features, Fixes, and Other from conventional commits. Highlights and upgrade notes are written by hand. This is the Release body, not CHANGELOG.md.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
-        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
       {
         "@type": "BreadcrumbList",
@@ -169,7 +169,7 @@
     <p class="tag">A release notes template you can copy, plus the part relnote fills from git history. <code>CHANGELOG.md</code> is a different file: flag behavior is on the <a href="changelog.html">CHANGELOG.md guide</a>, and the Keep a Changelog 1.1.0 heading names are on <a href="keep-a-changelog.html">Keep a Changelog</a>. Which tool to run is on <a href="compare.html">Compare</a>.</p>
     <div class="links">
       <a href="https://github.com/loki-inu/relnote">relnote on GitHub</a>
-      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.8">v0.3.8 release</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/tag/v0.3.9">v0.3.9 release</a>
       · <a href="changelog.html">CHANGELOG.md guide</a>
       · <a href="keep-a-changelog.html">Keep a Changelog</a>
       · <a href="offline-github-release-notes.html">Offline notes</a>
@@ -288,9 +288,9 @@ Range: v0.2.0 -> v0.3.0
     <p><code>--changelog CHANGELOG.md</code> does not write this template. It prepends one <code>## [TITLE] - YYYY-MM-DD</code> section to a changelog file, with the same four group headings, and it refuses a title that is already there. Use the <a href="changelog.html">CHANGELOG.md guide</a> for that file.</p>
 
     <h2>Install and run</h2>
-    <p>Python 3.11+ and git on <code>PATH</code>. The v0.3.8 zipapp is the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI.</p>
+    <p>Python 3.11+ and git on <code>PATH</code>. The v0.3.9 zipapp is the same pin as the <a href="single-file.html">single-file install</a>. From a checkout, <code>python3 -m relnote</code> is the same CLI.</p>
     <pre><code>mkdir -p ~/.local/bin
-curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
+curl -fsSL -o ~/.local/bin/relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
 chmod +x ~/.local/bin/relnote</code></pre>
     <p>In GitHub Actions the <code>notes</code> output is this Release body. The workflow, inputs, and a tag-push draft are on the <a href="github-action.html">GitHub Action guide</a>. Publishing somewhere other than GitHub.com is the <a href="offline-github-release-notes.html">offline notes</a> page and the <a href="gitea-forgejo.html">Gitea and Forgejo</a> page: paste the same markdown, or pass <code>--output</code>.</p>
 

@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote</title>
-  <meta name="description" content="Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
+  <meta name="description" content="Run relnote v0.3.9 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
   <link rel="canonical" href="https://loki-inu.github.io/relnote/bitbucket-azure-devops.html">
   <link rel="alternate" type="text/plain" href="https://loki-inu.github.io/relnote/llms.txt" title="llms.txt">
   <meta property="og:site_name" content="relnote">
   <meta property="og:title" content="Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote">
-  <meta property="og:description" content="Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
+  <meta property="og:description" content="Run relnote v0.3.9 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://loki-inu.github.io/relnote/bitbucket-azure-devops.html">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote">
-  <meta name="twitter:description" content="Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
+  <meta name="twitter:description" content="Run relnote v0.3.9 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,9 +26,9 @@
         "@id": "https://loki-inu.github.io/relnote/bitbucket-azure-devops.html#webpage",
         "url": "https://loki-inu.github.io/relnote/bitbucket-azure-devops.html",
         "name": "Release notes in Bitbucket Pipelines and Azure DevOps Pipelines — relnote",
-        "description": "Run relnote v0.3.8 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.",
+        "description": "Run relnote v0.3.9 when a tag is pushed in Bitbucket Pipelines or Azure DevOps Pipelines. Download the zipapp, check SHA256SUMS, fetch full history and tags, and write RELEASE_NOTES.md with --until set to that tag. Publish the file as a pipeline artifact. Optionally upload it with the Bitbucket Downloads API or the GitHubRelease task.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
-        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
       {
         "@type": "BreadcrumbList",
@@ -43,7 +43,7 @@
         "step": [
           { "@type": "HowToStep", "name": "Run on the tag", "text": "In Bitbucket, a pipelines.tags entry such as v* runs when that tag is pushed. In Azure DevOps, trigger.tags.include lists the tags, and branches.exclude * keeps branch pushes out because branch and tag filters are OR. Set pr: none so pull requests do not start the pipeline." },
           { "@type": "HowToStep", "name": "Fetch history and tags", "text": "Bitbucket's default clone depth is 50. Set clone.depth to full. Azure Pipelines checkout defaults to a shallow fetch, and new pipelines do not sync tags. Set fetchDepth to 0 and fetchTags to true." },
-          { "@type": "HowToStep", "name": "Install the pinned zipapp", "text": "curl the v0.3.8 relnote asset and SHA256SUMS, check the sum with sha256sum -c, and chmod +x. The file needs Python 3.11+ and git." },
+          { "@type": "HowToStep", "name": "Install the pinned zipapp", "text": "curl the v0.3.9 relnote asset and SHA256SUMS, check the sum with sha256sum -c, and chmod +x. The file needs Python 3.11+ and git." },
           { "@type": "HowToStep", "name": "Write RELEASE_NOTES.md", "text": "Run ./relnote --until TAG --output RELEASE_NOTES.md --quiet. TAG is BITBUCKET_TAG or BUILD_SOURCEBRANCHNAME. Because that ref is the tag being released, the notes start at the previous tag." },
           { "@type": "HowToStep", "name": "Publish the file", "text": "Keep RELEASE_NOTES.md as a Bitbucket step artifact or an Azure Pipeline artifact. Optionally POST it to the Bitbucket Downloads API, or pass the path to the GitHubRelease task with releaseNotesSource filePath and addChangeLog false." }
         ]
@@ -143,10 +143,10 @@
   <main>
     <p class="tag"><a href="./">relnote docs</a> · <a href="ci.html">CI</a> · <a href="single-file.html">Single-file install</a> · <a href="github-action.html">GitHub Action</a> · <a href="gitea-forgejo.html">Gitea and Forgejo</a> · <a href="changelog.html">CHANGELOG.md</a></p>
     <h1>Release notes in Bitbucket Pipelines and Azure DevOps Pipelines</h1>
-    <p class="tag">On a tag push, download the relnote v0.3.8 zipapp, write <code>RELEASE_NOTES.md</code> for that tag, and keep the file as a pipeline artifact. relnote reads the local clone. It does not call Bitbucket or Azure DevOps.</p>
+    <p class="tag">On a tag push, download the relnote v0.3.9 zipapp, write <code>RELEASE_NOTES.md</code> for that tag, and keep the file as a pipeline artifact. relnote reads the local clone. It does not call Bitbucket or Azure DevOps.</p>
     <div class="links">
-      <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote">relnote v0.3.8</a>
-      · <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS">SHA256SUMS</a>
+      <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote">relnote v0.3.9</a>
+      · <a href="https://github.com/loki-inu/relnote/releases/download/v0.3.9/SHA256SUMS">SHA256SUMS</a>
       · <a href="single-file.html">Single-file install</a>
       · <a href="https://github.com/loki-inu/relnote">Source (MIT)</a>
     </div>
@@ -158,7 +158,7 @@
 
     <h2>Bitbucket Pipelines</h2>
     <p>Save this as <code>bitbucket-pipelines.yml</code>. <a href="https://support.atlassian.com/bitbucket-cloud/docs/pipeline-start-conditions/">Tag pipelines</a> match the glob against the tag, including annotated tags. The default pipeline does not run on a tag push. <code>clone.depth: full</code> is a <a href="https://support.atlassian.com/bitbucket-cloud/docs/git-clone-behavior/">clone option</a> on the step (the default is 50). <code>BITBUCKET_TAG</code> is set only for a tag pipeline.</p>
-    <p><code>image: python:3.12</code> is the Debian image. It has Python 3.12, git, and curl. The <code>-slim</code> and <code>-alpine</code> tags do not include git. The same four download lines are the <a href="single-file.html">pinned install</a>: the v0.3.8 zipapp, <code>SHA256SUMS</code>, and <code>sha256sum -c</code>.</p>
+    <p><code>image: python:3.12</code> is the Debian image. It has Python 3.12, git, and curl. The <code>-slim</code> and <code>-alpine</code> tags do not include git. The same four download lines are the <a href="single-file.html">pinned install</a>: the v0.3.9 zipapp, <code>SHA256SUMS</code>, and <code>sha256sum -c</code>.</p>
     <pre><code>pipelines:
   tags:
     'v*':
@@ -168,8 +168,8 @@
           clone:
             depth: full
           script:
-            - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.8/relnote
-            - curl -fsSL -o SHA256SUMS https://github.com/loki-inu/relnote/releases/download/v0.3.8/SHA256SUMS
+            - curl -fsSL -o relnote https://github.com/loki-inu/relnote/releases/download/v0.3.9/relnote
+            - curl -fsSL -o SHA256SUMS https://github.com/loki-inu/relnote/releases/download/v0.3.9/SHA256SUMS
             - grep ' relnote$' SHA256SUMS | sha256sum -c -
             - chmod +x relnote
             - ./relnote --version
@@ -221,7 +221,7 @@ jobs:
         versionSpec: '3.12'
     - script: |
         set -eu
-        base=https://github.com/loki-inu/relnote/releases/download/v0.3.8
+        base=https://github.com/loki-inu/relnote/releases/download/v0.3.9
         curl -fsSL -o relnote "$base/relnote"
         curl -fsSL -o SHA256SUMS "$base/SHA256SUMS"
         grep ' relnote$' SHA256SUMS | sha256sum -c -
@@ -258,7 +258,7 @@ jobs:
         <tbody>
           <tr><td><code>--until TAG</code></td><td>End of the range. A tag here starts the notes at the previous tag.</td></tr>
           <tr><td><code>--output RELEASE_NOTES.md --quiet</code></td><td>Write the file. Exit 1 if the parent directory is missing.</td></tr>
-          <tr><td><code>--version</code></td><td>Print <code>relnote 0.3.8</code> before the notes, so the log shows the pin.</td></tr>
+          <tr><td><code>--version</code></td><td>Print <code>relnote 0.3.9</code> before the notes, so the log shows the pin.</td></tr>
           <tr><td><code>--since REF</code></td><td>Not set above. Use it when the start tag should not be "the tag before <code>--until</code>".</td></tr>
         </tbody>
       </table>

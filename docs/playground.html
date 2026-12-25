@@ -28,7 +28,7 @@
         "name": "Conventional Commits to Release Notes and Changelog playground — relnote",
         "description": "Conventional commits release notes generator online. Paste commit subjects or git log lines and see GitHub release notes, a Keep a Changelog section, and the next semantic version. A git log to release notes tool with no install.",
         "isPartOf": { "@type": "WebSite", "name": "relnote", "url": "https://loki-inu.github.io/relnote/" },
-        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+        "about": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://github.com/loki-inu/relnote", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
       },
       {
         "@type": "BreadcrumbList",
@@ -40,9 +40,9 @@
       {
         "@type": "HowTo",
         "name": "Turn conventional commits into release notes in the browser",
-        "description": "Paste commit subjects or git log lines into the relnote playground. It groups them the same way as relnote 0.3.8 and shows the next semantic version.",
+        "description": "Paste commit subjects or git log lines into the relnote playground. It groups them the same way as relnote 0.3.9 and shows the next semantic version.",
         "totalTime": "PT1M",
-        "tool": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.8" },
+        "tool": { "@type": "SoftwareApplication", "name": "relnote", "softwareVersion": "0.3.9" },
         "step": [
           { "@type": "HowToStep", "name": "Paste commits", "text": "Paste one subject per line, such as feat(cli): add --json flag, or hash, subject, and author separated by tabs from git log --format=%h%x09%s%x09%an. Put a BREAKING CHANGE: line under the commit it belongs to." },
           { "@type": "HowToStep", "name": "Set the current tag", "text": "Leave the current tag at v1.2.0 or type the previous release tag. The optional next title becomes the changelog heading. Empty means Unreleased." },
@@ -56,7 +56,7 @@
           {
             "@type": "Question",
             "name": "Is there a conventional commits release notes generator online?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. This playground turns conventional commit subjects into GitHub release notes, a Keep a Changelog section, and the next semantic version in the browser. Nothing is installed and nothing is uploaded. The grouping matches relnote 0.3.8." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. This playground turns conventional commit subjects into GitHub release notes, a Keep a Changelog section, and the next semantic version in the browser. Nothing is installed and nothing is uploaded. The grouping matches relnote 0.3.9." }
           },
           {
             "@type": "Question",
@@ -293,7 +293,7 @@
     <p class="tag"><a href="./">relnote docs</a> · <a href="changelog.html">CHANGELOG.md</a> · <a href="keep-a-changelog.html">Keep a Changelog</a> · <a href="next-version.html">Next version</a> · <a href="squash-merge.html">Squash-merged PR titles</a></p>
     <h1 id="playground-title">Conventional Commits → Release Notes &amp; Changelog playground</h1>
     <p class="tag">A conventional commits release notes generator online. Paste subjects, or git log output, and read the notes here. No install.</p>
-    <p>Use this as a git log to release notes tool. One line is a commit subject, for example <code>feat(cli): add --json flag</code>. A line with tabs is a short hash, a subject, and an author, the same columns as <code>git log --format="%h%x09%s%x09%an"</code>. A following <code>BREAKING CHANGE:</code> line belongs to the commit above it. Grouping matches relnote 0.3.8: Breaking, Features, Fixes, and Other. The page runs entirely in the browser. Nothing is uploaded.</p>
+    <p>Use this as a git log to release notes tool. One line is a commit subject, for example <code>feat(cli): add --json flag</code>. A line with tabs is a short hash, a subject, and an author, the same columns as <code>git log --format="%h%x09%s%x09%an"</code>. A following <code>BREAKING CHANGE:</code> line belongs to the commit above it. Grouping matches relnote 0.3.9: Breaking, Features, Fixes, and Other. The page runs entirely in the browser. Nothing is uploaded.</p>
 
     <form id="playground" action="playground.html" method="post" aria-labelledby="playground-title">
       <div class="work">

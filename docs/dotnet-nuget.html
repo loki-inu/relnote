@@ -258,7 +258,7 @@ changelog: CHANGELOG.md
 bump: Demo.csproj -&gt; 1.3.0
 release.sh: no version line found in Demo.csproj</code></pre>
     <p><code>--exec</code> runs after the changelog is written and before the commit. <code>NEXT_VERSION</code> is the number without the leading <code>v</code>. The script rewrites the first <code>Version</code> element and writes the new changelog section to <code>PackageReleaseNotes.txt</code>. Tracked files the command changes are committed with the changelog. A <code>VersionPrefix</code> element is left unchanged, because the substitution matches a <code>Version</code> element:</p>
-    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 bash release.sh --exec &#x27;python3 - &lt;&lt;&quot;PY&quot;
 import os, pathlib, re
 path = pathlib.Path(&quot;Demo.csproj&quot;)
@@ -354,7 +354,7 @@ jobs:
           fi
       - run: dotnet pack -c Release
       - id: relnote
-        uses: loki-inu/relnote@v0.3.8
+        uses: loki-inu/relnote@v0.3.9
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

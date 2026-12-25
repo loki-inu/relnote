@@ -248,7 +248,7 @@ docs: document mvn verify
 fix: close the input stream
 feat: add a health endpoint</code></pre>
     <p>Install relnote (<code>pipx install git+https://github.com/loki-inu/relnote.git</code>, <code>brew install loki-inu/tap/relnote</code>, or the <a href="single-file.html">single file</a>), then run the release script pinned to a version. It calls <code>relnote --next-version</code>, then <code>relnote --changelog CHANGELOG.md --changelog-title v1.3.0 --quiet</code>. <code>--bump-file pom.xml</code> exits 1 with <code>release.sh: no version line found in pom.xml</code>, because the pom has no double-quoted <code>version</code> line. <code>--exec</code> runs after the changelog is written and before the commit. <code>NEXT_VERSION</code> is the number without the leading <code>v</code>. Tracked files the command changes are committed with the changelog:</p>
-    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 bash release.sh --exec 'mvn -B org.codehaus.mojo:versions-maven-plugin:2.23.0:set -DnewVersion=&quot;$NEXT_VERSION&quot; -DgenerateBackupPoms=false'</code></pre>
     <p>Maven prints its own log between the <code>exec:</code> line and <code>committed:</code>. A successful run contains <code>BUILD SUCCESS</code>. These are release.sh's own lines:</p>
     <pre><code>next: v1.3.0
@@ -307,7 +307,7 @@ jobs:
           fi
       - run: mvn -B verify
       - id: relnote
-        uses: loki-inu/relnote@v0.3.8
+        uses: loki-inu/relnote@v0.3.9
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -356,7 +356,7 @@ docs: document the test task
 fix: close the input stream on failure
 feat: add a health endpoint</code></pre>
     <p><code>--exec</code> rewrites the first <code>version=</code> line and leaves every other line as it was. <code>NEXT_VERSION</code> is read from the environment inside the script:</p>
-    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 bash release.sh --exec 'python3 - &lt;&lt;&quot;PY&quot;
 import os, pathlib, re
 path = pathlib.Path(&quot;gradle.properties&quot;)
@@ -433,7 +433,7 @@ jobs:
           fi
       - run: ./gradlew test --no-daemon
       - id: relnote
-        uses: loki-inu/relnote@v0.3.8
+        uses: loki-inu/relnote@v0.3.9
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -471,7 +471,7 @@ Range: `v1.2.0` → `v1.3.0`.
 
 group = &quot;com.example&quot;
 version = &quot;1.2.0&quot;</code></pre>
-    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 bash release.sh --bump-file build.gradle.kts</code></pre>
     <pre><code>next: v1.3.0
 changelog: CHANGELOG.md
@@ -483,7 +483,7 @@ next step: git push --follow-tags</code></pre>
 +version = &quot;1.3.0&quot;</code></pre>
     <p>A Groovy <code>build.gradle</code> with double quotes is the same match:</p>
     <pre><code>version = &quot;1.2.0&quot;</code></pre>
-    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.8/examples/release.sh
+    <pre><code>curl -fsSLO https://raw.githubusercontent.com/loki-inu/relnote/v0.3.9/examples/release.sh
 bash release.sh --bump-file build.gradle</code></pre>
     <pre><code>next: v1.3.0
 changelog: CHANGELOG.md

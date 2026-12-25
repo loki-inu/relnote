@@ -35,7 +35,7 @@
           pkgs = pkgsFor system;
           relnote = pkgs.python3Packages.buildPythonApplication {
             pname = "relnote";
-            version = "0.3.8";
+            version = "0.3.9";
             pyproject = true;
             src = ./.;
             build-system = [ pkgs.python3Packages.setuptools ];
